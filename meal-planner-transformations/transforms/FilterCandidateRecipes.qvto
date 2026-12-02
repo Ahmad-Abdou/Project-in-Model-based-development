@@ -1,0 +1,40 @@
+modeltype Recipes uses "http://www.example.org/recipebook";
+modeltype Prefs uses "http://www.example.org/userPrefrences";
+modeltype Cand uses "http://www.example.org/candidateRecipes";
+
+transformation FilterCandidateRecipes(
+    in recipeBook : Recipes,
+    in userPrefs : Prefs,
+    out candidates : Cand
+);
+
+main() {
+	log("Input roots", recipeBook.rootObjects()->size());
+	log("Matching RecipeBook roots", recipeBook.rootObjects()[Recipes::RecipeBook]->size());
+
+    var prefs : Prefs::UserPrefrences := userPrefs.rootObjects()![Prefs::UserPrefrences];
+    recipeBook.rootObjects()[Recipes::RecipeBook]->map toCandidateRecipes(prefs);
+}
+
+mapping Recipes::RecipeBook::toCandidateRecipes(prefs : Prefs::UserPrefrences) : Cand::CandidateRecipes {
+    recipes := self.recipes->select(r | r.isCandidate(prefs));
+}
+
+query Recipes::Recipe::isCandidate(prefs : Prefs::UserPrefrences) : Boolean {
+    var okTime : Boolean :=
+        (prefs.maxCookingTime <= 0) or (self.timeToCook <= prefs.maxCookingTime);
+
+    var okKcal : Boolean :=
+        (prefs.maxKcal = null) or (prefs.maxKcal <= 0.0)
+        or (self.kcal = null) or (self.kcal <= prefs.maxKcal);
+
+    var hasExcluded : Boolean :=
+        self.ingredients->exists(ri |
+            prefs.excludeIngredients->exists(ex |
+                ri.ingredient = ex or ri.ingredient.name = ex.name
+            )
+        );
+
+    return okTime and okKcal and not hasExcluded
+        and (not prefs.vegetarianOnly or self.vegetarian);
+}

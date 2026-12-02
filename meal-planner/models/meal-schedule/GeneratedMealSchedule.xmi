@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><mealSchedule:MealSchedule xmlns:mealSchedule="http://www.example.org/mealSchedule" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" week="1" xmi:version="2.0" xsi:schemaLocation="http://www.example.org/mealSchedule mealSchedule.ecore">
+<?xml version="1.0" encoding="UTF-8"?>
+<mealSchedule:MealSchedule xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:mealSchedule="http://www.example.org/mealSchedule" week="1">
   <meals day="Monday" mealType="Breakfast" servings="3">
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.3"/>
   </meals>
@@ -12,10 +13,10 @@
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.2"/>
   </meals>
   <meals day="Tuesday" mealType="Lunch" servings="3">
-    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.4"/>
+    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.1"/>
   </meals>
   <meals day="Tuesday" mealType="Dinner" servings="3">
-    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.1"/>
+    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.4"/>
   </meals>
   <meals day="Wednesday" mealType="Breakfast" servings="3">
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.3"/>
@@ -30,24 +31,18 @@
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.2"/>
   </meals>
   <meals day="Thursday" mealType="Lunch" servings="3">
-    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.3"/>
+    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.4"/>
   </meals>
   <meals day="Thursday" mealType="Dinner" servings="3">
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.1"/>
   </meals>
-  <meals day="Saturday" mealType="Breakfast" servings="3">
-    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.2"/>
-  </meals>
-  <meals day="Saturday" mealType="Lunch" servings="3">
+  <meals day="Friday" mealType="Breakfast" servings="3">
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.3"/>
   </meals>
-  <meals day="Saturday" mealType="Dinner" servings="3">
+  <meals day="Friday" mealType="Lunch" servings="3">
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.1"/>
   </meals>
-  <meals day="Sunday" mealType="Lunch" servings="3">
-    <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.1"/>
-  </meals>
-  <meals day="Sunday" mealType="Dinner" servings="3">
+  <meals day="Friday" mealType="Dinner" servings="3">
     <recipe href="../recipe-book/RecipeBook.xmi#//@recipes.4"/>
   </meals>
 </mealSchedule:MealSchedule>

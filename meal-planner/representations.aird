@@ -18,6 +18,7 @@
   <semanticResources>models/supermarket/supermarket.genmodel</semanticResources>
   <semanticResources>models/user-preferences/userPrefrences.ecore</semanticResources>
   <semanticResources>models/user-preferences/userPrefrences.genmodel</semanticResources>
+  <semanticResources>models/candidate-recipes/CandidateRecipes-test.xmi</semanticResources>
   <ownedViews xmi:type="viewpoint:DView" uid="_H5rGsO4fEfGUy8AjL_F6NA">
     <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
   </ownedViews>

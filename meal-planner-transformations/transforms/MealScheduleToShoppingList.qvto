@@ -1,0 +1,75 @@
+modeltype Schedule uses "http://www.example.org/mealSchedule";
+modeltype Shopping uses "http://www.example.org/shoppingList";
+modeltype Recipes uses "http://www.example.org/recipebook";
+modeltype Store uses "http://www.example.org/supermarket";
+
+transformation MealScheduleToShoppingList(
+    in schedule : Schedule,
+    in supermarket : Store,
+    out shopping : Shopping
+);
+
+main() {
+    schedule.rootObjects()[Schedule::MealSchedule]->map toShoppingList();
+}
+
+mapping Schedule::MealSchedule::toShoppingList() : Shopping::ShoppingList {
+    result.week := self.week;
+
+    var products := supermarket.objectsOfType(Store::Product);
+    self.meals->select(m | m.recipe <> null)->forEach(meal) {
+        meal.recipe.ingredients->forEach(ri) {
+            var catName : String := ri.ingredient.category;
+            var ingName : String := ri.ingredient.name;
+            var ingUnit : String := ri.unit;
+            var scaledQty : Real := ri.quantity * meal.servings / meal.recipe.servings;
+
+            // 1. Find or create the Aisle for this category
+            var aisle : Shopping::Aisle := result.aisles->any(a | a.name = catName);
+            if (aisle = null) {
+                aisle := object Shopping::Aisle {
+                    name := catName;
+                };
+                result.aisles += aisle;
+            };
+
+            // 2. Find or create the Item, and sum its quantity
+            var item : Shopping::Item := aisle.items->any(
+                i | i.name = ingName and i.unit = ingUnit
+            );
+            if (item = null) {
+                item := object Shopping::Item {
+                    name := ingName;
+                    unit := ingUnit;
+                    quantity := scaledQty;
+                };
+                aisle.items += item;
+            } else {
+                item.quantity := item.quantity + scaledQty;
+            };
+
+            // Price the full required quantity using the least expensive available match.
+            var matches := products->select(p |
+                p.ingredient = ri.ingredient and p.unit = ingUnit and
+                p.available and p.packageQuantity > 0 and p.price >= 0
+            );
+            var bestPrice : Real := null;
+            var bestQuantity : Real := null;
+            matches->forEach(prod) {
+                var ratio : Real := item.quantity / prod.packageQuantity;
+                var packages : Integer := ratio.floor();
+                if (ratio > packages) {
+                    packages := packages + 1;
+                };
+                var price : Real := packages * prod.price;
+                var buyQuantity : Real := packages * prod.packageQuantity;
+                if (bestPrice = null or price < bestPrice or (price = bestPrice and buyQuantity < bestQuantity)) {
+                    bestPrice := price;
+                    bestQuantity := buyQuantity;
+                };
+            };
+            item.price := bestPrice;
+            item.buyQuantity := bestQuantity;
+        };
+    };
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ASCII"?>
+<uriMap:MappingContainer xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:uriMap="http:///www.eclipse.org/m2m/qvt/oml/MModelUriMap/1.0.0">
+  <mapping sourceURI="http://www.example.org/recipebook" targetURI="platform:/resource/meal-planner/models/recipe-book/recipebook.ecore"/>
+  <mapping sourceURI="http://www.example.org/userPrefrences" targetURI="platform:/resource/meal-planner/models/user-preferences/userPrefrences.ecore"/>
+  <mapping sourceURI="http://www.example.org/candidateRecipes" targetURI="platform:/resource/meal-planner/models/candidate-recipes/candidateRecipes.ecore"/>
+  <mapping sourceURI="http://www.example.org/mealSchedule" targetURI="platform:/resource/meal-planner/models/meal-schedule/mealSchedule.ecore"/>
+  <mapping sourceURI="http://www.example.org/shoppingList" targetURI="platform:/resource/meal-planner/models/shopping-list/shoppingList.ecore"/>
+  <mapping sourceURI="http://www.example.org/supermarket" targetURI="platform:/resource/meal-planner/models/supermarket/supermarket.ecore"/>
+</uriMap:MappingContainer>

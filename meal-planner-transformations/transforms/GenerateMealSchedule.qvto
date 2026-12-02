@@ -1,0 +1,100 @@
+modeltype Recipes uses "http://www.example.org/recipebook";
+modeltype Prefs uses "http://www.example.org/userPrefrences";
+modeltype Cand uses "http://www.example.org/candidateRecipes";
+modeltype Schedule uses "http://www.example.org/mealSchedule";
+
+transformation GenerateMealSchedule(
+    in candidates : Cand,
+    in userPrefs : Prefs,
+    out schedule : Schedule
+);
+
+configuration property randomSeed : Integer;
+configuration property weekNumber : Integer;
+configuration property allowBreakfastFallback : Boolean;
+configuration property allowLunchFallback : Boolean;
+configuration property allowDinnerFallback : Boolean;
+
+property prngState : Integer = 42;
+
+main() {
+    if (randomSeed <> null and randomSeed >= 0) {
+        prngState := randomSeed.mod(65536);
+    };
+
+    var prefs : Prefs::UserPrefrences := userPrefs.rootObjects()![Prefs::UserPrefrences];
+    candidates.rootObjects()[Cand::CandidateRecipes]->map toMealSchedule(prefs);
+}
+
+mapping Cand::CandidateRecipes::toMealSchedule(prefs : Prefs::UserPrefrences) : Schedule::MealSchedule {
+    result.week := if (weekNumber <> null and weekNumber > 0) then weekNumber else 1 endif;
+
+    var allDays : Sequence(String) := Sequence {
+        'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
+    };
+    var mealTypes : Sequence(String) := Sequence { 'Breakfast', 'Lunch', 'Dinner' };
+
+    var numDays : Integer := prefs.daysPerWeek;
+    if (numDays <= 0) { numDays := 5; };
+    if (numDays > 7) { numDays := 7; };
+
+    var targetServings : Integer := if (prefs.numberOfPeople > 0) then prefs.numberOfPeople else 1 endif;
+    var pool : Sequence(Recipes::Recipe) := self.recipes->asSequence();
+
+    allDays->subSequence(1, numDays)->forEach(d) {
+        var usedToday : Set(Recipes::Recipe) := Set{};
+        mealTypes->forEach(mType) {
+            var tier := pool->select(r | r.weightFor(mType) = 2);
+            if (tier->isEmpty()) {
+                tier := pool->select(r | r.weightFor(mType) = 1);
+            };
+            if (tier->isEmpty() and fallbackAllowed(mType)) {
+                tier := pool->select(r | r.weightFor(mType) = 0);
+            };
+
+            var chosen : Recipes::Recipe := null;
+            if (tier->notEmpty()) {
+                var unused := tier->reject(r | usedToday->includes(r));
+                if (unused->notEmpty()) {
+                    tier := unused;
+                };
+                chosen := tier->at(nextRandom(tier->size()) + 1);
+                usedToday := usedToday->including(chosen);
+            } else {
+                log('No suitable recipe for ' + d + ' ' + mType);
+            };
+
+            result.meals += object Schedule::Meal {
+                day := d;
+                mealType := mType;
+                servings := targetServings;
+                recipe := chosen;
+            };
+        };
+    };
+}
+
+query fallbackAllowed(mealType : String) : Boolean {
+    return (mealType = 'Breakfast' and allowBreakfastFallback = true)
+        or (mealType = 'Lunch' and allowLunchFallback = true)
+        or (mealType = 'Dinner' and allowDinnerFallback = true);
+}
+
+helper nextRandom(bound : Integer) : Integer {
+    prngState := (prngState * 25173 + 13849).mod(65536);
+    return prngState.mod(bound);
+}
+
+query Recipes::Recipe::weightFor(mealType : String) : Integer {
+    var level : Recipes::Suitability :=
+        if (mealType = 'Breakfast') then self.breakfastSuitability
+        elif (mealType = 'Lunch') then self.lunchSuitability
+        else self.dinnerSuitability
+        endif;
+
+    return
+        if (level = Recipes::Suitability::APPROPRIATE) then 2
+        elif (level = Recipes::Suitability::SO_SO) then 1
+        else 0
+        endif;
+}

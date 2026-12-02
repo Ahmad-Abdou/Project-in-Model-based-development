@@ -13,6 +13,7 @@
     <semanticResources>../supermarket/supermarket.genmodel</semanticResources>
     <semanticResources>../user-preferences/userPrefrences.ecore</semanticResources>
     <semanticResources>../user-preferences/userPrefrences.genmodel</semanticResources>
+    <semanticResources>CandidateRecipes-test.xmi</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_CO14kO4kEfGUy8AjL_F6NA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
       <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_6VnSgu4jEfGUy8AjL_F6NA" name="Candidate Recipes" repPath="#_6VnSgO4jEfGUy8AjL_F6NA" changeId="1796197351982">
