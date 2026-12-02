@@ -1,0 +1,22 @@
+[comment encoding = UTF-8 /]
+[module RecipeBookToHTML('http://www.example.org/recipebook')/]
+
+[comment @main/]
+[template public generateRecipeBook(model : recipebook::RecipeBook)]
+  [file ('recipe-book.html', overwrite, 'UTF-8')]
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="refresh" content="0; url=http://127.0.0.1:18765/recipe-book">
+      <title>Recipe Book · Shopping Playground</title>
+    </head>
+    <body>
+      <h1>Recipe Book</h1>
+      <p><a href="http://127.0.0.1:18765/recipe-book">Open the live Recipe Book editor</a></p>
+      <p>Start <strong>7 User Choices.launch</strong> in Eclipse if the editor is unavailable.</p>
+    </body>
+    </html>
+  [/file]
+[/template]

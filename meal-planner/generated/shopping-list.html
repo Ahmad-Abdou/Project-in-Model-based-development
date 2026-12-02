@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping List · Week 1</title>
+  <link rel="stylesheet" href="platform.css">
+  <style>
+    a, caption { color: var(--accent); }
+    table { border-collapse: collapse; width: 100%; margin: 0 0 2rem; }
+    caption { text-align: left; padding-bottom: .5rem; }
+    th, td { padding: .6rem .45rem; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: .85rem; }
+    .amount { text-align: right; font-variant-numeric: tabular-nums; }
+    .total { display: flex; justify-content: space-between; gap: 1rem; border-top: 2px solid var(--ink);
+      padding: .8rem .45rem; font-size: 1.15rem; }
+    tr:has(.shopping-item:checked) td { text-decoration: line-through; }
+    @media print { :root { background: white; } body { padding: 0; } table { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header class="page-header"><h1>Shopping list</h1><p>Week 1 · <a href="weekly-menu.html">Weekly menu</a></p></header>
+  <main>
+    <p class="total"><strong>Spent</strong>
+      <output class="amount" aria-live="polite"><strong id="spent">0 kr</strong> out of
+        <strong id="shopping-total">0 kr</strong></output></p>
+  </main>
+  <script>
+    const items = Array.from(document.querySelectorAll('.shopping-item'));
+    const spent = document.getElementById('spent');
+    const total = document.getElementById('shopping-total');
+    const currency = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
+    total.textContent = currency.format(parseFloat(total.textContent)) + ' kr';
+    function updateSpent() {
+      let cents = 0;
+      for (const item of items) {
+        if (!item.checked) continue;
+        const price = parseFloat(item.closest('tr').lastElementChild.textContent);
+        if (Number.isFinite(price)) cents += Math.round(price * 100);
+      }
+      spent.textContent = currency.format(cents / 100) + ' kr';
+    }
+    for (const item of items) item.addEventListener('change', updateSpent);
+    window.addEventListener('pageshow', updateSpent);
+    updateSpent();
+  </script>
+</body>
+</html>
