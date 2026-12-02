@@ -6,22 +6,16 @@
   <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/user-preferences/userPreferences.aird#_WA2VYO4iEfGUy8AjL_F6NA"/>
   <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/candidate-recipes/candidateRecipes.aird#_COvK4O4kEfGUy8AjL_F6NA"/>
   <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/shopping-list/shoppingList.aird#_Wd0TUO4kEfGUy8AjL_F6NA"/>
-  <semanticResources>models/candidate-recipes/CandidateRecipes.xmi</semanticResources>
-  <semanticResources>models/recipe-book/RecipeBook.xmi</semanticResources>
   <semanticResources>models/candidate-recipes/candidateRecipes.ecore</semanticResources>
   <semanticResources>models/recipe-book/recipebook.ecore</semanticResources>
   <semanticResources>models/candidate-recipes/candidateRecipes.genmodel</semanticResources>
   <semanticResources>models/recipe-book/recipebook.genmodel</semanticResources>
-  <semanticResources>models/meal-schedule/GeneratedMealSchedule.xmi</semanticResources>
   <semanticResources>models/meal-schedule/mealSchedule.ecore</semanticResources>
   <semanticResources>models/meal-schedule/mealSchedule.genmodel</semanticResources>
-  <semanticResources>models/shopping-list/GeneratedShoppingList.xmi</semanticResources>
   <semanticResources>models/shopping-list/shoppingList.ecore</semanticResources>
   <semanticResources>models/shopping-list/shoppingList.genmodel</semanticResources>
-  <semanticResources>models/supermarket/Supermarket.xmi</semanticResources>
   <semanticResources>models/supermarket/supermarket.ecore</semanticResources>
   <semanticResources>models/supermarket/supermarket.genmodel</semanticResources>
-  <semanticResources>models/user-preferences/UserPrefrences.xmi</semanticResources>
   <semanticResources>models/user-preferences/userPrefrences.ecore</semanticResources>
   <semanticResources>models/user-preferences/userPrefrences.genmodel</semanticResources>
   <ownedViews xmi:type="viewpoint:DView" uid="_H5rGsO4fEfGUy8AjL_F6NA">
