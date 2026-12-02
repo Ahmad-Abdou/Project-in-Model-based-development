@@ -29,6 +29,10 @@
     <ingredients ingredient="//@ingredients.2" quantity="500.0" unit="gr"/>
     <ingredients ingredient="//@ingredients.3" quantity="200.0" unit="gr"/>
   </recipes>
+  <recipes breakfastSuitability="APPROPRIATE" dinnerSuitability="APPROPRIATE" instructions="grate chocolate and mix everything together" kcal="1600.0" lunchSuitability="APPROPRIATE" name="Sugar rush" servings="1" timeToCook="1">
+    <ingredients ingredient="//@ingredients.10" quantity="150.0" unit="gr"/>
+    <ingredients ingredient="//@ingredients.11" quantity="400.0" unit="gr"/>
+  </recipes>
   <ingredients category="Dry Goods" name="Pasta"/>
   <ingredients category="Vegetables" name="Tomato"/>
   <ingredients category="Dry Goods" name="Rice"/>
@@ -39,4 +43,6 @@
   <ingredients category="Dairy" name="Milk"/>
   <ingredients category="Dairy" name="Eggs"/>
   <ingredients category="Dry Goods" name="Sugar"/>
+  <ingredients category="Snacks" name="Chocolate"/>
+  <ingredients category="Snacks" name="Condensed Milk"/>
 </recipebook:RecipeBook>

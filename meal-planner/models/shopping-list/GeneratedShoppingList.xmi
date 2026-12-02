@@ -1,2 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<shoppingList:ShoppingList xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:shoppingList="http://www.example.org/shoppingList" xsi:schemaLocation="http://www.example.org/shoppingList shoppingList.ecore" week="1"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><shoppingList:ShoppingList xmlns:shoppingList="http://www.example.org/shoppingList" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" week="1" xmi:version="2.0" xsi:schemaLocation="http://www.example.org/shoppingList shoppingList.ecore">
+  <aisles name="Snacks">
+    <items buyQuantity="6000.0" name="Chocolate" price="900.0" quantity="5850.0" unit="gr"/>
+    <items buyQuantity="15600.0" name="Condensed Milk" price="975.0" quantity="15600.0" unit="gr"/>
+  </aisles>
+</shoppingList:ShoppingList>

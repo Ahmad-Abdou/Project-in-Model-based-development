@@ -21,9 +21,27 @@
 <body>
   <header class="page-header"><h1>Shopping list</h1><p>Week 1 · <a href="weekly-menu.html">Weekly menu</a></p></header>
   <main>
+    <table>
+      <caption>Snacks</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Needed</th><th scope="col" class="amount">Buy</th><th scope="col" class="amount">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Chocolate</span></label></td>
+          <td class="amount">5850.0 gr</td>
+          <td class="amount">6000.0 gr</td>
+          <td class="amount">900.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Condensed Milk</span></label></td>
+          <td class="amount">15600.0 gr</td>
+          <td class="amount">15600.0 gr</td>
+          <td class="amount">975.0 kr</td>
+        </tr>
+      </tbody>
+    </table>
     <p class="total"><strong>Spent</strong>
       <output class="amount" aria-live="polite"><strong id="spent">0 kr</strong> out of
-        <strong id="shopping-total">0 kr</strong></output></p>
+        <strong id="shopping-total">1875.0 kr</strong></output></p>
   </main>
   <script>
     const items = Array.from(document.querySelectorAll('.shopping-item'));

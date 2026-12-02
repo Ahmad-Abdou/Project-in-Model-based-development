@@ -1,0 +1,383 @@
+package mealPlanner;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.concurrent.ThreadLocalRandom;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import org.xml.sax.SAXException;
+
+import candidateRecipes.CandidateRecipes;
+import candidateRecipes.CandidateRecipesPackage;
+import mealSchedule.Meal;
+import mealSchedule.MealSchedule;
+import mealSchedule.MealSchedulePackage;
+import recipebook.Ingredient;
+import recipebook.Recipe;
+import recipebook.RecipeBook;
+import recipebook.RecipebookPackage;
+import shoppingList.Item;
+import shoppingList.ShoppingList;
+import shoppingList.ShoppingListPackage;
+import supermarket.Supermarket;
+import supermarket.SupermarketPackage;
+import userPrefrences.UserPrefrences;
+import userPrefrences.UserPrefrencesPackage;
+import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.util.Diagnostic;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.plugin.EcorePlugin;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
+import org.eclipse.emf.ecore.util.EContentAdapter;
+import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.xmi.XMLResource;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
+import org.eclipse.m2m.qvt.oml.BasicModelExtent;
+import org.eclipse.m2m.qvt.oml.ExecutionContextImpl;
+import org.eclipse.m2m.qvt.oml.TransformationExecutor;
+
+final class WeeklyPlan {
+	private static final String STORE = "models/supermarket/Supermarket.xmi";
+	private static final String SCHEDULE = "models/meal-schedule/GeneratedMealSchedule.xmi";
+	private static final String SHOPPING = "models/shopping-list/GeneratedShoppingList.xmi";
+    private static final Map<String, Object> SAVE_OPTIONS = Map.of(XMLResource.OPTION_ENCODING, "UTF-8");
+
+    record MealSlot(String day, String mealType) {
+        static MealSlot of(Meal meal) {
+            return new MealSlot(meal.getDay(), meal.getMealType());
+        }
+    }
+
+    record MealStatus(Meal meal, List<String> missing) {}
+    record ReplanResult(boolean saved, boolean noCandidates, List<String> unsuitableMealTypes) {}
+    record Assessment(ShoppingList shopping, double pricedTotal, double budget,
+                      List<MealStatus> meals, boolean complete) {
+        boolean overBudget() {
+            return budget > 0 && pricedTotal - budget > 0.000001;
+        }
+    }
+
+    static final class LockedMealException extends IOException {
+        LockedMealException(String message) {
+            super(message);
+        }
+    }
+
+    private final Path project;
+    private final ResourceSetImpl resources = new ResourceSetImpl();
+    private final Resource storeResource;
+    private final Resource scheduleResource;
+    private final Resource shoppingResource;
+    private final Resource book;
+    private final Resource preferences;
+    private final Runnable changed;
+    private Supermarket store;
+    private EContentAdapter modelListener() {
+        return new EContentAdapter() {
+            @Override
+            public void notifyChanged(Notification notification) {
+                super.notifyChanged(notification);
+                if (!notification.isTouch() && notification.getEventType() != Notification.REMOVING_ADAPTER
+                        && notification.getEventType() != Notification.RESOLVE) {
+                    changed.run();
+                }
+            }
+        };
+    }
+
+    WeeklyPlan(Path project, Runnable changed) throws IOException {
+        this.project = project;
+        this.changed = changed;
+        URI base = URI.createFileURI(project.toString()).appendSegment("");
+        EcorePlugin.getPlatformResourceMap().put("meal-planner", base);
+        resources.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
+        var packages = new org.eclipse.emf.ecore.EPackage[] {
+            RecipebookPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, CandidateRecipesPackage.eINSTANCE,
+            MealSchedulePackage.eINSTANCE, SupermarketPackage.eINSTANCE, ShoppingListPackage.eINSTANCE
+        };
+        String[] modelFiles = {
+            "recipe-book/recipebook.ecore",
+            "user-preferences/userPrefrences.ecore",
+            "candidate-recipes/candidateRecipes.ecore",
+            "meal-schedule/mealSchedule.ecore",
+            "supermarket/supermarket.ecore",
+            "shopping-list/shoppingList.ecore"
+        };
+        for (int i = 0; i < packages.length; i++) {
+            resources.getPackageRegistry().put(packages[i].getNsURI(), packages[i]);
+            resources.getPackageRegistry().put("platform:/resource/meal-planner/models/" + modelFiles[i], packages[i]);
+        }
+
+        book = resources.getResource(uri("models/recipe-book/RecipeBook.xmi"), true);
+        preferences = resources.getResource(uri("models/user-preferences/UserPrefrences.xmi"), true);
+        storeResource = resources.getResource(uri(STORE), true);
+        scheduleResource = resources.getResource(uri(SCHEDULE), true);
+        shoppingResource = resources.createResource(uri(SHOPPING));
+        store = (Supermarket) storeResource.getContents().getFirst();
+        storeResource.eAdapters().add(modelListener());
+        book.eAdapters().add(modelListener());
+    }
+
+    Supermarket store() {
+        return store;
+    }
+
+    Path storePath() {
+        return project.resolve(STORE);
+    }
+
+    void reloadStore(byte[] bytes) throws IOException {
+        var staged = new XMIResourceFactoryImpl().createResource(uri(STORE));
+        resources.getResources().add(staged);
+        try {
+            staged.load(new ByteArrayInputStream(bytes), Map.of());
+            if (staged.getContents().size() != 1 || !(staged.getContents().getFirst() instanceof Supermarket replacement)) {
+                throw new IOException("Supermarket.xmi must contain a Supermarket.");
+            }
+            store = replacement;
+            storeResource.getContents().set(0, replacement);
+        } finally {
+            resources.getResources().remove(staged);
+        }
+    }
+
+    RecipeBook recipeBook() {
+        return (RecipeBook) book.getContents().getFirst();
+    }
+
+    void saveCatalog(boolean storeChanged) throws IOException {
+        Resource resource = storeChanged ? storeResource : book;
+        writeModel(resource, resource.getContents().getFirst(),
+                storeChanged ? "supermarket.ecore" : "recipebook.ecore");
+    }
+
+    Assessment refresh() throws IOException {
+        return refresh(currentPreferences());
+    }
+
+    Assessment refresh(UserPrefrences settings) throws IOException {
+        Assessment assessment = assess(schedule(), settings);
+        save(shoppingResource, assessment.shopping());
+        return assessment;
+    }
+
+    ReplanResult replan(List<String> permittedFallbacks) throws IOException {
+        // Read the latest preferences before searching, including manual edits made in Eclipse.
+        preferences.unload();
+        preferences.load(Map.of());
+        return replan(currentPreferences(), permittedFallbacks, java.util.Set.of(), null);
+    }
+
+    private UserPrefrences currentPreferences() {
+        return (UserPrefrences) preferences.getContents().getFirst();
+    }
+
+    UserPrefrences preferencesSnapshot() {
+        return EcoreUtil.copy(currentPreferences());
+    }
+
+    List<Ingredient> ingredients() {
+        return List.copyOf(((RecipeBook) book.getContents().getFirst()).getIngredients());
+    }
+
+    MealSchedule schedule() {
+        return (MealSchedule) scheduleResource.getContents().getFirst();
+    }
+
+    ReplanResult replan(UserPrefrences settings, List<String> permittedFallbacks,
+                        java.util.Set<MealSlot> lockedSlots, java.util.Set<MealSlot> selectedSlots) throws IOException {
+        if (selectedSlots != null && !selectedSlots.containsAll(lockedSlots)) {
+            throw new LockedMealException("Your selection removes a locked meal. Unlock it or select that slot.");
+        }
+        if (selectedSlots != null && selectedSlots.isEmpty()) {
+            throw new LockedMealException("Select at least one meal to plan.");
+        }
+        if (selectedSlots != null) {
+            settings = EcoreUtil.copy(settings);
+            settings.setDaysPerWeek(7);
+        }
+        var lockedMeals = new java.util.HashMap<MealSlot, Recipe>();
+        for (Meal meal : schedule().getMeals()) {
+            MealSlot slot = MealSlot.of(meal);
+            if (lockedSlots.contains(slot) && meal.getRecipe() != null) {
+                if (settings.isVegetarianOnly() && !meal.getRecipe().isVegetarian()) {
+                    throw new LockedMealException(slot.day() + " " + slot.mealType()
+                            + " has a locked recipe that is not marked vegetarian. Unlock it to continue.");
+                }
+                lockedMeals.put(slot, meal.getRecipe());
+                List<String> missingIngredients = missing(meal.getRecipe());
+                if (!missingIngredients.isEmpty()) {
+                    throw new LockedMealException(slot.day() + " " + slot.mealType()
+                            + " is locked and missing " + String.join(", ", missingIngredients)
+                            + ". Unlock it to find a replacement.");
+                }
+            }
+        }
+
+        var settingsExtent = new BasicModelExtent(java.util.Collections.singletonList(settings));
+        var filters = execute("FilterCandidateRecipes", new ExecutionContextImpl(),
+                new BasicModelExtent(book.getContents()), settingsExtent);
+        var candidates = (CandidateRecipes) filters.getContents().getFirst();
+        candidates.getRecipes().removeIf(recipe -> !missing(recipe).isEmpty());
+        if (candidates.getRecipes().isEmpty() && lockedMeals.isEmpty()) {
+            return new ReplanResult(false, true, List.of());
+        }
+        int week = ((MealSchedule) scheduleResource.getContents().getFirst()).getWeek();
+        var executor = executor("GenerateMealSchedule");
+        try {
+            for (int attempt = 0; attempt < 32; attempt++) {
+                var context = new ExecutionContextImpl();
+                context.setConfigProperty("weekNumber", week);
+                context.setConfigProperty("randomSeed", ThreadLocalRandom.current().nextInt(65536));
+                for (String mealType : permittedFallbacks) {
+                    context.setConfigProperty("allow" + mealType + "Fallback", true);
+                }
+                var output = new BasicModelExtent();
+                check(executor.execute(context, new BasicModelExtent(java.util.Collections.singletonList(candidates)),
+                        settingsExtent, output));
+                var proposal = (MealSchedule) output.getContents().getFirst();
+                if (selectedSlots != null) {
+                    proposal.getMeals().removeIf(meal -> !selectedSlots.contains(MealSlot.of(meal)));
+                }
+                var remainingLocks = new java.util.HashSet<>(lockedMeals.keySet());
+                for (Meal meal : proposal.getMeals()) {
+                    MealSlot slot = MealSlot.of(meal);
+                    if (remainingLocks.remove(slot)) {
+                        meal.setRecipe(lockedMeals.get(slot));
+                    }
+                }
+                if (!remainingLocks.isEmpty()) {
+                    throw new LockedMealException("The selected number of days removes a locked meal. "
+                            + "Unlock that meal or increase the number of days.");
+                }
+                if (candidates.getRecipes().isEmpty()
+                        && proposal.getMeals().stream().anyMatch(meal -> meal.getRecipe() == null)) {
+                    return new ReplanResult(false, true, List.of());
+                }
+                List<String> unavailableTypes = proposal.getMeals().stream()
+                        .filter(meal -> meal.getRecipe() == null).map(Meal::getMealType).distinct().toList();
+                if (!unavailableTypes.isEmpty()) {
+                    return new ReplanResult(false, false, unavailableTypes);
+                }
+                var assessment = assess(proposal, settings);
+                if (!proposal.getMeals().isEmpty() && assessment.complete() && !assessment.overBudget()) {
+                    save(scheduleResource, proposal);
+                    save(shoppingResource, assessment.shopping());
+                    return new ReplanResult(true, false, List.of());
+                }
+            }
+            return new ReplanResult(false, false, List.of());
+        } finally {
+            executor.cleanup();
+        }
+    }
+
+    List<String> missing(Recipe recipe) {
+        var missing = new TreeSet<String>();
+        for (var entry : recipe.getIngredients()) {
+            var ingredient = entry.getIngredient();
+            boolean found = store.getProducts().stream().anyMatch(product ->
+                    product.isAvailable() && product.getIngredient() == ingredient
+                    && java.util.Objects.equals(product.getUnit(), entry.getUnit())
+                    && product.getPackageQuantity() > 0 && product.getPrice() >= 0);
+            if (!found) {
+                missing.add(ingredient.getName());
+            }
+        }
+        return List.copyOf(missing);
+    }
+
+    private Assessment assess(MealSchedule schedule, UserPrefrences settings) {
+        var output = execute("MealScheduleToShoppingList", new ExecutionContextImpl(),
+                new BasicModelExtent(java.util.Collections.singletonList(schedule)), new BasicModelExtent(java.util.Collections.singletonList(store)));
+        var shopping = (ShoppingList) output.getContents().getFirst();
+        List<Double> prices = shopping.getAisles().stream().flatMap(aisle -> aisle.getItems().stream())
+                .map(Item::getPrice).toList();
+        double total = prices.stream().filter(java.util.Objects::nonNull).mapToDouble(Double::doubleValue).sum();
+        var meals = new ArrayList<MealStatus>();
+        for (var meal : schedule.getMeals()) {
+            meals.add(new MealStatus(meal, meal.getRecipe() == null ? List.of() : missing(meal.getRecipe())));
+        }
+        boolean complete = prices.stream().noneMatch(java.util.Objects::isNull)
+                && meals.stream().allMatch(meal -> meal.meal().getRecipe() != null && meal.missing().isEmpty());
+        double budget = settings.getWeeklyBudget();
+        return new Assessment(shopping, total, budget, List.copyOf(meals), complete);
+    }
+
+    private BasicModelExtent execute(String name, ExecutionContextImpl context, BasicModelExtent... inputs) {
+        var executor = executor(name);
+        try {
+            var output = new BasicModelExtent();
+            var models = java.util.Arrays.copyOf(inputs, inputs.length + 1);
+            models[inputs.length] = output;
+            check(executor.execute(context, models));
+            return output;
+        } finally {
+            executor.cleanup();
+        }
+    }
+
+    private TransformationExecutor executor(String name) {
+        var executor = new TransformationExecutor(
+                uri("../meal-planner-transformations/transforms/" + name + ".qvto"),
+                resources.getPackageRegistry());
+        check(executor.loadTransformation());
+        return executor;
+    }
+
+    private URI uri(String path) {
+        return URI.createFileURI(project.resolve(path).normalize().toString());
+    }
+
+    private static void save(Resource resource, org.eclipse.emf.ecore.EObject root) throws IOException {
+        resource.getContents().clear();
+        resource.getContents().add(root);
+        writeModel(resource, root, root instanceof MealSchedule ? "mealSchedule.ecore" : "shoppingList.ecore");
+    }
+
+    private static void writeModel(Resource resource, org.eclipse.emf.ecore.EObject root, String metamodel)
+            throws IOException {
+        // Preserve the local Ecore reference for Eclipse's dynamic XMI editor and QVTo launches.
+        var bytes = new ByteArrayOutputStream();
+        resource.save(bytes, SAVE_OPTIONS);
+        Path output = Path.of(resource.getURI().toFileString());
+        Path temporary = Files.createTempFile(output.getParent(), ".plan-", ".tmp");
+        try {
+            var parser = DocumentBuilderFactory.newNSInstance();
+            parser.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            var document = parser.newDocumentBuilder().parse(new ByteArrayInputStream(bytes.toByteArray()));
+            var element = document.getDocumentElement();
+            element.setAttributeNS(XMLConstants.XMLNS_ATTRIBUTE_NS_URI, "xmlns:xsi",
+                    XMLConstants.W3C_XML_SCHEMA_INSTANCE_NS_URI);
+            element.setAttributeNS(XMLConstants.W3C_XML_SCHEMA_INSTANCE_NS_URI, "xsi:schemaLocation",
+                    root.eClass().getEPackage().getNsURI() + " " + metamodel);
+            var writer = TransformerFactory.newInstance().newTransformer();
+            writer.transform(new DOMSource(document), new StreamResult(temporary.toFile()));
+            Files.move(temporary, output, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (ParserConfigurationException | SAXException | TransformerException exception) {
+            throw new IOException("Could not save " + output.getFileName(), exception);
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
+    }
+
+    private static void check(Diagnostic diagnostic) {
+        if (diagnostic.getSeverity() >= Diagnostic.ERROR) {
+            throw new IllegalStateException(diagnostic.toString(), diagnostic.getException());
+        }
+    }
+}
