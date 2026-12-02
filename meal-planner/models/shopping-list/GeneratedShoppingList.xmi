@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><shoppingList:ShoppingList xmlns:shoppingList="http://www.example.org/shoppingList" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" week="1" xmi:version="2.0" xsi:schemaLocation="http://www.example.org/shoppingList shoppingList.ecore">
+  <aisles name="Dairy">
+    <items buyQuantity="36.0" name="Eggs" price="36.0" quantity="36.0" unit="pcs"/>
+    <items buyQuantity="3000.0" name="Milk" price="24.0" quantity="2250.0" unit="ml"/>
+  </aisles>
+  <aisles name="Vegetables">
+    <items buyQuantity="3000.0" name="Pepper" price="42.0" quantity="3000.0" unit="gr"/>
+    <items buyQuantity="2000.0" name="Onion" price="8.0" quantity="1800.0" unit="gr"/>
+  </aisles>
+  <aisles name="Pantry">
+    <items buyQuantity="1000.0" name="Oil" price="24.0" quantity="870.0" unit="ml"/>
+  </aisles>
+  <aisles name="Dry Goods">
+    <items buyQuantity="8000.0" name="Rice" price="80.0" quantity="7800.0" unit="gr"/>
+    <items buyQuantity="1000.0" name="Oats" price="9.0" quantity="720.0" unit="gr"/>
+  </aisles>
+</shoppingList:ShoppingList>

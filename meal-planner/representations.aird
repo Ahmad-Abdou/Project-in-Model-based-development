@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewpoint:DAnalysis xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description" uid="_zi9sQO4eEfGUy8AjL_F6NA" selectedViews="_H5rGsO4fEfGUy8AjL_F6NA" version="15.4.1.202403191723">
+  <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/recipe-book/recipebook.aird#_VxGUEO4gEfGUy8AjL_F6NA"/>
+  <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/meal-schedule/mealSchedule.aird#_SUvsgO4hEfGUy8AjL_F6NA"/>
+  <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/supermarket/Supermarket.aird#_7Q_AgO4hEfGUy8AjL_F6NA"/>
+  <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/user-preferences/userPreferences.aird#_WA2VYO4iEfGUy8AjL_F6NA"/>
+  <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/candidate-recipes/candidateRecipes.aird#_COvK4O4kEfGUy8AjL_F6NA"/>
+  <referencedAnalysis xmi:type="viewpoint:DAnalysis" href="models/shopping-list/shoppingList.aird#_Wd0TUO4kEfGUy8AjL_F6NA"/>
+  <semanticResources>models/candidate-recipes/CandidateRecipes.xmi</semanticResources>
+  <semanticResources>models/recipe-book/RecipeBook.xmi</semanticResources>
+  <semanticResources>models/candidate-recipes/candidateRecipes.ecore</semanticResources>
+  <semanticResources>models/recipe-book/recipebook.ecore</semanticResources>
+  <semanticResources>models/candidate-recipes/candidateRecipes.genmodel</semanticResources>
+  <semanticResources>models/recipe-book/recipebook.genmodel</semanticResources>
+  <semanticResources>models/meal-schedule/GeneratedMealSchedule.xmi</semanticResources>
+  <semanticResources>models/meal-schedule/mealSchedule.ecore</semanticResources>
+  <semanticResources>models/meal-schedule/mealSchedule.genmodel</semanticResources>
+  <semanticResources>models/shopping-list/GeneratedShoppingList.xmi</semanticResources>
+  <semanticResources>models/shopping-list/shoppingList.ecore</semanticResources>
+  <semanticResources>models/shopping-list/shoppingList.genmodel</semanticResources>
+  <semanticResources>models/supermarket/Supermarket.xmi</semanticResources>
+  <semanticResources>models/supermarket/supermarket.ecore</semanticResources>
+  <semanticResources>models/supermarket/supermarket.genmodel</semanticResources>
+  <semanticResources>models/user-preferences/UserPrefrences.xmi</semanticResources>
+  <semanticResources>models/user-preferences/userPrefrences.ecore</semanticResources>
+  <semanticResources>models/user-preferences/userPrefrences.genmodel</semanticResources>
+  <ownedViews xmi:type="viewpoint:DView" uid="_H5rGsO4fEfGUy8AjL_F6NA">
+    <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
+  </ownedViews>
+</viewpoint:DAnalysis>

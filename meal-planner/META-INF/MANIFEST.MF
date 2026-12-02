@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Meal Planner
+Bundle-SymbolicName: meal.planner
+Bundle-Version: 1.0.0.qualifier
+Automatic-Module-Name: meal.planner
+Bundle-RequiredExecutionEnvironment: JavaSE-25

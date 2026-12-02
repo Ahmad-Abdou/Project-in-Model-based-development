@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><supermarket:Supermarket xmlns:supermarket="http://www.example.org/supermarket" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xsi:schemaLocation="http://www.example.org/supermarket supermarket.ecore">
+  <products name="Pasta" packageQuantity="500.0" price="15.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.0"/>
+  </products>
+  <products name="Tomatoe" packageQuantity="300.0" price="3.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.1"/>
+  </products>
+  <products name="Rice" packageQuantity="1000.0" price="10.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.2"/>
+  </products>
+  <products name="Pepper" packageQuantity="500.0" price="7.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.3"/>
+  </products>
+  <products name="Onion" packageQuantity="500.0" price="2.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.4"/>
+  </products>
+  <products name="Oil" packageQuantity="500.0" price="12.0" unit="ml">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.5"/>
+  </products>
+  <products name="Oats" packageQuantity="1000.0" price="9.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.6"/>
+  </products>
+  <products name="Milk" packageQuantity="1000.0" price="8.0" unit="ml">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.7"/>
+  </products>
+  <products name="Eggs" packageQuantity="12.0" price="12.0" unit="pcs">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.8"/>
+  </products>
+  <products name="Sugar" packageQuantity="500.0" price="20.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.9"/>
+  </products>
+  <products name="Sugar" packageQuantity="1000.0" price="30.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.9"/>
+  </products>
+  <aisles>Dry Goods</aisles>
+  <aisles>Vegetables</aisles>
+  <aisles>Pantry</aisles>
+  <aisles>Dairy</aisles>
+  <aisles>Snacks</aisles>
+</supermarket:Supermarket>

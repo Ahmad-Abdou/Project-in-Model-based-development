@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
+  <viewpoint:DAnalysis uid="_SUvsgO4hEfGUy8AjL_F6NA" selectedViews="_SU3BQO4hEfGUy8AjL_F6NA" version="15.4.1.202403191723">
+    <semanticResources>../candidate-recipes/CandidateRecipes.xmi</semanticResources>
+    <semanticResources>../recipe-book/RecipeBook.xmi</semanticResources>
+    <semanticResources>../candidate-recipes/candidateRecipes.ecore</semanticResources>
+    <semanticResources>../recipe-book/recipebook.ecore</semanticResources>
+    <semanticResources>../candidate-recipes/candidateRecipes.genmodel</semanticResources>
+    <semanticResources>../recipe-book/recipebook.genmodel</semanticResources>
+    <semanticResources>GeneratedMealSchedule.xmi</semanticResources>
+    <semanticResources>mealSchedule.ecore</semanticResources>
+    <semanticResources>mealSchedule.genmodel</semanticResources>
+    <semanticResources>../shopping-list/GeneratedShoppingList.xmi</semanticResources>
+    <semanticResources>../shopping-list/shoppingList.ecore</semanticResources>
+    <semanticResources>../shopping-list/shoppingList.genmodel</semanticResources>
+    <semanticResources>../supermarket/Supermarket.xmi</semanticResources>
+    <semanticResources>../supermarket/supermarket.ecore</semanticResources>
+    <semanticResources>../supermarket/supermarket.genmodel</semanticResources>
+    <semanticResources>../user-preferences/UserPrefrences.xmi</semanticResources>
+    <semanticResources>../user-preferences/userPrefrences.ecore</semanticResources>
+    <semanticResources>../user-preferences/userPrefrences.genmodel</semanticResources>
+    <ownedViews xmi:type="viewpoint:DView" uid="_SU3BQO4hEfGUy8AjL_F6NA">
+      <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_1647AO4gEfGUy8AjL_F6NA" name="Meal Schedule" repPath="#_164T8O4gEfGUy8AjL_F6NA" changeId="1796196145964">
+        <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
+        <target xmi:type="ecore:EPackage" href="mealSchedule.ecore#/"/>
+      </ownedRepresentationDescriptors>
+    </ownedViews>
+  </viewpoint:DAnalysis>
+  <diagram:DSemanticDiagram uid="_164T8O4gEfGUy8AjL_F6NA">
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_-6JVAO4gEfGUy8AjL_F6NA" source="GMF_DIAGRAMS">
+      <data xmi:type="notation:Diagram" xmi:id="_-6JVAe4gEfGUy8AjL_F6NA" type="Sirius" element="_164T8O4gEfGUy8AjL_F6NA" measurementUnit="Pixel">
+        <children xmi:type="notation:Node" xmi:id="_GQFn0-4hEfGUy8AjL_F6NA" type="2003" element="_GQB9cO4hEfGUy8AjL_F6NA">
+          <children xmi:type="notation:Node" xmi:id="_GQFn1u4hEfGUy8AjL_F6NA" type="5007"/>
+          <children xmi:type="notation:Node" xmi:id="_GQFn1-4hEfGUy8AjL_F6NA" type="7004">
+            <children xmi:type="notation:Node" xmi:id="_GQGO4O4hEfGUy8AjL_F6NA" type="3010" element="_GQDypO4hEfGUy8AjL_F6NA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_GQGO4e4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8" bold="true"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_GQGO4u4hEfGUy8AjL_F6NA"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_GQGO4-4hEfGUy8AjL_F6NA" type="3010" element="_GQEZsO4hEfGUy8AjL_F6NA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_GQGO5O4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8" bold="true"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_GQGO5e4hEfGUy8AjL_F6NA"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_GQGO5u4hEfGUy8AjL_F6NA" type="3010" element="_GQEZsu4hEfGUy8AjL_F6NA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_GQGO5-4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8" bold="true"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_GQGO6O4hEfGUy8AjL_F6NA"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_GQGO6e4hEfGUy8AjL_F6NA" type="3010" element="_GQEZtO4hEfGUy8AjL_F6NA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_GQGO6u4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_GQGO6-4hEfGUy8AjL_F6NA"/>
+            </children>
+            <styles xmi:type="notation:SortingStyle" xmi:id="_GQFn2O4hEfGUy8AjL_F6NA"/>
+            <styles xmi:type="notation:FilteringStyle" xmi:id="_GQFn2e4hEfGUy8AjL_F6NA"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_GQFn1O4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_GQFn1e4hEfGUy8AjL_F6NA" x="303" y="81"/>
+        </children>
+        <children xmi:type="notation:Node" xmi:id="_GQFn2u4hEfGUy8AjL_F6NA" type="2003" element="_GQCkgu4hEfGUy8AjL_F6NA">
+          <children xmi:type="notation:Node" xmi:id="_GQFn3e4hEfGUy8AjL_F6NA" type="5007"/>
+          <children xmi:type="notation:Node" xmi:id="_GQFn3u4hEfGUy8AjL_F6NA" type="7004">
+            <children xmi:type="notation:Node" xmi:id="_GQGO7O4hEfGUy8AjL_F6NA" type="3010" element="_GQFAwe4hEfGUy8AjL_F6NA">
+              <styles xmi:type="notation:FontStyle" xmi:id="_GQGO7e4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8" bold="true"/>
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_GQGO7u4hEfGUy8AjL_F6NA"/>
+            </children>
+            <styles xmi:type="notation:SortingStyle" xmi:id="_GQFn3-4hEfGUy8AjL_F6NA"/>
+            <styles xmi:type="notation:FilteringStyle" xmi:id="_GQFn4O4hEfGUy8AjL_F6NA"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_GQFn2-4hEfGUy8AjL_F6NA" fontName=".AppleSystemUIFont" fontHeight="8"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_GQFn3O4hEfGUy8AjL_F6NA" x="303" y="293"/>
+        </children>
+        <styles xmi:type="notation:DiagramStyle" xmi:id="_-6JVAu4gEfGUy8AjL_F6NA"/>
+        <edges xmi:type="notation:Edge" xmi:id="_GQGO7-4hEfGUy8AjL_F6NA" type="4001" element="_GQFAw-4hEfGUy8AjL_F6NA" source="_GQFn2u4hEfGUy8AjL_F6NA" target="_GQFn0-4hEfGUy8AjL_F6NA">
+          <children xmi:type="notation:Node" xmi:id="_GQGO8-4hEfGUy8AjL_F6NA" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_GQGO9O4hEfGUy8AjL_F6NA" x="1" y="55"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_GQGO9e4hEfGUy8AjL_F6NA" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_GQGO9u4hEfGUy8AjL_F6NA" x="14" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_GQGO9-4hEfGUy8AjL_F6NA" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_GQGO-O4hEfGUy8AjL_F6NA" x="-21" y="-2"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_GQGO8O4hEfGUy8AjL_F6NA" routing="Rectilinear"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_GQGO8e4hEfGUy8AjL_F6NA" fontColor="7490599" fontName=".AppleSystemUIFont" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_GQGO8u4hEfGUy8AjL_F6NA" points="[-7, -49, -7, 163]$[-7, -113, -7, 99]$[4, -113, 4, 99]$[4, -163, 4, 49]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_GQGO-e4hEfGUy8AjL_F6NA" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_GQGO-u4hEfGUy8AjL_F6NA" id="(0.5,0.5)"/>
+        </edges>
+      </data>
+    </ownedAnnotationEntries>
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_-6KjIO4gEfGUy8AjL_F6NA" source="DANNOTATION_CUSTOMIZATION_KEY">
+      <data xmi:type="diagram:ComputedStyleDescriptionRegistry" uid="_-6KjIe4gEfGUy8AjL_F6NA">
+        <computedStyleDescriptions xmi:type="style:BundledImageDescription" xmi:id="_GQDype4hEfGUy8AjL_F6NA" labelExpression="service:render" labelAlignment="LEFT" tooltipExpression="service:renderTooltip" sizeComputationExpression="1">
+          <borderColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <labelFormat>bold</labelFormat>
+          <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <color xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+        </computedStyleDescriptions>
+        <computedStyleDescriptions xmi:type="style:EdgeStyleDescription" xmi:id="_GQFAxO4hEfGUy8AjL_F6NA" sourceArrow="FillDiamond" routingStyle="manhattan">
+          <strokeColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          <centerLabelStyleDescription xmi:type="style:CenterLabelStyleDescription" xmi:id="_GQFAxe4hEfGUy8AjL_F6NA" showIcon="false" labelExpression="service:render">
+            <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='black']"/>
+          </centerLabelStyleDescription>
+          <endLabelStyleDescription xmi:type="style:EndLabelStyleDescription" xmi:id="_GQFAxu4hEfGUy8AjL_F6NA" labelSize="6" showIcon="false" labelExpression="service:eKeysLabel">
+            <labelColor xmi:type="description:SystemColor" href="environment:/viewpoint#//@systemColors/@entries[name='dark_blue']"/>
+          </endLabelStyleDescription>
+        </computedStyleDescriptions>
+      </data>
+    </ownedAnnotationEntries>
+    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_GQB9cO4hEfGUy8AjL_F6NA" name="Meal" tooltipText="" incomingEdges="_GQFAw-4hEfGUy8AjL_F6NA" width="12" height="10">
+      <target xmi:type="ecore:EClass" href="mealSchedule.ecore#//Meal"/>
+      <semanticElements xmi:type="ecore:EClass" href="mealSchedule.ecore#//Meal"/>
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_GQCkgO4hEfGUy8AjL_F6NA" borderSize="1" borderSizeComputationExpression="1" backgroundStyle="Liquid" foregroundColor="255,252,216">
+        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_GQDypO4hEfGUy8AjL_F6NA" name="day : EString" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//Meal/day"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//Meal/day"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_GQDypu4hEfGUy8AjL_F6NA" labelAlignment="LEFT" description="_GQDype4hEfGUy8AjL_F6NA">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_GQEZsO4hEfGUy8AjL_F6NA" name="mealType : EString" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//Meal/mealType"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//Meal/mealType"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_GQEZse4hEfGUy8AjL_F6NA" labelAlignment="LEFT" description="_GQDype4hEfGUy8AjL_F6NA">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_GQEZsu4hEfGUy8AjL_F6NA" name="servings : EInt" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//Meal/servings"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//Meal/servings"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_GQEZs-4hEfGUy8AjL_F6NA" labelAlignment="LEFT" description="_GQDype4hEfGUy8AjL_F6NA">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
+      </ownedElements>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_GQEZtO4hEfGUy8AjL_F6NA" name=" recipe : Recipe" tooltipText="">
+        <target xmi:type="ecore:EReference" href="mealSchedule.ecore#//Meal/recipe"/>
+        <semanticElements xmi:type="ecore:EReference" href="mealSchedule.ecore#//Meal/recipe"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_GQFAwO4hEfGUy8AjL_F6NA" labelAlignment="LEFT" color="114,159,207">
+          <description xmi:type="style:BundledImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EReferenceNode']"/>
+      </ownedElements>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_GQCkgu4hEfGUy8AjL_F6NA" name="MealSchedule" tooltipText="" outgoingEdges="_GQFAw-4hEfGUy8AjL_F6NA" width="12" height="10">
+      <target xmi:type="ecore:EClass" href="mealSchedule.ecore#//MealSchedule"/>
+      <semanticElements xmi:type="ecore:EClass" href="mealSchedule.ecore#//MealSchedule"/>
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_GQCkg-4hEfGUy8AjL_F6NA" borderSize="1" borderSizeComputationExpression="1" backgroundStyle="Liquid" foregroundColor="255,252,216">
+        <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']"/>
+      <ownedElements xmi:type="diagram:DNodeListElement" uid="_GQFAwe4hEfGUy8AjL_F6NA" name="week : EInt" tooltipText="">
+        <target xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//MealSchedule/week"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="mealSchedule.ecore#//MealSchedule/week"/>
+        <ownedStyle xmi:type="diagram:BundledImage" uid="_GQFAwu4hEfGUy8AjL_F6NA" labelAlignment="LEFT" description="_GQDype4hEfGUy8AjL_F6NA">
+          <labelFormat>bold</labelFormat>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@containerMappings[name='EC%20EClass']/@subNodeMappings[name='EC%20EAttribute']"/>
+      </ownedElements>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_GQFAw-4hEfGUy8AjL_F6NA" name="[0..*] meals" sourceNode="_GQCkgu4hEfGUy8AjL_F6NA" targetNode="_GQB9cO4hEfGUy8AjL_F6NA">
+      <target xmi:type="ecore:EReference" href="mealSchedule.ecore#//MealSchedule/meals"/>
+      <semanticElements xmi:type="ecore:EReference" href="mealSchedule.ecore#//MealSchedule/meals"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_GQFAx-4hEfGUy8AjL_F6NA" description="_GQFAxO4hEfGUy8AjL_F6NA" sourceArrow="FillDiamond" routingStyle="manhattan" strokeColor="0,0,0">
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_GQFAye4hEfGUy8AjL_F6NA" showIcon="false"/>
+        <endLabelStyle xmi:type="diagram:EndLabelStyle" uid="_GQFAyO4hEfGUy8AjL_F6NA" showIcon="false" labelColor="39,76,114">
+          <customFeatures>labelSize</customFeatures>
+        </endLabelStyle>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@edgeMappings[name='EC_EReference']"/>
+    </ownedDiagramElements>
+    <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
+    <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_164T8e4gEfGUy8AjL_F6NA"/>
+    <activatedLayers xmi:type="description_1:Layer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer"/>
+    <activatedLayers xmi:type="description_1:AdditionalLayer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@additionalLayers[name='Package']"/>
+    <activatedLayers xmi:type="description_1:AdditionalLayer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@additionalLayers[name='Validation']"/>
+    <target xmi:type="ecore:EPackage" href="mealSchedule.ecore#/"/>
+  </diagram:DSemanticDiagram>
+</xmi:XMI>
