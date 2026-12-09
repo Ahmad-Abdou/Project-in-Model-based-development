@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="recipebook" nsURI="http://www.example.org/recipebook" nsPrefix="recipebook">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
+  <eAnnotations source="http://www.eclipse.org/OCL/Import">
+    <details key="ecore" value="http://www.eclipse.org/emf/2002/Ecore"/>
+  </eAnnotations>
   <eClassifiers xsi:type="ecore:EClass" name="Recipe">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="positiveServings positiveCookTime hasName hasIngredients noDuplicateIngredients nonNegativeNutrition"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="positiveServings" value="servings > 0"/>
+      <details key="positiveCookTime" value="timeToCook > 0"/>
+      <details key="hasName" value="name.size() > 0"/>
+      <details key="hasIngredients" value="ingredients->notEmpty()"/>
+      <details key="noDuplicateIngredients" value="ingredients->isUnique(ingredient)"/>
+      <details key="nonNegativeNutrition" value="&#xA;&#x9;&#x9;&#x9;(carbs.oclIsUndefined() or carbs >= 0) and&#xA;&#x9;&#x9;&#x9;(protein.oclIsUndefined() or protein >= 0) and&#xA;&#x9;&#x9;&#x9;(fats.oclIsUndefined() or fats >= 0) and&#xA;&#x9;&#x9;&#x9;(kcal.oclIsUndefined() or kcal >= 0)"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="servings" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
@@ -15,17 +34,35 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="protein" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDoubleObject"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="fats" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDoubleObject"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="kcal" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDoubleObject"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="breakfastSuitability" eType="#//Suitability" defaultValueLiteral="SO_SO"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="lunchSuitability" eType="#//Suitability" defaultValueLiteral="SO_SO"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dinnerSuitability" eType="#//Suitability" defaultValueLiteral="SO_SO"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="vegetarian" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="breakfastSuitability" eType="#//Suitability"
+        defaultValueLiteral="SO_SO"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="lunchSuitability" eType="#//Suitability"
+        defaultValueLiteral="SO_SO"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dinnerSuitability" eType="#//Suitability"
+        defaultValueLiteral="SO_SO"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="vegetarian" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Ingredient">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="hasName hasCategory"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="hasName" value="name.size() > 0"/>
+      <details key="hasCategory" value="category.size() > 0"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="category" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RecipeIngredient">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="positiveQuantity hasUnit"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="positiveQuantity" value="quantity > 0"/>
+      <details key="hasUnit" value="unit.size() > 0"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="quantity" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="unit" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -33,6 +70,14 @@
         eType="#//Ingredient"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="RecipeBook">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="uniqueRecipeNames uniqueIngredientNames ingredientsInCatalog"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="uniqueRecipeNames" value="recipes->isUnique(name)"/>
+      <details key="uniqueIngredientNames" value="ingredients->isUnique(name)"/>
+      <details key="ingredientsInCatalog" value="&#xA;&#x9;&#x9;&#x9;recipes.ingredients.ingredient->asSet()->forAll(i | ingredients->includes(i))"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EReference" name="recipes" upperBound="-1"
         eType="#//Recipe" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="ingredients" upperBound="-1"

@@ -18,7 +18,8 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getIngredient()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='hasName hasCategory'"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot hasName='name.size() &gt; 0' hasCategory='category.size() &gt; 0'"
  * @generated
  */
 public interface Ingredient extends EObject {

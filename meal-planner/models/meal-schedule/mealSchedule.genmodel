@@ -7,6 +7,9 @@
     importerID="org.eclipse.emf.importer.ecore" complianceLevel="25.0" copyrightFields="false"
     usedGenPackages="../recipe-book/recipebook.genmodel#//recipebook" operationReflection="true"
     importOrganizing="true">
+  <genAnnotations source="http://www.eclipse.org/OCL/GenModel">
+    <details key="Use Delegates" value="true"/>
+  </genAnnotations>
   <foreignModel>mealSchedule.ecore</foreignModel>
   <testsDirectory xsi:nil="true"/>
   <genPackages prefix="MealSchedule" disposableProviderFactory="true" ecorePackage="mealSchedule.ecore#/">

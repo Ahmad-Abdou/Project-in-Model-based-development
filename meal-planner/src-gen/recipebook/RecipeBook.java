@@ -20,7 +20,8 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getRecipeBook()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='uniqueRecipeNames uniqueIngredientNames ingredientsInCatalog'"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot uniqueRecipeNames='recipes-&gt;isUnique(name)' uniqueIngredientNames='ingredients-&gt;isUnique(name)' ingredientsInCatalog='\n\t\t\trecipes.ingredients.ingredient-&gt;asSet()-&gt;forAll(i | ingredients-&gt;includes(i))'"
  * @generated
  */
 public interface RecipeBook extends EObject {

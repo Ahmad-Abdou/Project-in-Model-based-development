@@ -31,7 +31,8 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getRecipe()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='positiveServings positiveCookTime hasName hasIngredients noDuplicateIngredients nonNegativeNutrition'"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot positiveServings='servings &gt; 0' positiveCookTime='timeToCook &gt; 0' hasName='name.size() &gt; 0' hasIngredients='ingredients-&gt;notEmpty()' noDuplicateIngredients='ingredients-&gt;isUnique(ingredient)' nonNegativeNutrition='\n\t\t\t(carbs.oclIsUndefined() or carbs &gt;= 0) and\n\t\t\t(protein.oclIsUndefined() or protein &gt;= 0) and\n\t\t\t(fats.oclIsUndefined() or fats &gt;= 0) and\n\t\t\t(kcal.oclIsUndefined() or kcal &gt;= 0)'"
  * @generated
  */
 public interface Recipe extends EObject {
@@ -308,7 +309,7 @@ public interface Recipe extends EObject {
 	 * @return the value of the '<em>Vegetarian</em>' attribute.
 	 * @see #setVegetarian(boolean)
 	 * @see recipebook.RecipebookPackage#getRecipe_Vegetarian()
-	 * @model
+	 * @model required="true"
 	 * @generated
 	 */
 	boolean isVegetarian();

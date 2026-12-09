@@ -19,7 +19,8 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getRecipeIngredient()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='positiveQuantity hasUnit'"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot positiveQuantity='quantity &gt; 0' hasUnit='unit.size() &gt; 0'"
  * @generated
  */
 public interface RecipeIngredient extends EObject {

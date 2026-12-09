@@ -1,7 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<candidateRecipes:CandidateRecipes xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:candidateRecipes="http://www.example.org/candidateRecipes" xsi:schemaLocation="http://www.example.org/candidateRecipes candidateRecipes.ecore">
-  <recipes href="../recipe-book/RecipeBook.xmi#//@recipes.1"/>
-  <recipes href="../recipe-book/RecipeBook.xmi#//@recipes.2"/>
-  <recipes href="../recipe-book/RecipeBook.xmi#//@recipes.3"/>
-  <recipes href="../recipe-book/RecipeBook.xmi#//@recipes.4"/>
-</candidateRecipes:CandidateRecipes>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"/>

@@ -8,6 +8,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import recipebook.Ingredient;
@@ -17,6 +18,7 @@ import recipebook.RecipeIngredient;
 import recipebook.RecipebookFactory;
 import recipebook.RecipebookPackage;
 import recipebook.Suitability;
+import recipebook.util.RecipebookValidator;
 
 /**
  * <!-- begin-user-doc -->
@@ -115,6 +117,14 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 
 		// Initialize created meta-data
 		theRecipebookPackage.initializePackageContents();
+
+		// Register package validator
+		EValidator.Registry.INSTANCE.put(theRecipebookPackage, new EValidator.Descriptor() {
+			@Override
+			public EValidator getEValidator() {
+				return RecipebookValidator.INSTANCE;
+			}
+		});
 
 		// Mark meta-data to indicate it can't be changed
 		theRecipebookPackage.freeze();
@@ -496,7 +506,7 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 		initEAttribute(getRecipe_DinnerSuitability(), this.getSuitability(), "dinnerSuitability", "SO_SO", 0, 1,
 				Recipe.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
-		initEAttribute(getRecipe_Vegetarian(), ecorePackage.getEBoolean(), "vegetarian", null, 0, 1, Recipe.class,
+		initEAttribute(getRecipe_Vegetarian(), ecorePackage.getEBoolean(), "vegetarian", null, 1, 1, Recipe.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(ingredientEClass, Ingredient.class, "Ingredient", !IS_ABSTRACT, !IS_INTERFACE,
@@ -535,6 +545,67 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/OCL/Import
+		createImportAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation(this, source,
+				new String[] { "invocationDelegates", "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot",
+						"settingDelegates", "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot", "validationDelegates",
+						"http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot" });
+		addAnnotation(recipeEClass, source, new String[] { "constraints",
+				"positiveServings positiveCookTime hasName hasIngredients noDuplicateIngredients nonNegativeNutrition" });
+		addAnnotation(ingredientEClass, source, new String[] { "constraints", "hasName hasCategory" });
+		addAnnotation(recipeIngredientEClass, source, new String[] { "constraints", "positiveQuantity hasUnit" });
+		addAnnotation(recipeBookEClass, source,
+				new String[] { "constraints", "uniqueRecipeNames uniqueIngredientNames ingredientsInCatalog" });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/OCL/Import</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createImportAnnotations() {
+		String source = "http://www.eclipse.org/OCL/Import";
+		addAnnotation(this, source, new String[] { "ecore", "http://www.eclipse.org/emf/2002/Ecore" });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation(recipeEClass, source, new String[] { "positiveServings", "servings > 0", "positiveCookTime",
+				"timeToCook > 0", "hasName", "name.size() > 0", "hasIngredients", "ingredients->notEmpty()",
+				"noDuplicateIngredients", "ingredients->isUnique(ingredient)", "nonNegativeNutrition",
+				"\n\t\t\t(carbs.oclIsUndefined() or carbs >= 0) and\n\t\t\t(protein.oclIsUndefined() or protein >= 0) and\n\t\t\t(fats.oclIsUndefined() or fats >= 0) and\n\t\t\t(kcal.oclIsUndefined() or kcal >= 0)" });
+		addAnnotation(ingredientEClass, source,
+				new String[] { "hasName", "name.size() > 0", "hasCategory", "category.size() > 0" });
+		addAnnotation(recipeIngredientEClass, source,
+				new String[] { "positiveQuantity", "quantity > 0", "hasUnit", "unit.size() > 0" });
+		addAnnotation(recipeBookEClass, source,
+				new String[] { "uniqueRecipeNames", "recipes->isUnique(name)", "uniqueIngredientNames",
+						"ingredients->isUnique(name)", "ingredientsInCatalog",
+						"\n\t\t\trecipes.ingredients.ingredient->asSet()->forAll(i | ingredients->includes(i))" });
 	}
 
 } //RecipebookPackageImpl

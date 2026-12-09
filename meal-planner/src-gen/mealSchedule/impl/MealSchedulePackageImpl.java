@@ -6,11 +6,13 @@ import mealSchedule.Meal;
 import mealSchedule.MealSchedule;
 import mealSchedule.MealScheduleFactory;
 import mealSchedule.MealSchedulePackage;
+import mealSchedule.util.MealScheduleValidator;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
+import org.eclipse.emf.ecore.EValidator;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
@@ -95,6 +97,9 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 
 		// Initialize created meta-data
 		theMealSchedulePackage.initializePackageContents();
+
+		EValidator.Registry.INSTANCE.put(theMealSchedulePackage,
+				(EValidator.Descriptor) () -> MealScheduleValidator.INSTANCE);
 
 		// Mark meta-data to indicate it can't be changed
 		theMealSchedulePackage.freeze();
@@ -281,6 +286,18 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 
 		// Create resource
 		createResource(eNS_URI);
+
+		addAnnotation(this, "http://www.eclipse.org/OCL/Import", new String[] {
+				"ecore", "http://www.eclipse.org/emf/2002/Ecore",
+				"recipebook", "../recipe-book/recipebook.ecore#/" });
+		addAnnotation(this, "http://www.eclipse.org/emf/2002/Ecore", new String[] {
+				"invocationDelegates", "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot",
+				"settingDelegates", "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot",
+				"validationDelegates", "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot" });
+		addAnnotation(mealScheduleEClass, "http://www.eclipse.org/emf/2002/Ecore", new String[] {
+				"constraints", "uniqueMealSlots" });
+		addAnnotation(mealScheduleEClass, "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot", new String[] {
+				"uniqueMealSlots", "\n    meals->isUnique(m | Tuple{day = m.day, mealType = m.mealType})" });
 	}
 
 } //MealSchedulePackageImpl
