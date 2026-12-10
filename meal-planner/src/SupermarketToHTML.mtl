@@ -1,6 +1,7 @@
 [comment encoding = UTF-8 /]
 [module SupermarketToHTML('http://www.example.org/supermarket')/]
 
+[comment open the live supermarket editor from the exported page/]
 [comment @main/]
 [template public generateSupermarket(model : supermarket::Supermarket)]
   [file ('supermarket.html', overwrite, 'UTF-8')]
@@ -10,7 +11,7 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta http-equiv="refresh" content="0; url=http://127.0.0.1:18765/supermarket">
-      <title>Supermarket · Shopping Playground</title>
+      <title>Supermarket</title>
     </head>
     <body>
       <h1>Supermarket</h1>
@@ -19,4 +20,33 @@
     </body>
     </html>
   [/file]
+[/template]
+
+[comment render the editor using the product rows and forms from java/]
+[template public renderLiveSupermarket(message : String, content : String)]
+[file ('supermarket.html', overwrite, 'UTF-8')]
+  <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supermarket</title>
+  <link rel="stylesheet" href="/platform.css">
+  <style>
+  section { margin: 1rem 0; padding: 1rem 0 }
+  form, .row { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem }
+  form { margin-block: .6rem }
+  label > :is(input:not(['['/]type=checkbox[']'/]), select, textarea) { display: block }
+  input['['/]type=number[']'/] { width: 8rem }
+  ['['/]hidden[']'/] { display: none !important }
+  .wide { flex-basis: 100% }
+  .product { padding-bottom: .85rem }
+  .product strong { flex: 1 1 12rem }
+  .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem }
+  .recipe-card { background: var(--surface); padding: 1rem }
+  .recipe-card.is-editing { background: var(--accent-soft); }
+  .recipe-card h3 { margin: 0 0 .4rem; overflow-wrap: anywhere }
+  .recipe-card p { color: var(--accent-text); font-size: .9rem; margin: 0 }
+  #ingredient-rows > div { margin-block: .5rem }
+  </style>
+  <body class="supermarket"><header class="page-header"><h1>Supermarket</h1></header><p role="status">[message/]</p>
+  [content/]
+  </body></html>
+[/file]
 [/template]

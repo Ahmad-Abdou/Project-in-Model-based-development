@@ -1,31 +1,43 @@
 [comment encoding = UTF-8 /]
 [module ShoppingListToHTML('http://www.example.org/shoppingList')/]
+[comment show what to buy and let the browser track checked items/]
 [comment @main/]
 [template public generateShoppingList(list : shoppingList::ShoppingList)]
+  [list.renderShoppingList('', '')/]
+[/template]
+
+[template public renderShoppingList(list : shoppingList::ShoppingList, budgetLabel : String, overBudgetBy : String)]
 [file ('shopping-list.html', overwrite, 'UTF-8')]
   <!doctype html>
   <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shopping List · Week [list.week/]</title>
+    <title>Shopping List (Week [list.week/])</title>
     <link rel="stylesheet" href="platform.css">
     <style>
-      a, caption { color: var(--accent); }
+      a, caption { color: var(--accent-text); }
       table { border-collapse: collapse; width: 100%; margin: 0 0 2rem; }
       caption { text-align: left; padding-bottom: .5rem; }
-      th, td { padding: .6rem .45rem; border-bottom: 1px solid var(--line); text-align: left; }
+      th, td { padding: .6rem .45rem; text-align: left; }
       th { font-size: .85rem; }
       .amount { text-align: right; font-variant-numeric: tabular-nums; }
-      .total { display: flex; justify-content: space-between; gap: 1rem; border-top: 2px solid var(--ink);
+      .total { display: flex; justify-content: space-between; gap: 1rem;
         padding: .8rem .45rem; font-size: 1.15rem; }
+      .budget-status { margin: 0 0 1.5rem; }
+      .budget-warning { color: #94373f; }
       tr:has(.shopping-item:checked) td { text-decoration: line-through; }
-      @media print { :root { background: white; } body { padding: 0; } table { break-inside: avoid; } }
+      @media print { table { break-inside: avoid; } }
     </style>
   </head>
   <body>
-    <header class="page-header"><h1>Shopping list</h1><p>Week [list.week/] · <a href="weekly-menu.html">Weekly menu</a></p></header>
+    <header class="page-header"><h1>Shopping list</h1><p><span>Week [list.week/]</span> <a href="weekly-menu.html">Weekly menu</a></p></header>
     <main>
+      [if (overBudgetBy <> '')]
+        <p class="budget-status budget-warning"><strong>Over budget by [overBudgetBy/].</strong> Weekly budget [budgetLabel/].</p>
+      [elseif (budgetLabel <> '')]
+        <p class="budget-status">Weekly budget [budgetLabel/].</p>
+      [/if]
       [for (a : shoppingList::Aisle | list.aisles)]
         <table>
           <caption>[a.name/]</caption>

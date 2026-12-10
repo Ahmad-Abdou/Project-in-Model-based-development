@@ -20,17 +20,19 @@ import userPrefrences.UserPrefrences;
 import userPrefrences.UserPrefrencesFactory;
 
 public final class UserChoices {
-    // The exported weekly menu links to this loopback address.
+    // the exported weekly menu links to this local server
     private static final int PORT = 18765;
     private static final List<String> DAYS = List.of("Monday", "Tuesday", "Wednesday", "Thursday",
             "Friday", "Saturday", "Sunday");
     private static final List<String> MEALS = List.of("Breakfast", "Lunch", "Dinner");
 
     private final WeeklyPlan plan;
+    // track model edits separately from updates sent to the browser
     private final long[] modelRevision;
     private long catalogRevision;
     private String catalogMessage = "";
     private String catalogNotice = "";
+
     private final String token = UUID.randomUUID().toString();
     private final LinkedHashSet<String> permittedFallbacks = new LinkedHashSet<>();
     private final LinkedHashSet<WeeklyPlan.MealSlot> lockedSlots = new LinkedHashSet<>();
@@ -157,33 +159,36 @@ public final class UserChoices {
                 exchange.sendResponseHeaders(405, -1);
                 return;
             }
-            sendHtml(exchange, catalog ? editor.page(catalogMessage, editor.recipeToEdit(exchange.getRequestURI().getQuery())) : page());
+            String html;
+            try {
+                html = catalog ? editor.page(catalogMessage, editor.recipeToEdit(exchange.getRequestURI().getQuery())) : page();
+            } catch (IOException | RuntimeException exception) {
+                exception.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
+                return;
+            }
+            sendHtml(exchange, html);
         }
     }
 
+    // recheck the current plan after a catalog edit
     private boolean updateCatalog(CatalogEditor editor, Map<String, List<String>> form) {
         try {
             double previousTotal = plan.refresh(settings).pricedTotal();
             long previousRevision = modelRevision[0];
             editor.submit(form);
+            catalogMessage = "Saved.";
             if (modelRevision[0] != previousRevision) {
                 var assessment = plan.refresh(settings);
-                long affected = assessment.meals().stream().filter(meal -> !meal.missing().isEmpty()).count();
                 var notice = new StringBuilder(editor.supermarket() ? "Supermarket updated." : "Recipe book updated.");
                 if (Math.abs(assessment.pricedTotal() - previousTotal) > .000001) {
-                    notice.append(String.format(java.util.Locale.ROOT, " Priced items now total %.2f kr (previously %.2f kr).",
+                    notice.append(String.format(java.util.Locale.ROOT, " Total price now became %.2f kr (before it was %.2f kr).",
                             assessment.pricedTotal(), previousTotal));
-                }
-                if (affected > 0) {
-                    notice.append(" ").append(affected).append(" scheduled meals have unavailable ingredients.");
-                }
-                if (assessment.overBudget()) {
-                    notice.append(" This exceeds your weekly budget. Regenerate the plan to find alternatives.");
                 }
                 catalogNotice = notice.toString();
                 catalogRevision++;
+                catalogMessage = "Saved. " + catalogNotice + planNotice(assessment);
             }
-            catalogMessage = "Saved. " + catalogNotice;
             return true;
         } catch (IllegalArgumentException exception) {
             catalogMessage = exception instanceof NumberFormatException ? "Enter valid numbers." : exception.getMessage();
@@ -194,17 +199,43 @@ public final class UserChoices {
         return false;
     }
 
+    private static String planNotice(WeeklyPlan.Assessment assessment) {
+        var notice = new StringBuilder();
+        long affected = assessment.meals().stream().filter(meal -> !meal.missing().isEmpty()).count();
+        if (affected == 1) {
+            notice.append(" One scheduled meal has unavailable ingredients.");
+        } else if (affected > 1) {
+            notice.append(" ").append(affected).append(" scheduled meals have unavailable ingredients.");
+        }
+        if (assessment.overBudget()) {
+            notice.append(assessment.complete() ? " The shopping list exceeds your weekly budget by "
+                    : " The items with prices alone exceed your weekly budget by ")
+                    .append(money(assessment.pricedTotal() - assessment.budget()))
+                    .append(". Regenerate the plan to find alternatives.");
+        }
+        return notice.toString();
+    }
+
+    // refresh the model before generating the shopping list
     private void showShoppingList(HttpExchange exchange) throws IOException {
+        String html;
         try {
-            plan.refresh(settings);
-            GenerateHtml.main(new String[] {"ShoppingListToHTML", "models/shopping-list/GeneratedShoppingList.xmi"});
-        } catch (Exception exception) {
+            var assessment = plan.refresh(settings);
+            String budgetLabel = assessment.budget() > 0 ? money(assessment.budget()) : "";
+            String overBudgetBy = assessment.overBudget()
+                    ? money(assessment.pricedTotal() - assessment.budget()) : "";
+            html = GenerateHtml.renderToGenerated("ShoppingListToHTML", "renderShoppingList", "shopping-list.html",
+                    Map.of("list", assessment.shopping(), "budgetLabel", budgetLabel, "overBudgetBy", overBudgetBy));
+        } catch (IOException | RuntimeException exception) {
             exception.printStackTrace();
             exchange.sendResponseHeaders(500, -1);
             return;
         }
-        String html = Files.readString(Path.of("generated", "shopping-list.html"));
         sendHtml(exchange, html.replace("href=\"weekly-menu.html\"", "href=\"/\""));
+    }
+
+    private static String money(double value) {
+        return String.format(java.util.Locale.ROOT, "%.2f kr", value);
     }
 
     private static void sendHtml(HttpExchange exchange, String html) throws IOException {
@@ -219,9 +250,12 @@ public final class UserChoices {
         switch (value(form, "action")) {
             case "reset" -> {
                 editingPlan = true;
-                settings = UserPrefrencesFactory.eINSTANCE.createUserPrefrences();
+                var defaults = UserPrefrencesFactory.eINSTANCE.createUserPrefrences();
+                defaults.setNumberOfPeople(1);
+                defaults.setDaysPerWeek(5);
+                plan.savePreferences(defaults);
+                settings = defaults;
                 selectDefaultDays(5);
-                settings.setNumberOfPeople(1);
                 permittedFallbacks.clear();
                 lockedSlots.clear();
                 pendingFallbacks = List.of();
@@ -229,9 +263,12 @@ public final class UserChoices {
                 return;
             }
             case "apply" -> {
-                settings = readSettings(form);
+                var applied = readSettings(form);
                 readSlots(form);
                 readLocks(form);
+                applied.setDaysPerWeek((int) selectedSlots.stream().map(WeeklyPlan.MealSlot::day).distinct().count());
+                plan.savePreferences(applied);
+                settings = applied;
             }
             case "allow" -> {
                 if (pendingFallbacks.isEmpty()) {
@@ -249,7 +286,6 @@ public final class UserChoices {
         var result = plan.replan(settings, List.copyOf(permittedFallbacks), lockedSlots, selectedSlots);
         pendingFallbacks = result.unsuitableMealTypes();
         if (result.saved()) {
-            editingPlan = false;
             message = "Weekly menu updated below.";
         } else if (result.noCandidates()) {
             message = "No recipes match the applied filters and current stock.";
@@ -282,14 +318,15 @@ public final class UserChoices {
         }
     }
 
+    // show short day labels but submit the full day names
     private String mealGrid() {
         var columns = new StringBuilder();
         for (int i = 0; i < DAYS.size(); i++) {
             String day = DAYS.get(i);
             boolean fullDay = MEALS.stream().allMatch(meal -> selectedSlots.contains(new WeeklyPlan.MealSlot(day, meal)));
             columns.append("""
-                    <fieldset data-day="%d"><legend><label><input type="checkbox" data-whole-day%s> %s</label></legend>
-                    """.formatted(i, fullDay ? " checked" : "", day));
+                    <fieldset data-day="%d"><legend><label><input type="checkbox" data-whole-day aria-label="%s"%s> %s</label></legend>
+                    """.formatted(i, day, fullDay ? " checked" : "", day.substring(0, 3)));
             for (String meal : MEALS) {
                 columns.append("""
                         <label><input type="checkbox" name="slot" value="%s:%s" data-meal="%s"
@@ -352,7 +389,9 @@ public final class UserChoices {
         return URLDecoder.decode(value, StandardCharsets.UTF_8);
     }
 
-    private String page() {
+    // build the state and meal details used by the live template
+    private String page() throws IOException {
+        var assessment = plan.assessment(settings);
         var exclusions = new StringBuilder();
         var ingredients = plan.ingredients();
         for (int i = 0; i < ingredients.size(); i++) {
@@ -374,7 +413,7 @@ public final class UserChoices {
             for (int i : indices) {
                 var meal = scheduledMeals.get(i);
                 var recipe = meal.getRecipe();
-                var missing = recipe == null ? List.<String>of() : plan.missing(recipe);
+                var missing = assessment.meals().get(i).missing();
                 meals.append("""
                         <article class="meal%s">
                           <div class="slot"><strong>%s</strong></div>
@@ -390,19 +429,19 @@ public final class UserChoices {
                               <label><input type="checkbox" form="choices" name="lock" value="%d"
                                 aria-label="Lock %s %s"%s> Lock</label>
                             </div>
-                            <small>%d servings · %d min</small>
-                            <dl aria-label="Ingredients">
+                            <small>%d servings, %d min</small>
                             """.formatted(escape(recipe.getName()), i, escape(meal.getDay()), escape(meal.getMealType()),
                             lockedSlots.contains(WeeklyPlan.MealSlot.of(meal)) ? " checked" : "",
                             meal.getServings(), recipe.getTimeToCook()));
                     if (!missing.isEmpty()) {
-                        meals.append("<p><strong>Unavailable · Missing: ").append(escape(String.join(", ", missing)))
+                        meals.append("<p><strong>Unavailable. Missing: ").append(escape(String.join(", ", missing)))
                                 .append("</strong></p>");
                     }
+                    meals.append("<dl aria-label=\"Ingredients\">");
                     double scale = (double) meal.getServings() / Math.max(1, recipe.getServings());
                     var quantity = new java.text.DecimalFormat("0.##");
                     for (var entry : recipe.getIngredients()) {
-                        meals.append("<dt>").append(escape(entry.getIngredient().getName())).append("</dt><dd>")
+                        meals.append("<dt>").append(escape(WeeklyPlan.ingredientLabel(entry.getIngredient()))).append("</dt><dd>")
                                 .append(quantity.format(entry.getQuantity() * scale)).append(" ")
                                 .append(escape(entry.getUnit())).append("</dd>");
                     }
@@ -412,187 +451,27 @@ public final class UserChoices {
             }
             meals.append("</section>");
         }
-        return """
-                <!doctype html>
-                <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>Weekly Menu · Shopping Playground</title>
-                <link rel="stylesheet" href="/platform.css">
-                <style>
-                section { background: var(--surface); border: 1px solid var(--line); padding: 1.25rem; margin-block: 1rem }
-                .meal-heading, .presets { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
-                .meal-heading { justify-content: space-between; border-bottom: 2px solid var(--ink) }
-                .meal-heading h2 { margin: 0 0 .4rem }
-                .presets { margin: .85rem 0 }
-                .presets button { background: white; color: var(--accent); padding: .25rem .55rem }
-                .presets button[aria-pressed=true] { background: var(--accent); color: white }
-                .meal-help { color: var(--muted); font-size: .9rem; margin: 0 0 .65rem }
-                .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.7rem, 1fr)); gap: .5rem; margin-bottom: 1.25rem }
-                .meal-grid fieldset { min-width: 0; margin: 0; padding: .35rem; border: 1px solid var(--line) }
-                .meal-grid legend { color: var(--accent); font-weight: 650 }
-                .meal-grid label { display: block; cursor: pointer }
-                .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem }
-                label input[type=number] { display: block; width: 100%%;  }
-                details { margin-block: 1rem }
-                summary { cursor: pointer }
-                .plan-editor { margin: 0 }
-                .plan-editor > summary { color: var(--accent); font-weight: 650 }
-                .plan-editor[open] > summary { margin-bottom: 1rem }
-                .ingredient { display: inline-block; margin: .25rem .75rem .25rem 0 }
-                .actions { display: flex; gap: .5rem; flex-wrap: wrap }
-                button[name=action][value=reset] { background: transparent; color: var(--accent) }
-                .recipe-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem }
-                a, .slot { color: var(--accent) }
-                .menu { margin-top: 2rem }
-                .day-block { background: transparent; border: 0; padding: 0; margin: 1.8rem 0 }
-                .day-block > h3 { font-size: 1.7rem; margin: 0; padding-bottom: .45rem;
-                    border-bottom: 2px solid var(--ink) }
-                .meal { display: grid; grid-template-columns: minmax(7rem, 1fr) 4fr; gap: 1.2rem;
-                    border-bottom: 1px solid var(--line); padding: 1.3rem 0 }
-                .day-block > .meal:last-child { border-bottom: 0; }
-                small { display: block; color: var(--muted) }
-                .recipe-heading h4 { font-size: 1.35rem; margin: 0 0 .25rem }
-                .recipe-heading label { cursor: pointer }
-                dl { display: grid; grid-template-columns: 1fr auto; margin: .75rem 0 }
-                dt, dd { margin: 0; padding: .2rem .4rem; border-bottom: 1px solid var(--line) }
-                dd { text-align: right; font-variant-numeric: tabular-nums }
-                .unavailable { background: #e9e5e0; color: var(--muted) }
-                @media (max-width: 520px) { .meal { grid-template-columns: 1fr; gap: .5rem } }
-                </style>
-                <body><main>
-                <header class="page-header"><h1>Weekly menu</h1><p>Week %d · <a href="/shopping-list.html">Shopping list</a></p></header>
-                <p id="catalog-notice" role="status">%s</p>
-                <section aria-label="Meal preferences">
-                  <details class="plan-editor"%s>
-                  <summary>Edit plan</summary>
-                  <form method="post" id="choices">
-                    %s
-                    <div class="meal-heading">
-                      <h2>Meals to plan</h2>
-                      <label><input type="checkbox" id="select-all"> Select all</label>
-                    </div>
-                    <div class="presets">
-                      <button type="button" data-preset="weekdays" aria-pressed="false">Weekdays</button>
-                      <button type="button" data-preset="weekends" aria-pressed="false">Weekends</button>
-                      <label><input type="checkbox" data-meal-toggle="Breakfast"> Breakfasts</label>
-                      <label><input type="checkbox" data-meal-toggle="Lunch"> Lunches</label>
-                      <label><input type="checkbox" data-meal-toggle="Dinner"> Dinners</label>
-                      <span id="meal-count" role="status"></span>
-                    </div>
-                    <p class="meal-help">Meal shortcuts apply to days with meals selected, or all seven days if none are selected.</p>
-                    <div class="meal-grid">%s</div>
-                    <h2>Other filters</h2>
-                    <div class="fields">
-                      <label>People <input type="number" name="people" min="1" required value="%d"></label>
-                      <label>Weekly budget (kr) <input type="number" name="budget" min="0" step="any" value="%s"></label>
-                      <label>Max calories <input type="number" name="kcal" min="0" step="any" value="%s"></label>
-                      <label>Max cooking time (min) <input type="number" name="minutes" min="0" value="%s"></label>
-                    </div>
-                    <p><label><input type="checkbox" name="vegetarianOnly"%s> Vegetarian only</label></p>
-                    <p>Leave a limit blank to clear it.</p>
-                    <details><summary>Excluded ingredients (%d)</summary>%s</details>
-                    <button name="action" value="apply">Apply filters and plan</button>
-                    <hr>
-                    <div class="actions">
-                    <button name="action" value="reroll" formnovalidate>Regenerate plan</button>
-                    <button name="action" value="reset" formnovalidate>Reset all filters</button>
-                    </div>
-                  </form>
-                  <p>Weight-0 permission: %s</p>
-                  <p role="status">%s</p>
-                  %s
-                  </details>
-                </section>
-                <div class="menu" id="meal-plan">
-                  <h2>Meal plan</h2>
-                  <p>Tick Lock beside any recipe you want to keep when you regenerate the plan.</p>
-                  %s
-                </div>
-                </main>
-                <script>
-                const modelRevision = %d;
-                setInterval(async () => {
-                  try {
-                    const response = await fetch('/model-revision', {cache: 'no-store'});
-                    if (response.ok && Number(await response.text()) !== modelRevision) {
-                      const notice = document.querySelector('#catalog-notice');
-                      if (!notice.querySelector('a')) {
-                        const link = document.createElement('a');
-                        link.href = '/';
-                        link.textContent = 'Refresh menu';
-                        notice.replaceChildren('Recipe book or supermarket changed. ', link);
-                      }
-                    }
-                  } catch {}
-                }, 2000);
-                const days = [...document.querySelectorAll('[data-day]')];
-                const slots = [...document.querySelectorAll('[name=slot]')];
-                const all = document.querySelector('#select-all');
-                const toggles = [...document.querySelectorAll('[data-meal-toggle]')];
-                const daySlots = day => [...day.querySelectorAll('[name=slot]')];
-                const activeDays = () => days.filter(day => daySlots(day).some(slot => slot.checked));
-                const presets = [...document.querySelectorAll('[data-preset]')];
-                const presetDays = preset => days.filter(day =>
-                  (Number(day.dataset.day) < 5) === (preset.dataset.preset === 'weekdays'));
-                function sync() {
-                  for (const preset of presets) {
-                    const selected = presetDays(preset).every(day => daySlots(day).some(slot => slot.checked));
-                    preset.setAttribute('aria-pressed', String(selected));
-                  }
-                  for (const day of days) {
-                    day.querySelector('[data-whole-day]').checked = daySlots(day).every(slot => slot.checked);
-                  }
-                  for (const toggle of toggles) {
-                    const matching = activeDays().flatMap(daySlots).filter(slot => slot.dataset.meal === toggle.dataset.mealToggle);
-                    toggle.checked = matching.length > 0 && matching.every(slot => slot.checked);
-                  }
-                  const count = slots.filter(slot => slot.checked).length;
-                  all.checked = count === slots.length;
-                  document.querySelector('#meal-count').textContent = count + (count === 1 ? ' meal selected' : ' meals selected');
-                }
-                for (const day of days) {
-                  day.querySelector('[data-whole-day]').addEventListener('change', event => {
-                    for (const slot of daySlots(day)) slot.checked = event.target.checked;
-                    sync();
-                  });
-                }
-                for (const slot of slots) slot.addEventListener('change', sync);
-                all.addEventListener('change', () => {
-                  for (const slot of slots) slot.checked = all.checked;
-                  sync();
-                });
-                for (const preset of presets) {
-                  preset.addEventListener('click', () => {
-                    const mealTypes = new Set(slots.filter(slot => slot.checked).map(slot => slot.dataset.meal));
-                    const enable = preset.getAttribute('aria-pressed') !== 'true';
-                    for (const day of presetDays(preset)) {
-                      for (const slot of daySlots(day)) {
-                        slot.checked = enable && (mealTypes.size === 0 || mealTypes.has(slot.dataset.meal));
-                      }
-                    }
-                    sync();
-                  });
-                }
-                for (const toggle of toggles) {
-                  toggle.addEventListener('change', () => {
-                    const active = activeDays();
-                    for (const day of active.length ? active : days) {
-                      for (const slot of daySlots(day)) {
-                        if (slot.dataset.meal === toggle.dataset.mealToggle) slot.checked = toggle.checked;
-                      }
-                    }
-                    sync();
-                  });
-                }
-                sync();
-                </script></body></html>
-                """.formatted(plan.schedule().getWeek(), escape(catalogNotice), editingPlan ? " open" : "", tokenField(), mealGrid(),
-                Math.max(settings.getNumberOfPeople(), 1), formatLimit(settings.getWeeklyBudget()),
-                formatLimit(settings.getMaxKcal()), settings.getMaxCookingTime() > 0 ? settings.getMaxCookingTime() : "",
-                settings.isVegetarianOnly() ? " checked" : "", settings.getExcludeIngredients().size(), exclusions,
-                permittedFallbacks.isEmpty() ? "None" : escape(String.join(", ", permittedFallbacks)),
-                escape(message), pendingFallbacks.isEmpty() ? "" :
-                        "<form method=\"post\">" + tokenField()
-                        + "<button name=\"action\" value=\"allow\">Give it a try</button></form>", meals, catalogRevision);
+        return GenerateHtml.render("MealScheduleToHTML", "renderLiveWeeklyMenu", "weekly-menu.html",
+                Map.ofEntries(
+                    Map.entry("schedule", plan.schedule()),
+                    Map.entry("catalogNotice", escape(catalogNotice)),
+                    Map.entry("planNotice", escape(planNotice(assessment).stripLeading())),
+                    Map.entry("editorOpen", editingPlan ? " open" : ""),
+                    Map.entry("tokenField", tokenField()),
+                    Map.entry("mealGrid", mealGrid()),
+                    Map.entry("people", Integer.toString(Math.max(settings.getNumberOfPeople(), 1))),
+                    Map.entry("budget", formatLimit(settings.getWeeklyBudget())),
+                    Map.entry("kcal", formatLimit(settings.getMaxKcal())),
+                    Map.entry("minutes", settings.getMaxCookingTime() > 0 ? Integer.toString(settings.getMaxCookingTime()) : ""),
+                    Map.entry("vegetarianChecked", settings.isVegetarianOnly() ? " checked" : ""),
+                    Map.entry("excludedCount", Integer.toString(settings.getExcludeIngredients().size())),
+                    Map.entry("exclusions", exclusions.toString()),
+                    Map.entry("message", escape(message)),
+                    Map.entry("fallbackForm", pendingFallbacks.isEmpty() ? "" :
+                            "<form method=\"post\">" + tokenField()
+                            + "<button name=\"action\" value=\"allow\">Give it a try</button></form>"),
+                    Map.entry("meals", meals.toString()),
+                    Map.entry("catalogRevision", Long.toString(catalogRevision))));
     }
 
     private static String formatLimit(Double value) {

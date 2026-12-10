@@ -1,5 +1,6 @@
 [comment encoding = UTF-8 /]
 [module MealScheduleToHTML('http://www.example.org/mealSchedule', 'http://www.example.org/recipebook')/]
+[comment generate the standalone redirect and shared stylesheet/]
 [comment @main/]
 [template public generateWeeklyMenu(schedule : mealSchedule::MealSchedule)]
   [file ('weekly-menu.html', overwrite, 'UTF-8')]
@@ -9,7 +10,7 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <meta http-equiv="refresh" content="0; url=http://127.0.0.1:18765/">
-      <title>Weekly Menu · Shopping Playground</title>
+      <title>Weekly Menu</title>
     </head>
     <body>
       <h1>Weekly Menu</h1>
@@ -22,60 +23,263 @@
   [file ('platform.css', overwrite, 'UTF-8')]
     :root {
       color-scheme: light;
-      --paper: #f7f5ef;
-      --surface: #fffdfa;
-      --ink: #242924;
-      --muted: #575e57;
-      --line: #d7d9d0;
-      --accent: #216045;
-      --accent-soft: #e8f1e9;
-      --heading: Georgia, serif;
+      --paper: #fff;
+      --surface: #f5f8f3;
+      --control: #edf2eb;
+      --ink: #000;
+      --muted: #242924;
+      --accent: #7abd62;
+      --accent-text: #37682b;
+      --accent-soft: #e9f4e5;
+      --accent-ink: #000;
+      --heading: system-ui, sans-serif;
       font: 16px/1.55 system-ui, sans-serif;
       background: var(--paper);
       color: var(--ink);
     }
     * { box-sizing: border-box }
     body { margin: auto; max-width: 58rem; padding: 2rem 1.25rem }
-    body.supermarket { --accent: #a5243a; --accent-soft: #f8e8eb }
-    body.recipe-book { --accent: #275b86; --accent-soft: #e8eff7 }
-    body > main { max-width: none }
+    body.supermarket {
+      --accent: #d3787c;
+      --accent-heading: #a23e46;
+      --accent-text: #94373f;
+      --accent-soft: #fae9e9;
+      --surface: #fcf5f5;
+      --control: #f7ebeb;
+    }
+    body.recipe-book {
+      --accent: #e2bc53;
+      --accent-heading: #886300;
+      --accent-text: #765500;
+      --accent-soft: #fbf0ca;
+      --surface: #fcf8ed;
+      --control: #f7eed7;
+    }
     header.page-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      column-gap: 1rem;
-      border-bottom: 2px solid var(--accent);
-      margin-bottom: 1.5rem;
+      gap: .25rem 1rem;
+      margin-bottom: 1.75rem;
     }
+    .page-header p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 0 }
     h1, h2, h3, h4, caption { font-family: var(--heading); line-height: 1.15 }
-    h1 { font-size: clamp(2.35rem, 6vw, 3rem); color: var(--accent); margin: .4rem 0 1rem }
-    h2, caption { font-size: 1.55rem }
+    h1 { font-size: clamp(2.35rem, 6vw, 3.75rem); color: var(--accent-heading, var(--accent)); margin: .4rem 0 .65rem }
+    h2, caption { font-size: 1.55rem; font-weight: 700 }
     h3, h4 { font-size: 1.35rem }
-    a { color: var(--accent); text-underline-offset: .15em }
+    a { color: var(--accent-text); text-underline-offset: .15em }
     input, select, textarea, button { font: inherit }
     input, select, textarea { accent-color: var(--accent) }
     input:not(['['/]type=checkbox[']'/], ['['/]type=hidden[']'/]), select, textarea {
-      border: 1px solid #878e85;
-      border-radius: .3rem;
-      background: white;
+      border: 0;
+      border-radius: .4rem;
+      background: var(--control);
       color: var(--ink);
-      padding: .4rem .55rem;
+      padding: .45rem .65rem;
       max-width: 100%;
     }
     button {
       background: var(--accent);
-      color: white;
-      border: 1px solid var(--accent);
-      border-radius: .3rem;
+      color: var(--accent-ink);
+      border: 0;
+      border-radius: .4rem;
       padding: .45rem .75rem;
+      font-weight: 650;
       cursor: pointer;
     }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    button:hover { filter: brightness(1.12) }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px }
     small { color: var(--muted) }
     @media print {
-      :root { background: white }
+      :root {
+        color-scheme: light;
+        --paper: white;
+        --surface: white;
+        --control: #eee;
+        --ink: #111;
+        --muted: #333;
+        --accent: #216045;
+        --accent-soft: #e8f1e9;
+      }
       body { padding: 0 }
     }
   [/file]
+[/template]
+
+[comment render the schedule with the current form state supplied by java/]
+[template public renderLiveWeeklyMenu(schedule : mealSchedule::MealSchedule, catalogNotice : String, planNotice : String, editorOpen : String, tokenField : String, mealGrid : String, people : String, budget : String, kcal : String, minutes : String, vegetarianChecked : String, excludedCount : String, exclusions : String, message : String, fallbackForm : String, meals : String, catalogRevision : String)]
+[file ('weekly-menu.html', overwrite, 'UTF-8')]
+  <!doctype html>
+  <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Plan for Week [schedule.week/]</title>
+  <link rel="stylesheet" href="/platform.css">
+  <style>
+  section { background: var(--surface); padding: 1.25rem; margin-block: 1rem }
+  .meal-heading, .presets { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
+  .meal-heading { justify-content: space-between }
+  .meal-heading h2 { margin: 0 0 .4rem }
+  .presets { margin: .85rem 0 }
+  .presets button { background: var(--control); color: var(--accent-text); padding: .25rem .55rem }
+  .presets button['['/]aria-pressed=true[']'/] { background: var(--accent); color: var(--accent-ink) }
+  .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.7rem, 1fr)); gap: .5rem; margin-bottom: 1.25rem }
+  .meal-grid fieldset { min-width: 0; margin: 0; padding: .35rem; border: 0 }
+  .meal-grid legend { color: var(--accent-text); font-weight: 650 }
+  .meal-grid label { display: block; cursor: pointer }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem }
+  label input['['/]type=number[']'/] { display: block; width: 100%;  }
+  details { margin-block: 1rem }
+  summary { cursor: pointer }
+  .plan-editor { margin: 0 }
+  .plan-editor > summary { color: var(--accent-text); font-weight: 650 }
+  .plan-editor['['/]open[']'/] > summary { margin-bottom: 1rem }
+  .ingredient { display: inline-block; margin: .25rem .75rem .25rem 0 }
+  .actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap }
+  .action-secondary { background: var(--control); color: var(--ink) }
+  .action-quiet { background: transparent; color: var(--muted) }
+  .recipe-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem }
+  a, .slot { color: var(--accent-text) }
+  .menu { margin-top: 2rem }
+  .day-block { background: transparent; border: 0; padding: 0; margin: 1.8rem 0 }
+  .day-block > h3 { font-size: 1.7rem; margin: 0; padding-bottom: .45rem;
+      }
+  .meal { display: grid; gap: .45rem; padding: 1.3rem 0 }
+  small { display: block; color: var(--muted) }
+  .recipe-heading h4 { font-size: 1.35rem; margin: 0 0 .25rem }
+  .recipe-heading label { cursor: pointer }
+  dl { display: grid; grid-template-columns: 1fr auto; margin: .75rem 0 }
+  dt, dd { margin: 0; padding: .2rem .4rem }
+  dd { text-align: right; font-variant-numeric: tabular-nums }
+  .unavailable { background: var(--accent-soft); color: var(--muted) }
+  </style>
+  <body><main>
+  <header class="page-header"><h1>Meal Plan for Week [schedule.week/]</h1><a href="/shopping-list.html">Shopping list</a></header>
+  <p id="catalog-notice" role="status">[catalogNotice/]</p>
+  [if (planNotice <> '')]
+    <p id="plan-notice" role="status">[planNotice/]</p>
+  [/if]
+  <section aria-label="Meal preferences">
+    <details class="plan-editor"[editorOpen/]>
+    <summary>User Preferences</summary>
+    <form method="post" id="choices">
+      [tokenField/]
+      <div class="meal-heading">
+        <h2>Days &amp; Meals</h2>
+        <label><input type="checkbox" id="select-all"> Select all</label>
+      </div>
+      <div class="presets">
+        <button type="button" data-preset="weekdays" aria-pressed="false">Weekdays</button>
+        <button type="button" data-preset="weekends" aria-pressed="false">Weekends</button>
+        <label><input type="checkbox" data-meal-toggle="Breakfast"> Breakfasts</label>
+        <label><input type="checkbox" data-meal-toggle="Lunch"> Lunches</label>
+        <label><input type="checkbox" data-meal-toggle="Dinner"> Dinners</label>
+        <span id="meal-count" role="status"></span>
+      </div>
+      <div class="meal-grid">
+      [mealGrid/]
+    </div>
+      <h2>Other filters</h2>
+      <div class="fields">
+        <label>People <input type="number" name="people" min="1" required value="[people/]"></label>
+        <label>Weekly budget (kr) <input type="number" name="budget" min="0" step="any" value="[budget/]"></label>
+        <label>Max calories <input type="number" name="kcal" min="0" step="any" value="[kcal/]"></label>
+        <label>Max cooking time (min) <input type="number" name="minutes" min="0" value="[minutes/]"></label>
+      </div>
+      <p><label><input type="checkbox" name="vegetarianOnly"[vegetarianChecked/]> Vegetarian only</label></p>
+      <p>Leave a limit blank to clear it.</p>
+      <details><summary>Excluded ingredients ([excludedCount/])</summary>
+      [exclusions/]
+    </details>
+      <div class="actions">
+        <button name="action" value="apply">Apply all filters</button>
+        <button class="action-secondary" name="action" value="reset" formnovalidate>Reset all filters</button>
+        <button class="action-quiet" name="action" value="reroll" formnovalidate>Regenerate plan</button>
+      </div>
+    </form>
+    <p role="status">[message/]</p>
+    [fallbackForm/]
+    </details>
+  </section>
+  <div class="menu" id="meal-plan">
+    [meals/]
+  </div>
+  </main>
+  <script>
+  const modelRevision = [catalogRevision/];
+  setInterval(async () => {
+    try {
+      const response = await fetch('/model-revision', {cache: 'no-store'});
+      if (response.ok && Number(await response.text()) !== modelRevision) {
+        const notice = document.querySelector('#catalog-notice');
+        if (!notice.querySelector('a')) {
+          const link = document.createElement('a');
+          link.href = '/';
+          link.textContent = 'Refresh menu';
+          notice.replaceChildren('Recipe book or supermarket changed. ', link);
+        }
+      }
+    } catch {}
+  }, 2000);
+  const days = ['['/]...document.querySelectorAll('['['/]data-day[']'/]')[']'/];
+  const slots = ['['/]...document.querySelectorAll('['['/]name=slot[']'/]')[']'/];
+  const all = document.querySelector('#select-all');
+  const toggles = ['['/]...document.querySelectorAll('['['/]data-meal-toggle[']'/]')[']'/];
+  const daySlots = day => ['['/]...day.querySelectorAll('['['/]name=slot[']'/]')[']'/];
+  const activeDays = () => days.filter(day => daySlots(day).some(slot => slot.checked));
+  const presets = ['['/]...document.querySelectorAll('['['/]data-preset[']'/]')[']'/];
+  const presetDays = preset => days.filter(day =>
+    (Number(day.dataset.day) < 5) === (preset.dataset.preset === 'weekdays'));
+  function sync() {
+    for (const preset of presets) {
+      const selected = presetDays(preset).every(day => daySlots(day).some(slot => slot.checked));
+      preset.setAttribute('aria-pressed', String(selected));
+    }
+    for (const day of days) {
+      day.querySelector('['['/]data-whole-day[']'/]').checked = daySlots(day).every(slot => slot.checked);
+    }
+    for (const toggle of toggles) {
+      const matching = activeDays().flatMap(daySlots).filter(slot => slot.dataset.meal === toggle.dataset.mealToggle);
+      toggle.checked = matching.length > 0 && matching.every(slot => slot.checked);
+    }
+    const count = slots.filter(slot => slot.checked).length;
+    all.checked = count === slots.length;
+    document.querySelector('#meal-count').textContent = count + (count === 1 ? ' meal selected' : ' meals selected');
+  }
+  for (const day of days) {
+    day.querySelector('['['/]data-whole-day[']'/]').addEventListener('change', event => {
+      for (const slot of daySlots(day)) slot.checked = event.target.checked;
+      sync();
+    });
+  }
+  for (const slot of slots) slot.addEventListener('change', sync);
+  all.addEventListener('change', () => {
+    for (const slot of slots) slot.checked = all.checked;
+    sync();
+  });
+  for (const preset of presets) {
+    preset.addEventListener('click', () => {
+      const mealTypes = new Set(slots.filter(slot => slot.checked).map(slot => slot.dataset.meal));
+      const enable = preset.getAttribute('aria-pressed') !== 'true';
+      for (const day of presetDays(preset)) {
+        for (const slot of daySlots(day)) {
+          slot.checked = enable && (mealTypes.size === 0 || mealTypes.has(slot.dataset.meal));
+        }
+      }
+      sync();
+    });
+  }
+  for (const toggle of toggles) {
+    toggle.addEventListener('change', () => {
+      const active = activeDays();
+      for (const day of active.length ? active : days) {
+        for (const slot of daySlots(day)) {
+          if (slot.dataset.meal === toggle.dataset.mealToggle) slot.checked = toggle.checked;
+        }
+      }
+      sync();
+    });
+  }
+  sync();
+  </script></body></html>
+[/file]
 [/template]

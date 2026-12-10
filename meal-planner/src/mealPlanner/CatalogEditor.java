@@ -23,6 +23,7 @@ final class CatalogEditor {
         return "/supermarket".equals(path);
     }
 
+    // apply the form action and save the edited catalog
     void submit(Map<String, List<String>> form) throws IOException {
         if (supermarket()) {
             if ("aisle".equals(value(form, "action"))) {
@@ -88,6 +89,7 @@ final class CatalogEditor {
         return ingredient;
     }
 
+    // validate the recipe before creating or updating it
     private void recipe(Map<String, List<String>> form) {
         var factory = RecipebookFactory.eINSTANCE;
         var recipe = factory.createRecipe();
@@ -140,32 +142,14 @@ final class CatalogEditor {
         existing.getIngredients().addAll(entries);
     }
 
-    String page(String message, Recipe editing) {
-        String title = supermarket() ? "Supermarket" : "Recipe book";
-        return """
-                <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>%s · Shopping Playground</title>
-                <link rel="stylesheet" href="/platform.css">
-                <style>
-                section { margin: 1rem 0; border-top: 1px solid var(--line); padding: 1rem 0 }
-                form, .row { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem }
-                form { margin-block: .6rem }
-                label > :is(input:not([type=checkbox]), select, textarea) { display: block }
-                input[type=number] { width: 8rem }
-                [hidden] { display: none !important }
-                .wide { flex-basis: 100%% }
-                .product { padding-bottom: .65rem; border-bottom: 1px solid var(--line) }
-                .product strong { flex: 1 1 12rem }
-                .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%%, 15rem), 1fr)); gap: .75rem }
-                .recipe-card { background: var(--surface); border: 1px solid var(--line); padding: 1rem }
-                .recipe-card.is-editing { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
-                .recipe-card h3 { margin: 0 0 .4rem; overflow-wrap: anywhere }
-                .recipe-card p { color: var(--accent); font-size: .9rem; margin: 0 }
-                #ingredient-rows > div { margin-block: .5rem }
-                </style>
-                <body class="%s"><header class="page-header"><h1>%s</h1></header><p role="status">%s</p>%s</body></html>
-                """.formatted(title, supermarket() ? "supermarket" : "recipe-book", title, html(message),
-                        supermarket() ? products() : recipes(editing));
+    // pass the current editor contents to acceleo
+    String page(String message, Recipe editing) throws IOException {
+        var parameters = Map.<String, Object>of("message", html(message),
+                "content", supermarket() ? products() : recipes(editing));
+        if (supermarket()) {
+            return GenerateHtml.render("SupermarketToHTML", "renderLiveSupermarket", "supermarket.html", parameters);
+        }
+        return GenerateHtml.render("RecipeBookToHTML", "renderLiveRecipeBook", "recipe-book.html", parameters);
     }
 
     private String products() {
@@ -175,7 +159,7 @@ final class CatalogEditor {
             var product = products.get(i);
             rows.append("""
                     <form method="post" class="product">%s<input type="hidden" name="product" value="%d">
-                    <strong>%s <small>· %s · %s %s per pack</small></strong>
+                    <strong>%s <small>(%s, %s %s per pack)</small></strong>
                     <label>Price per pack (kr)<input type="number" name="price" min="0" step="any" required value="%s"></label>
                     <label><input type="checkbox" name="available"%s> In stock</label><button>Save</button></form>
                     """.formatted(tokenField, i, html(product.getName()),
@@ -189,19 +173,19 @@ final class CatalogEditor {
                 rows.append("""
                         <form method="post" class="product">%s
                         <input type="hidden" name="ingredient" value="%d">
-                        <input type="hidden" name="name" value="%s">
-                        <strong>%s <small>· %s · Out of stock</small></strong>
+                        <strong>%s <small>(%s, out of stock)</small></strong>
+                        <label>Product name <input name="name" value="%s" required></label>
                         <label>Pack quantity <input name="quantity" type="number" min="0" step="any" required></label>
                         <label>Unit <select name="unit"><option>gr</option><option>ml</option><option>pcs</option></select></label>
                         <label>Price per pack (kr) <input name="price" type="number" min="0" step="any" required></label>
                         <label><input name="available" type="checkbox"> In stock</label>
                         <button>Save product</button></form>
-                        """.formatted(tokenField, i, html(ingredient.getName()), html(ingredient.getName()),
-                        html(ingredient.getCategory())));
+                        """.formatted(tokenField, i, html(ingredient.getName()), html(ingredient.getCategory()),
+                        html(ingredient.getName())));
             }
         }
         String aisleNames = plan.store().getAisles().stream().map(CatalogEditor::html)
-                .collect(java.util.stream.Collectors.joining(" · "));
+                .collect(java.util.stream.Collectors.joining(", "));
         return """
                 <section><h2>Add product</h2><form method="post">%s
                 <label>Product name <input name="name" required></label>%s
@@ -247,10 +231,10 @@ final class CatalogEditor {
         for (int i = 0; i < recipes.size(); i++) {
             var recipe = recipes.get(i);
             list.append("""
-                    <article class="recipe-card%s"><h3>%s</h3><p>%d min · %d %s%s</p>%s</article>
+                    <article class="recipe-card%s"><h3>%s</h3><p>%d min, %d %s%s</p>%s</article>
                     """.formatted(recipe == editing ? " is-editing" : "", html(recipe.getName()), recipe.getTimeToCook(), recipe.getServings(),
                             recipe.getServings() == 1 ? "serving" : "servings",
-                            recipe.isVegetarian() ? " · Vegetarian" : "",
+                            recipe.isVegetarian() ? ", Vegetarian" : "",
                             recipe == editing ? "<strong>Editing</strong>" : "<a href=\"?edit=" + i + "#recipe-form\">Edit</a>"));
         }
         var rows = new StringBuilder();
@@ -340,9 +324,9 @@ final class CatalogEditor {
 
     private static String suitabilitySelect(String meal, Suitability selected) {
         return """
-                <label>%s <select name="%s"><option value="1"%s>1 · So-so</option>
-                <option value="2"%s>2 · Very suitable</option>
-                <option value="0"%s>0 · Unsuitable</option></select></label>
+                <label>%s <select name="%s"><option value="1"%s>1, So-so</option>
+                <option value="2"%s>2, Very suitable</option>
+                <option value="0"%s>0, Unsuitable</option></select></label>
                 """.formatted(meal, meal, selected == Suitability.SO_SO ? " selected" : "",
                         selected == Suitability.APPROPRIATE ? " selected" : "",
                         selected == Suitability.INAPPROPRIATE ? " selected" : "");

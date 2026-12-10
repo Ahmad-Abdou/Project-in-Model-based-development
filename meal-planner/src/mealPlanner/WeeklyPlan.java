@@ -86,6 +86,7 @@ final class WeeklyPlan {
     private final Resource preferences;
     private final Runnable changed;
     private Supermarket store;
+    // watch nested changes in the store and recipe book
     private EContentAdapter modelListener() {
         return new EContentAdapter() {
             @Override
@@ -165,18 +166,35 @@ final class WeeklyPlan {
                 storeChanged ? "supermarket.ecore" : "recipebook.ecore");
     }
 
+    // save the applied filters so the browser can restore them on restart
+    void savePreferences(UserPrefrences settings) throws IOException {
+        var previous = currentPreferences();
+        var copy = EcoreUtil.copy(settings);
+        preferences.getContents().set(0, copy);
+        try {
+            writeModel(preferences, copy, "userPrefrences.ecore");
+        } catch (IOException | RuntimeException exception) {
+            preferences.getContents().set(0, previous);
+            throw exception;
+        }
+    }
+
+    Assessment assessment(UserPrefrences settings) {
+        return assess(schedule(), settings);
+    }
+
     Assessment refresh() throws IOException {
         return refresh(currentPreferences());
     }
 
     Assessment refresh(UserPrefrences settings) throws IOException {
-        Assessment assessment = assess(schedule(), settings);
+        Assessment assessment = assessment(settings);
         save(shoppingResource, assessment.shopping());
         return assessment;
     }
 
     ReplanResult replan(List<String> permittedFallbacks) throws IOException {
-        // Read the latest preferences before searching, including manual edits made in Eclipse.
+        // reload preferences in case the model was edited in eclipse
         preferences.unload();
         preferences.load(Map.of());
         return replan(currentPreferences(), permittedFallbacks, java.util.Set.of(), null);
@@ -198,6 +216,7 @@ final class WeeklyPlan {
         return (MealSchedule) scheduleResource.getContents().getFirst();
     }
 
+    // find a plan that respects the selected slots and budget
     ReplanResult replan(UserPrefrences settings, List<String> permittedFallbacks,
                         java.util.Set<MealSlot> lockedSlots, java.util.Set<MealSlot> selectedSlots) throws IOException {
         if (selectedSlots != null && !selectedSlots.containsAll(lockedSlots)) {
@@ -286,21 +305,26 @@ final class WeeklyPlan {
         }
     }
 
+    static String ingredientLabel(Ingredient ingredient) {
+        return ingredient == null || ingredient.eIsProxy() ? "Unlinked ingredient" : ingredient.getName();
+    }
+
     List<String> missing(Recipe recipe) {
         var missing = new TreeSet<String>();
         for (var entry : recipe.getIngredients()) {
             var ingredient = entry.getIngredient();
-            boolean found = store.getProducts().stream().anyMatch(product ->
+            boolean found = ingredient != null && !ingredient.eIsProxy() && store.getProducts().stream().anyMatch(product ->
                     product.isAvailable() && product.getIngredient() == ingredient
                     && java.util.Objects.equals(product.getUnit(), entry.getUnit())
                     && product.getPackageQuantity() > 0 && product.getPrice() >= 0);
             if (!found) {
-                missing.add(ingredient.getName());
+                missing.add(ingredientLabel(ingredient));
             }
         }
         return List.copyOf(missing);
     }
 
+    // price the shopping list and check whether each meal is available
     private Assessment assess(MealSchedule schedule, UserPrefrences settings) {
         var output = execute("MealScheduleToShoppingList", new ExecutionContextImpl(),
                 new BasicModelExtent(java.util.Collections.singletonList(schedule)), new BasicModelExtent(java.util.Collections.singletonList(store)));
@@ -351,7 +375,7 @@ final class WeeklyPlan {
 
     private static void writeModel(Resource resource, org.eclipse.emf.ecore.EObject root, String metamodel)
             throws IOException {
-        // Preserve the local Ecore reference for Eclipse's dynamic XMI editor and QVTo launches.
+        // keep the local metamodel link for eclipse editors and qvto launches
         var bytes = new ByteArrayOutputStream();
         resource.save(bytes, SAVE_OPTIONS);
         Path output = Path.of(resource.getURI().toFileString());

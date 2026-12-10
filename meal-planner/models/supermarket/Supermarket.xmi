@@ -38,9 +38,16 @@
   <products name="Condensed Milk" packageQuantity="400.0" price="25.0" unit="gr">
     <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.11"/>
   </products>
+  <products name="Jam" packageQuantity="250.0" price="20.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.12"/>
+  </products>
+  <products name="pb" packageQuantity="500.0" price="30.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.13"/>
+  </products>
   <aisles>Dry Goods</aisles>
   <aisles>Vegetables</aisles>
   <aisles>Pantry</aisles>
   <aisles>Dairy</aisles>
   <aisles>Snacks</aisles>
+  <aisles>Pastry</aisles>
 </supermarket:Supermarket>

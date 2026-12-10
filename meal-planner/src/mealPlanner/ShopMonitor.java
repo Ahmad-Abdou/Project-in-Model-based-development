@@ -24,7 +24,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 public final class ShopMonitor {
-    private final JFrame window = new JFrame("Shopping Playground — Weekly plan");
+    private final JFrame window = new JFrame("Meal Planner: Weekly plan");
     private final JLabel summary = new JLabel();
     private final JLabel notice = new JLabel("Watching Supermarket.xmi");
     private final DefaultTableModel rows = new DefaultTableModel(
@@ -76,6 +76,7 @@ public final class ShopMonitor {
         new Timer(1000, event -> pollStore()).start();
     }
 
+    // reload the store when the file changes on disk
     private boolean pollStore() {
         try {
             byte[] current = Files.readAllBytes(plan.storePath());
@@ -91,19 +92,20 @@ public final class ShopMonitor {
         }
     }
 
+    // update the cost and availability shown in the window
     private void refresh() {
         try {
             var assessment = plan.refresh();
             var text = new StringBuilder(assessment.complete() ? "Weekly total: " : "Priced items: ");
             text.append(money(assessment.pricedTotal()));
             if (assessment.budget() > 0) {
-                text.append("   ·   Budget: ").append(money(assessment.budget()));
+                text.append(" | Budget: ").append(money(assessment.budget()));
             }
             if (assessment.overBudget()) {
-                text.append("   ·   Over by ").append(money(assessment.pricedTotal() - assessment.budget()));
+                text.append(" | Over by ").append(money(assessment.pricedTotal() - assessment.budget()));
             }
             if (!assessment.complete()) {
-                text.append("   ·   Incomplete total");
+                text.append(" | Incomplete total");
             }
             summary.setText(text.toString());
             long missing = assessment.meals().stream().filter(meal -> meal.meal().getRecipe() == null || !meal.missing().isEmpty()).count();
@@ -133,6 +135,7 @@ public final class ShopMonitor {
         }
     }
 
+    // ask before trying recipes with the lowest suitability
     private void replan() {
         if (!pollStore()) {
             return;

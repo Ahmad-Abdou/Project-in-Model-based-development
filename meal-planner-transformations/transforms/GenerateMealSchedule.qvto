@@ -15,7 +15,8 @@ configuration property allowBreakfastFallback : Boolean;
 configuration property allowLunchFallback : Boolean;
 configuration property allowDinnerFallback : Boolean;
 
-property prngState : Integer = 42;
+// keep the random state so a seed can repeat the selection
+property prngState : Integer = 11;
 
 main() {
     if (randomSeed <> null and randomSeed >= 0) {
@@ -44,6 +45,7 @@ mapping Cand::CandidateRecipes::toMealSchedule(prefs : Prefs::UserPrefrences) : 
     allDays->subSequence(1, numDays)->forEach(d) {
         var usedToday : Set(Recipes::Recipe) := Set{};
         mealTypes->forEach(mType) {
+            // try the highest suitability first
             var tier := pool->select(r | r.weightFor(mType) = 2);
             if (tier->isEmpty()) {
                 tier := pool->select(r | r.weightFor(mType) = 1);
@@ -54,6 +56,7 @@ mapping Cand::CandidateRecipes::toMealSchedule(prefs : Prefs::UserPrefrences) : 
 
             var chosen : Recipes::Recipe := null;
             if (tier->notEmpty()) {
+                // avoid repeating a recipe on the same day when possible
                 var unused := tier->reject(r | usedToday->includes(r));
                 if (unused->notEmpty()) {
                     tier := unused;

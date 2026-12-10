@@ -18,13 +18,13 @@ mapping Schedule::MealSchedule::toShoppingList() : Shopping::ShoppingList {
 
     var products := supermarket.objectsOfType(Store::Product);
     self.meals->select(m | m.recipe <> null)->forEach(meal) {
-        meal.recipe.ingredients->forEach(ri) {
+        meal.recipe.ingredients->select(ri | ri.ingredient <> null)->forEach(ri) {
             var catName : String := ri.ingredient.category;
             var ingName : String := ri.ingredient.name;
             var ingUnit : String := ri.unit;
             var scaledQty : Real := ri.quantity * meal.servings / meal.recipe.servings;
 
-            // 1. Find or create the Aisle for this category
+            // group ingredients by aisle
             var aisle : Shopping::Aisle := result.aisles->any(a | a.name = catName);
             if (aisle = null) {
                 aisle := object Shopping::Aisle {
@@ -33,7 +33,7 @@ mapping Schedule::MealSchedule::toShoppingList() : Shopping::ShoppingList {
                 result.aisles += aisle;
             };
 
-            // 2. Find or create the Item, and sum its quantity
+            // add up the quantities for matching ingredients and units
             var item : Shopping::Item := aisle.items->any(
                 i | i.name = ingName and i.unit = ingUnit
             );
@@ -48,7 +48,7 @@ mapping Schedule::MealSchedule::toShoppingList() : Shopping::ShoppingList {
                 item.quantity := item.quantity + scaledQty;
             };
 
-            // Price the full required quantity using the least expensive available match.
+            // find the cheapest available product that covers the full quantity
             var matches := products->select(p |
                 p.ingredient = ri.ingredient and p.unit = ingUnit and
                 p.available and p.packageQuantity > 0 and p.price >= 0

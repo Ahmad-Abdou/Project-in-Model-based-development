@@ -16,10 +16,12 @@ main() {
     recipeBook.rootObjects()[Recipes::RecipeBook]->map toCandidateRecipes(prefs);
 }
 
+// keep references to recipes that pass the filters
 mapping Recipes::RecipeBook::toCandidateRecipes(prefs : Prefs::UserPrefrences) : Cand::CandidateRecipes {
     recipes := self.recipes->select(r | r.isCandidate(prefs));
 }
 
+// check time calories diet and excluded ingredients
 query Recipes::Recipe::isCandidate(prefs : Prefs::UserPrefrences) : Boolean {
     var okTime : Boolean :=
         (prefs.maxCookingTime <= 0) or (self.timeToCook <= prefs.maxCookingTime);
