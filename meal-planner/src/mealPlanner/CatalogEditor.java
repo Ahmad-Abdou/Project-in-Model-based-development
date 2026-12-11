@@ -22,11 +22,70 @@ final class CatalogEditor {
     boolean supermarket() {
         return "/supermarket".equals(path);
     }
+    
+    // turn all supermarket products into CSV text
+    String supermarketCsv() {
+        var csv = new StringBuilder("Name,Ingredient,PackQuantity,Unit,Price,Available\n");
+        for (var product : plan.store().getProducts()) {
+            String ingredient = product.getIngredient() == null ? "" : product.getIngredient().getName();
+            csv.append(product.getName()).append(",")
+               .append(ingredient).append(",")
+               .append(product.getPackageQuantity()).append(",")
+               .append(product.getUnit()).append(",")
+               .append(product.getPrice()).append(",")
+               .append(product.isAvailable()).append("\n");
+        }
+        return csv.toString();
+    }
+    
+    // read the CSV text and add one product per line (line 1 is the header)
+    private void importCsv(String text) {
+        var newProducts = new java.util.ArrayList<supermarket.Product>();
+        String[] lines = text.strip().split("\\R");
+        for (int i = 1; i < lines.length; i++) {
+            if (lines[i].isBlank()) continue;
+            String[] cells = lines[i].split("[,;]", -1);
+            if (cells.length < 6) {
+                throw new IllegalArgumentException("Line " + (i + 1) + " needs 6 values: Name,Ingredient,PackQuantity,Unit,Price,Available");
+            }
+            var product = SupermarketFactory.eINSTANCE.createProduct();
+            product.setName(cells[0].strip());
+            product.setIngredient(findIngredient(cells[1].strip(), i + 1));
+            product.setPackageQuantity(Double.parseDouble(cells[2].strip()));
+            product.setUnit(cells[3].strip());
+            product.setPrice(Double.parseDouble(cells[4].strip()));
+            product.setAvailable(Boolean.parseBoolean(cells[5].strip()));
+            newProducts.add(product);
+        }
+        if (newProducts.isEmpty()) throw new IllegalArgumentException("The CSV file has no products.");
+        plan.store().getProducts().addAll(newProducts);
+    }
+
+    // find an existing ingredient by name, or stop with a clear message
+    private recipebook.Ingredient findIngredient(String name, int line) {
+        return plan.ingredients().stream()
+                .filter(ingredient -> name.equalsIgnoreCase(ingredient.getName()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Line " + line + ": unknown ingredient " + name + "."));
+    }
+    
+	 // form on the supermarket page to upload a CSV file with many products  
+	 private String importForm() {
+	 return """                
+	 <section><h2>Import CSV</h2>
+	 <form method="post" onsubmit="event.preventDefault(); document.querySelector('#csv-file').files[0].text().then(text => { this.elements.csv.value = text; this.submit(); });">%s                 
+	 <input type="hidden" name="action" value="import">                 
+	 <textarea name="csv" hidden></textarea>                 
+	 <label>CSV file <input type="file" id="csv-file" accept=".csv" required></label>                 
+	 <button>Import</button></form></section>                
+	 """.formatted(tokenField);  
+	 }
 
     // apply the form action and save the edited catalog
     void submit(Map<String, List<String>> form) throws IOException {
         if (supermarket()) {
-            if ("aisle".equals(value(form, "action"))) {
+        	if ("import".equals(value(form, "action"))) { importCsv(required(form, "csv")); } else 
+        	if ("aisle".equals(value(form, "action"))) {
                 String name = required(form, "name");
                 if (plan.store().getAisles().stream().anyMatch(name::equalsIgnoreCase)) {
                     throw new IllegalArgumentException("That aisle already exists.");
@@ -145,7 +204,7 @@ final class CatalogEditor {
     // pass the current editor contents to acceleo
     String page(String message, Recipe editing) throws IOException {
         var parameters = Map.<String, Object>of("message", html(message),
-                "content", supermarket() ? products() : recipes(editing));
+                "content", supermarket() ? importForm() + products() : recipes(editing));
         if (supermarket()) {
             return GenerateHtml.render("SupermarketToHTML", "renderLiveSupermarket", "supermarket.html", parameters);
         }

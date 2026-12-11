@@ -46,6 +46,7 @@
   #ingredient-rows > div { margin-block: .5rem }
   </style>
   <body class="supermarket"><header class="page-header"><h1>Supermarket</h1></header><p role="status">[message/]</p>
+  <p><a href="/supermarket.csv">Export CSV</a></p>
   [content/]
   </body></html>
 [/file]
