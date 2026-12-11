@@ -104,14 +104,38 @@ public final class UserChoices {
                 showShoppingList(exchange);
                 return;
             }
+            // export: send all supermarket products as a CSV file download
+            if (host.equals(exchange.getRequestHeaders().getFirst("Host"))
+                    && "/supermarket.csv".equals(path)
+                    && "GET".equals(exchange.getRequestMethod())) {
+                byte[] csv = editor.supermarketCsv().getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "text/csv; charset=UTF-8");
+                exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"supermarket.csv\"");
+                exchange.sendResponseHeaders(200, csv.length);
+                exchange.getResponseBody().write(csv);
+                return;
+            }
+            
+            // export: send all recipes as a CSV file download
+            if (host.equals(exchange.getRequestHeaders().getFirst("Host"))
+                    && "/recipe-book.csv".equals(path)
+                    && "GET".equals(exchange.getRequestMethod())) {
+                byte[] csv = editor.recipesCsv().getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "text/csv; charset=UTF-8");
+                exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"recipe-book.csv\"");
+                exchange.sendResponseHeaders(200, csv.length);
+                exchange.getResponseBody().write(csv);
+                return;
+            }
+            
             if (!host.equals(exchange.getRequestHeaders().getFirst("Host"))
                     || (!"/".equals(path) && !catalog)) {
                 exchange.sendResponseHeaders(404, -1);
                 return;
             }
             if ("POST".equals(exchange.getRequestMethod())) {
-                byte[] body = exchange.getRequestBody().readNBytes(65537);
-                if (body.length > 65536) {
+                byte[] body = exchange.getRequestBody().readNBytes(1000001);
+                if (body.length > 1000000) {
                     exchange.sendResponseHeaders(413, -1);
                     return;
                 }

@@ -46,6 +46,7 @@
   #ingredient-rows > div { margin-block: .5rem }
   </style>
   <body class="recipe-book"><header class="page-header"><h1>Recipe book</h1></header><p role="status">[message/]</p>
+  <p><a href="/recipe-book.csv">Export CSV</a></p>
   [content/]
   </body></html>
 [/file]
