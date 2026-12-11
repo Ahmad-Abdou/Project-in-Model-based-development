@@ -60,6 +60,85 @@ final class CatalogEditor {
         if (newProducts.isEmpty()) throw new IllegalArgumentException("The CSV file has no products.");
         plan.store().getProducts().addAll(newProducts);
     }
+    
+    // turn all recipes into CSV text (ingredients look like Eggs:2.0:pcs|Onion:25.0:gr)
+    String recipesCsv() {
+        var csv = new StringBuilder("Name,Servings,Minutes,Kcal,Vegetarian,Breakfast,Lunch,Dinner,Ingredients,Instructions\n");
+        for (var recipe : plan.recipeBook().getRecipes()) {
+            var parts = new java.util.ArrayList<String>();
+            for (var entry : recipe.getIngredients()) {
+                String name = entry.getIngredient() == null ? "" : entry.getIngredient().getName();
+                parts.add(name + ":" + entry.getQuantity() + ":" + entry.getUnit());
+            }
+            String instructions = recipe.getInstructions() == null ? "" : recipe.getInstructions().replaceAll("\\R", " ");
+            csv.append(recipe.getName()).append(",")
+               .append(recipe.getServings()).append(",")
+               .append(recipe.getTimeToCook()).append(",")
+               .append(recipe.getKcal() == null ? "" : recipe.getKcal()).append(",")
+               .append(recipe.isVegetarian()).append(",")
+               .append(suitabilityNumber(recipe.getBreakfastSuitability())).append(",")
+               .append(suitabilityNumber(recipe.getLunchSuitability())).append(",")
+               .append(suitabilityNumber(recipe.getDinnerSuitability())).append(",")
+               .append(String.join("|", parts)).append(",")
+               .append(instructions).append("\n");
+        }
+        return csv.toString();
+    }
+
+    // read recipe CSV text and add one recipe per line (line 1 is the header)
+    private void importRecipesCsv(String text) {
+        var factory = RecipebookFactory.eINSTANCE;
+        var newRecipes = new java.util.ArrayList<Recipe>();
+        String[] lines = text.strip().split("\\R");
+        for (int i = 1; i < lines.length; i++) {
+            if (lines[i].isBlank()) continue;
+            String[] cells = lines[i].split(",", 10);
+            if (cells.length < 10) {
+                throw new IllegalArgumentException("Line " + (i + 1) + " needs 10 values: Name,Servings,Minutes,Kcal,Vegetarian,Breakfast,Lunch,Dinner,Ingredients,Instructions");
+            }
+            var recipe = factory.createRecipe();
+            recipe.setName(cells[0].strip());
+            recipe.setServings(Integer.parseInt(cells[1].strip()));
+            recipe.setTimeToCook(Integer.parseInt(cells[2].strip()));
+            if (!cells[3].isBlank()) recipe.setKcal(Double.parseDouble(cells[3].strip()));
+            recipe.setVegetarian(Boolean.parseBoolean(cells[4].strip()));
+            recipe.setBreakfastSuitability(suitabilityFromNumber(cells[5].strip(), i + 1));
+            recipe.setLunchSuitability(suitabilityFromNumber(cells[6].strip(), i + 1));
+            recipe.setDinnerSuitability(suitabilityFromNumber(cells[7].strip(), i + 1));
+            for (String part : cells[8].split("\\|")) {
+                String[] bits = part.split(":");
+                if (bits.length != 3) {
+                    throw new IllegalArgumentException("Line " + (i + 1) + ": write ingredients like Eggs:2:pcs|Onion:25:gr");
+                }
+                var entry = factory.createRecipeIngredient();
+                entry.setIngredient(findIngredient(bits[0].strip(), i + 1));
+                entry.setQuantity(Double.parseDouble(bits[1].strip()));
+                entry.setUnit(bits[2].strip());
+                recipe.getIngredients().add(entry);
+            }
+            recipe.setInstructions(cells[9].strip());
+            newRecipes.add(recipe);
+        }
+        if (newRecipes.isEmpty()) throw new IllegalArgumentException("The CSV file has no recipes.");
+        plan.recipeBook().getRecipes().addAll(newRecipes);
+    }
+
+    // 2 = very suitable, 1 = so-so, 0 = unsuitable (same numbers as the recipe form)
+    private static int suitabilityNumber(Suitability suitability) {
+        if (suitability == Suitability.APPROPRIATE) return 2;
+        if (suitability == Suitability.INAPPROPRIATE) return 0;
+        return 1;
+    }
+
+    private static Suitability suitabilityFromNumber(String number, int line) {
+        return switch (number) {
+            case "2" -> Suitability.APPROPRIATE;
+            case "1" -> Suitability.SO_SO;
+            case "0" -> Suitability.INAPPROPRIATE;
+            default -> throw new IllegalArgumentException("Line " + line + ": suitability must be 0, 1 or 2.");
+        };
+    }
+    
 
     // find an existing ingredient by name, or stop with a clear message
     private recipebook.Ingredient findIngredient(String name, int line) {
@@ -94,7 +173,7 @@ final class CatalogEditor {
             } else {
                 product(form);
             }
-        } else if ("ingredient".equals(value(form, "action"))) {
+        } else if ("import".equals(value(form, "action"))) { importRecipesCsv(required(form, "csv")); } else if ("ingredient".equals(value(form, "action"))) {
             plan.recipeBook().getIngredients().add(newIngredient(required(form, "name"), required(form, "category")));
         } else {
             recipe(form);
@@ -204,7 +283,7 @@ final class CatalogEditor {
     // pass the current editor contents to acceleo
     String page(String message, Recipe editing) throws IOException {
         var parameters = Map.<String, Object>of("message", html(message),
-                "content", supermarket() ? importForm() + products() : recipes(editing));
+                "content", supermarket() ? importForm() + products() :importForm() + recipes(editing));
         if (supermarket()) {
             return GenerateHtml.render("SupermarketToHTML", "renderLiveSupermarket", "supermarket.html", parameters);
         }

@@ -116,6 +116,18 @@ public final class UserChoices {
                 return;
             }
             
+            // export: send all recipes as a CSV file download
+            if (host.equals(exchange.getRequestHeaders().getFirst("Host"))
+                    && "/recipe-book.csv".equals(path)
+                    && "GET".equals(exchange.getRequestMethod())) {
+                byte[] csv = editor.recipesCsv().getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "text/csv; charset=UTF-8");
+                exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"recipe-book.csv\"");
+                exchange.sendResponseHeaders(200, csv.length);
+                exchange.getResponseBody().write(csv);
+                return;
+            }
+            
             if (!host.equals(exchange.getRequestHeaders().getFirst("Host"))
                     || (!"/".equals(path) && !catalog)) {
                 exchange.sendResponseHeaders(404, -1);
