@@ -2,18 +2,36 @@
  */
 package supermarket.impl;
 
+import java.lang.reflect.InvocationTargetException;
+import java.util.Map;
 import org.eclipse.emf.common.notify.Notification;
 
+import org.eclipse.emf.common.util.DiagnosticChain;
+import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
+import org.eclipse.ocl.pivot.evaluation.Executor;
+import org.eclipse.ocl.pivot.ids.TypeId;
+import org.eclipse.ocl.pivot.library.oclany.OclComparableGreaterThanEqualOperation;
+import org.eclipse.ocl.pivot.library.oclany.OclComparableGreaterThanOperation;
+import org.eclipse.ocl.pivot.library.oclany.OclComparableLessThanEqualOperation;
+import org.eclipse.ocl.pivot.library.string.CGStringGetSeverityOperation;
+import org.eclipse.ocl.pivot.library.string.CGStringLogDiagnosticOperation;
+import org.eclipse.ocl.pivot.library.string.StringSizeOperation;
+import org.eclipse.ocl.pivot.utilities.PivotUtil;
+import org.eclipse.ocl.pivot.utilities.ValueUtil;
+import org.eclipse.ocl.pivot.values.IntegerValue;
+import org.eclipse.ocl.pivot.values.InvalidValueException;
+import org.eclipse.ocl.pivot.values.RealValue;
 import recipebook.Ingredient;
 
 import supermarket.Product;
 import supermarket.SupermarketPackage;
+import supermarket.SupermarketTables;
 
 /**
  * <!-- begin-user-doc -->
@@ -324,6 +342,248 @@ public class ProductImpl extends MinimalEObjectImpl.Container implements Product
 	 * @generated
 	 */
 	@Override
+	public boolean ValidUnit(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
+		final String constraintName = "Product::ValidUnit";
+		try {
+			/**
+			 *
+			 * inv ValidUnit:
+			 *   let severity : Integer[1] = constraintName.getSeverity()
+			 *   in
+			 *     if severity <= 0
+			 *     then true
+			 *     else
+			 *       let result : Boolean[?] = self.unit = 'gr' or self.unit = 'ml' or self.unit = 'pcs'
+			 *       in
+			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
+			 *     endif
+			 */
+			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this);
+			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, SupermarketPackage.Literals.PRODUCT___VALID_UNIT__DIAGNOSTICCHAIN_MAP);
+			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, SupermarketTables.INT_0).booleanValue();
+			/*@NonInvalid*/ boolean IF_le;
+			if (le) {
+				IF_le = true;
+			}
+			else {
+				/*@Caught*/ Object CAUGHT_result;
+				try {
+					final /*@NonInvalid*/ String unit_1 = this.getUnit();
+					final /*@NonInvalid*/ boolean eq = SupermarketTables.STR_gr.equals(unit_1);
+					final /*@NonInvalid*/ Boolean or;
+					if (eq) {
+						or = ValueUtil.TRUE_VALUE;
+					}
+					else {
+						final /*@NonInvalid*/ boolean eq_0 = SupermarketTables.STR_ml.equals(unit_1);
+						if (eq_0) {
+							or = ValueUtil.TRUE_VALUE;
+						}
+						else {
+							or = ValueUtil.FALSE_VALUE;
+						}
+					}
+					final /*@Thrown*/ Boolean result;
+					if (or == ValueUtil.TRUE_VALUE) {
+						result = ValueUtil.TRUE_VALUE;
+					}
+					else {
+						final /*@NonInvalid*/ boolean eq_1 = SupermarketTables.STR_pcs.equals(unit_1);
+						if (eq_1) {
+							result = ValueUtil.TRUE_VALUE;
+						}
+						else {
+							if (or == null) {
+								result = null;
+							}
+							else {
+								result = ValueUtil.FALSE_VALUE;
+							}
+						}
+					}
+					CAUGHT_result = result;
+				}
+				catch (Exception e) {
+					CAUGHT_result = ValueUtil.createInvalidValue(e);
+				}
+				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, CAUGHT_result, SupermarketTables.INT_0).booleanValue();
+				IF_le = logDiagnostic;
+			}
+			return IF_le;
+		}
+		catch (Throwable e) {
+			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
+		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean NonNegativePrice(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
+		final String constraintName = "Product::NonNegativePrice";
+		try {
+			/**
+			 *
+			 * inv NonNegativePrice:
+			 *   let severity : Integer[1] = constraintName.getSeverity()
+			 *   in
+			 *     if severity <= 0
+			 *     then true
+			 *     else
+			 *       let result : Boolean[1] = self.price >= 0
+			 *       in
+			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
+			 *     endif
+			 */
+			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this);
+			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, SupermarketPackage.Literals.PRODUCT___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP);
+			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, SupermarketTables.INT_0).booleanValue();
+			/*@NonInvalid*/ boolean IF_le;
+			if (le) {
+				IF_le = true;
+			}
+			else {
+				final /*@NonInvalid*/ double price = this.getPrice();
+				final /*@NonInvalid*/ RealValue BOXED_price = ValueUtil.realValueOf(price);
+				final /*@NonInvalid*/ boolean result = OclComparableGreaterThanEqualOperation.INSTANCE.evaluate(executor, BOXED_price, SupermarketTables.INT_0).booleanValue();
+				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, result, SupermarketTables.INT_0).booleanValue();
+				IF_le = logDiagnostic;
+			}
+			return IF_le;
+		}
+		catch (Throwable e) {
+			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
+		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean NameNotEmpty(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
+		final String constraintName = "Product::NameNotEmpty";
+		try {
+			/**
+			 *
+			 * inv NameNotEmpty:
+			 *   let severity : Integer[1] = constraintName.getSeverity()
+			 *   in
+			 *     if severity <= 0
+			 *     then true
+			 *     else
+			 *       let result : Boolean[?] = self.name <> null and self.name.size() > 0
+			 *       in
+			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
+			 *     endif
+			 */
+			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this);
+			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, SupermarketPackage.Literals.PRODUCT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP);
+			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, SupermarketTables.INT_0).booleanValue();
+			/*@NonInvalid*/ boolean IF_le;
+			if (le) {
+				IF_le = true;
+			}
+			else {
+				/*@Caught*/ Object CAUGHT_result;
+				try {
+					final /*@NonInvalid*/ String name = this.getName();
+					final /*@NonInvalid*/ boolean ne = name != null;
+					final /*@Thrown*/ Boolean result;
+					if (!ne) {
+						result = ValueUtil.FALSE_VALUE;
+					}
+					else {
+						/*@Caught*/ Object CAUGHT_gt;
+						try {
+							if (name == null) {
+								throw new InvalidValueException("Null \'\'String\'\' rather than \'\'OclVoid\'\' value required");
+							}
+							final /*@Thrown*/ IntegerValue size = StringSizeOperation.INSTANCE.evaluate(name);
+							final /*@Thrown*/ boolean gt = OclComparableGreaterThanOperation.INSTANCE.evaluate(executor, size, SupermarketTables.INT_0).booleanValue();
+							CAUGHT_gt = gt;
+						}
+						catch (Exception e) {
+							CAUGHT_gt = ValueUtil.createInvalidValue(e);
+						}
+						if (CAUGHT_gt == ValueUtil.FALSE_VALUE) {
+							result = ValueUtil.FALSE_VALUE;
+						}
+						else {
+							if (CAUGHT_gt instanceof InvalidValueException) {
+								throw (InvalidValueException)CAUGHT_gt;
+							}
+							result = ValueUtil.TRUE_VALUE;
+						}
+					}
+					CAUGHT_result = result;
+				}
+				catch (Exception e) {
+					CAUGHT_result = ValueUtil.createInvalidValue(e);
+				}
+				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, CAUGHT_result, SupermarketTables.INT_0).booleanValue();
+				IF_le = logDiagnostic;
+			}
+			return IF_le;
+		}
+		catch (Throwable e) {
+			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
+		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean PositivePackageQuantity(final DiagnosticChain diagnostics, final Map<Object, Object> context) {
+		final String constraintName = "Product::PositivePackageQuantity";
+		try {
+			/**
+			 *
+			 * inv PositivePackageQuantity:
+			 *   let severity : Integer[1] = constraintName.getSeverity()
+			 *   in
+			 *     if severity <= 0
+			 *     then true
+			 *     else
+			 *       let result : Boolean[1] = self.packageQuantity > 0
+			 *       in
+			 *         constraintName.logDiagnostic(self, null, diagnostics, context, null, severity, result, 0)
+			 *     endif
+			 */
+			final /*@NonInvalid*/ Executor executor = PivotUtil.getExecutor(this);
+			final /*@NonInvalid*/ IntegerValue severity_0 = CGStringGetSeverityOperation.INSTANCE.evaluate(executor, SupermarketPackage.Literals.PRODUCT___POSITIVE_PACKAGE_QUANTITY__DIAGNOSTICCHAIN_MAP);
+			final /*@NonInvalid*/ boolean le = OclComparableLessThanEqualOperation.INSTANCE.evaluate(executor, severity_0, SupermarketTables.INT_0).booleanValue();
+			/*@NonInvalid*/ boolean IF_le;
+			if (le) {
+				IF_le = true;
+			}
+			else {
+				final /*@NonInvalid*/ double packageQuantity = this.getPackageQuantity();
+				final /*@NonInvalid*/ RealValue BOXED_packageQuantity = ValueUtil.realValueOf(packageQuantity);
+				final /*@NonInvalid*/ boolean result = OclComparableGreaterThanOperation.INSTANCE.evaluate(executor, BOXED_packageQuantity, SupermarketTables.INT_0).booleanValue();
+				final /*@NonInvalid*/ boolean logDiagnostic = CGStringLogDiagnosticOperation.INSTANCE.evaluate(executor, TypeId.BOOLEAN, constraintName, this, (Object)null, diagnostics, context, (Object)null, severity_0, result, SupermarketTables.INT_0).booleanValue();
+				IF_le = logDiagnostic;
+			}
+			return IF_le;
+		}
+		catch (Throwable e) {
+			return ValueUtil.validationFailedDiagnostic(constraintName, this, diagnostics, context, e);
+		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case SupermarketPackage.PRODUCT__NAME:
@@ -425,6 +685,27 @@ public class ProductImpl extends MinimalEObjectImpl.Container implements Product
 				return ingredient != null;
 		}
 		return super.eIsSet(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	@SuppressWarnings("unchecked")
+	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
+		switch (operationID) {
+			case SupermarketPackage.PRODUCT___VALID_UNIT__DIAGNOSTICCHAIN_MAP:
+				return ValidUnit((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case SupermarketPackage.PRODUCT___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP:
+				return NonNegativePrice((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case SupermarketPackage.PRODUCT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP:
+				return NameNotEmpty((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+			case SupermarketPackage.PRODUCT___POSITIVE_PACKAGE_QUANTITY__DIAGNOSTICCHAIN_MAP:
+				return PositivePackageQuantity((DiagnosticChain)arguments.get(0), (Map<Object, Object>)arguments.get(1));
+		}
+		return super.eInvoke(operationID, arguments);
 	}
 
 	/**

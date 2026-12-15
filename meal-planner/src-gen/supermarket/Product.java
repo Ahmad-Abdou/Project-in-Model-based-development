@@ -2,6 +2,8 @@
  */
 package supermarket;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.ecore.EObject;
 
 import recipebook.Ingredient;
@@ -24,7 +26,7 @@ import recipebook.Ingredient;
  * </ul>
  *
  * @see supermarket.SupermarketPackage#getProduct()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='PositivePackageQuantity'"
  * @generated
  */
 public interface Product extends EObject {
@@ -160,5 +162,37 @@ public interface Product extends EObject {
 	 * @generated
 	 */
 	void setIngredient(Ingredient value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.unit = \'gr\' or self.unit = \'ml\' or self.unit = \'pcs\''"
+	 * @generated
+	 */
+	boolean ValidUnit(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.price &gt;= 0'"
+	 * @generated
+	 */
+	boolean NonNegativePrice(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.name &lt;&gt; null and self.name.size() &gt; 0'"
+	 * @generated
+	 */
+	boolean NameNotEmpty(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.packageQuantity &gt; 0'"
+	 * @generated
+	 */
+	boolean PositivePackageQuantity(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Product

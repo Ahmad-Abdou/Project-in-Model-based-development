@@ -4,9 +4,12 @@ package shoppingList.impl;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EGenericType;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import shoppingList.Aisle;
@@ -14,6 +17,7 @@ import shoppingList.Item;
 import shoppingList.ShoppingList;
 import shoppingList.ShoppingListFactory;
 import shoppingList.ShoppingListPackage;
+import shoppingList.util.ShoppingListValidator;
 
 /**
  * <!-- begin-user-doc -->
@@ -99,6 +103,14 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 		// Initialize created meta-data
 		theShoppingListPackage.initializePackageContents();
 
+		// Register package validator
+		EValidator.Registry.INSTANCE.put(theShoppingListPackage, new EValidator.Descriptor() {
+			@Override
+			public EValidator getEValidator() {
+				return ShoppingListValidator.INSTANCE;
+			}
+		});
+
 		// Mark meta-data to indicate it can't be changed
 		theShoppingListPackage.freeze();
 
@@ -143,6 +155,26 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 	 * @generated
 	 */
 	@Override
+	public EOperation getShoppingList__PositiveWeek__DiagnosticChain_Map() {
+		return shoppingListEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getShoppingList__UniqueAisleNames__DiagnosticChain_Map() {
+		return shoppingListEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getAisle() {
 		return aisleEClass;
 	}
@@ -165,6 +197,26 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 	@Override
 	public EReference getAisle_Items() {
 		return (EReference) aisleEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getAisle__UniqueItemNames__DiagnosticChain_Map() {
+		return aisleEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getAisle__NameNotEmpty__DiagnosticChain_Map() {
+		return aisleEClass.getEOperations().get(1);
 	}
 
 	/**
@@ -233,6 +285,46 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 	 * @generated
 	 */
 	@Override
+	public EOperation getItem__PositiveQuantity__DiagnosticChain_Map() {
+		return itemEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getItem__BuyQuantityCoversNeed__DiagnosticChain_Map() {
+		return itemEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getItem__NonNegativePrice__DiagnosticChain_Map() {
+		return itemEClass.getEOperations().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getItem__NameNotEmpty__DiagnosticChain_Map() {
+		return itemEClass.getEOperations().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public ShoppingListFactory getShoppingListFactory() {
 		return (ShoppingListFactory) getEFactoryInstance();
 	}
@@ -260,10 +352,14 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 		shoppingListEClass = createEClass(SHOPPING_LIST);
 		createEAttribute(shoppingListEClass, SHOPPING_LIST__WEEK);
 		createEReference(shoppingListEClass, SHOPPING_LIST__AISLES);
+		createEOperation(shoppingListEClass, SHOPPING_LIST___POSITIVE_WEEK__DIAGNOSTICCHAIN_MAP);
+		createEOperation(shoppingListEClass, SHOPPING_LIST___UNIQUE_AISLE_NAMES__DIAGNOSTICCHAIN_MAP);
 
 		aisleEClass = createEClass(AISLE);
 		createEAttribute(aisleEClass, AISLE__NAME);
 		createEReference(aisleEClass, AISLE__ITEMS);
+		createEOperation(aisleEClass, AISLE___UNIQUE_ITEM_NAMES__DIAGNOSTICCHAIN_MAP);
+		createEOperation(aisleEClass, AISLE___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP);
 
 		itemEClass = createEClass(ITEM);
 		createEAttribute(itemEClass, ITEM__NAME);
@@ -271,6 +367,10 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 		createEAttribute(itemEClass, ITEM__UNIT);
 		createEAttribute(itemEClass, ITEM__PRICE);
 		createEAttribute(itemEClass, ITEM__BUY_QUANTITY);
+		createEOperation(itemEClass, ITEM___POSITIVE_QUANTITY__DIAGNOSTICCHAIN_MAP);
+		createEOperation(itemEClass, ITEM___BUY_QUANTITY_COVERS_NEED__DIAGNOSTICCHAIN_MAP);
+		createEOperation(itemEClass, ITEM___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP);
+		createEOperation(itemEClass, ITEM___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP);
 	}
 
 	/**
@@ -312,12 +412,52 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		EOperation op = initEOperation(getShoppingList__PositiveWeek__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"PositiveWeek", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		EGenericType g1 = createEGenericType(ecorePackage.getEMap());
+		EGenericType g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getShoppingList__UniqueAisleNames__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"UniqueAisleNames", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		initEClass(aisleEClass, Aisle.class, "Aisle", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getAisle_Name(), ecorePackage.getEString(), "name", null, 1, 1, Aisle.class, !IS_TRANSIENT,
 				!IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAisle_Items(), this.getItem(), null, "items", null, 0, -1, Aisle.class, !IS_TRANSIENT,
 				!IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED,
 				IS_ORDERED);
+
+		op = initEOperation(getAisle__UniqueItemNames__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"UniqueItemNames", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getAisle__NameNotEmpty__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "NameNotEmpty",
+				0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
 
 		initEClass(itemEClass, Item.class, "Item", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getItem_Name(), ecorePackage.getEString(), "name", null, 1, 1, Item.class, !IS_TRANSIENT,
@@ -331,8 +471,94 @@ public class ShoppingListPackageImpl extends EPackageImpl implements ShoppingLis
 		initEAttribute(getItem_BuyQuantity(), ecorePackage.getEDoubleObject(), "buyQuantity", null, 0, 1, Item.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		op = initEOperation(getItem__PositiveQuantity__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"PositiveQuantity", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getItem__BuyQuantityCoversNeed__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"BuyQuantityCoversNeed", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getItem__NonNegativePrice__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"NonNegativePrice", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getItem__NameNotEmpty__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "NameNotEmpty", 0,
+				1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation(this, source, new String[] {});
+		addAnnotation(shoppingListEClass, source, new String[] { "constraints", "UniqueAisleNames" });
+		addAnnotation(aisleEClass, source, new String[] { "constraints", "NameNotEmpty" });
+		addAnnotation(itemEClass, source, new String[] { "constraints", "NameNotEmpty" });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation(getShoppingList__PositiveWeek__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.week >= 1" });
+		addAnnotation(getShoppingList__UniqueAisleNames__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.aisles->isUnique(name)" });
+		addAnnotation(getAisle__UniqueItemNames__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.items->isUnique(name)" });
+		addAnnotation(getAisle__NameNotEmpty__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.name.size() > 0" });
+		addAnnotation(getItem__PositiveQuantity__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.quantity > 0" });
+		addAnnotation(getItem__BuyQuantityCoversNeed__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.buyQuantity = null or self.buyQuantity >= self.quantity" });
+		addAnnotation(getItem__NonNegativePrice__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.price = null or self.price >= 0" });
+		addAnnotation(getItem__NameNotEmpty__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.name.size() > 0" });
 	}
 
 } //ShoppingListPackageImpl

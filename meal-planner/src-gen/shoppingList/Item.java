@@ -2,6 +2,8 @@
  */
 package shoppingList;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -21,7 +23,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see shoppingList.ShoppingListPackage#getItem()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='NameNotEmpty'"
  * @generated
  */
 public interface Item extends EObject {
@@ -134,5 +136,37 @@ public interface Item extends EObject {
 	 * @generated
 	 */
 	void setBuyQuantity(Double value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.quantity &gt; 0'"
+	 * @generated
+	 */
+	boolean PositiveQuantity(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.buyQuantity = null or self.buyQuantity &gt;= self.quantity'"
+	 * @generated
+	 */
+	boolean BuyQuantityCoversNeed(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.price = null or self.price &gt;= 0'"
+	 * @generated
+	 */
+	boolean NonNegativePrice(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.name.size() &gt; 0'"
+	 * @generated
+	 */
+	boolean NameNotEmpty(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Item

@@ -3,6 +3,7 @@
 package candidateRecipes;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -20,6 +21,7 @@ import org.eclipse.emf.ecore.EReference;
  * <!-- end-user-doc -->
  * @see candidateRecipes.CandidateRecipesFactory
  * @model kind="package"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore"
  * @generated
  */
 public interface CandidateRecipesPackage extends EPackage {
@@ -84,13 +86,22 @@ public interface CandidateRecipesPackage extends EPackage {
 	int CANDIDATE_RECIPES_FEATURE_COUNT = 1;
 
 	/**
+	 * The operation id for the '<em>No Duplicate Recipes</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CANDIDATE_RECIPES___NO_DUPLICATE_RECIPES__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
 	 * The number of operations of the '<em>Candidate Recipes</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CANDIDATE_RECIPES_OPERATION_COUNT = 0;
+	int CANDIDATE_RECIPES_OPERATION_COUNT = 1;
 
 
 	/**
@@ -113,6 +124,16 @@ public interface CandidateRecipesPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getCandidateRecipes_Recipes();
+
+	/**
+	 * Returns the meta object for the '{@link candidateRecipes.CandidateRecipes#NoDuplicateRecipes(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>No Duplicate Recipes</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>No Duplicate Recipes</em>' operation.
+	 * @see candidateRecipes.CandidateRecipes#NoDuplicateRecipes(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getCandidateRecipes__NoDuplicateRecipes__DiagnosticChain_Map();
 
 	/**
 	 * Returns the factory that creates the instances of the model.
@@ -154,6 +175,14 @@ public interface CandidateRecipesPackage extends EPackage {
 		 * @generated
 		 */
 		EReference CANDIDATE_RECIPES__RECIPES = eINSTANCE.getCandidateRecipes_Recipes();
+
+		/**
+		 * The meta object literal for the '<em><b>No Duplicate Recipes</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation CANDIDATE_RECIPES___NO_DUPLICATE_RECIPES__DIAGNOSTICCHAIN_MAP = eINSTANCE.getCandidateRecipes__NoDuplicateRecipes__DiagnosticChain_Map();
 
 	}
 

@@ -2,6 +2,8 @@
  */
 package supermarket;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -20,7 +22,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see supermarket.SupermarketPackage#getSupermarket()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='UniqueAisles'"
  * @generated
  */
 public interface Supermarket extends EObject {
@@ -47,5 +49,29 @@ public interface Supermarket extends EObject {
 	 * @generated
 	 */
 	EList<String> getAisles();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.products-&gt;isUnique(p | p.name.concat(\'/\').concat(p.packageQuantity.toString()))'"
+	 * @generated
+	 */
+	boolean UniqueProducts(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.products-&gt;forAll(p | p.ingredient &lt;&gt; null implies self.aisles-&gt;includes(p.ingredient.category))'"
+	 * @generated
+	 */
+	boolean ProductsInKnownAisles(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.aisles-&gt;isUnique(a | a)'"
+	 * @generated
+	 */
+	boolean UniqueAisles(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Supermarket

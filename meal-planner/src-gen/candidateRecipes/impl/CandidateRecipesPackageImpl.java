@@ -6,10 +6,14 @@ import candidateRecipes.CandidateRecipes;
 import candidateRecipes.CandidateRecipesFactory;
 import candidateRecipes.CandidateRecipesPackage;
 
+import candidateRecipes.util.CandidateRecipesValidator;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EGenericType;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import recipebook.RecipebookPackage;
@@ -83,6 +87,16 @@ public class CandidateRecipesPackageImpl extends EPackageImpl implements Candida
 		// Initialize created meta-data
 		theCandidateRecipesPackage.initializePackageContents();
 
+		// Register package validator
+		EValidator.Registry.INSTANCE.put
+			(theCandidateRecipesPackage,
+			 new EValidator.Descriptor() {
+				 @Override
+				 public EValidator getEValidator() {
+					 return CandidateRecipesValidator.INSTANCE;
+				 }
+			 });
+
 		// Mark meta-data to indicate it can't be changed
 		theCandidateRecipesPackage.freeze();
 
@@ -117,6 +131,16 @@ public class CandidateRecipesPackageImpl extends EPackageImpl implements Candida
 	 * @generated
 	 */
 	@Override
+	public EOperation getCandidateRecipes__NoDuplicateRecipes__DiagnosticChain_Map() {
+		return candidateRecipesEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public CandidateRecipesFactory getCandidateRecipesFactory() {
 		return (CandidateRecipesFactory)getEFactoryInstance();
 	}
@@ -142,6 +166,7 @@ public class CandidateRecipesPackageImpl extends EPackageImpl implements Candida
 		// Create classes and their features
 		candidateRecipesEClass = createEClass(CANDIDATE_RECIPES);
 		createEReference(candidateRecipesEClass, CANDIDATE_RECIPES__RECIPES);
+		createEOperation(candidateRecipesEClass, CANDIDATE_RECIPES___NO_DUPLICATE_RECIPES__DIAGNOSTICCHAIN_MAP);
 	}
 
 	/**
@@ -180,8 +205,60 @@ public class CandidateRecipesPackageImpl extends EPackageImpl implements Candida
 		initEClass(candidateRecipesEClass, CandidateRecipes.class, "CandidateRecipes", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getCandidateRecipes_Recipes(), theRecipebookPackage.getRecipe(), null, "recipes", null, 0, -1, CandidateRecipes.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		EOperation op = initEOperation(getCandidateRecipes__NoDuplicateRecipes__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "NoDuplicateRecipes", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		EGenericType g1 = createEGenericType(ecorePackage.getEMap());
+		EGenericType g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation
+		  (this,
+		   source,
+		   new String[] {
+		   });
+		addAnnotation
+		  (candidateRecipesEClass,
+		   source,
+		   new String[] {
+			   "constraints", "NoDuplicateRecipes"
+		   });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation
+		  (getCandidateRecipes__NoDuplicateRecipes__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.recipes->isUnique(r | r)"
+		   });
 	}
 
 } //CandidateRecipesPackageImpl

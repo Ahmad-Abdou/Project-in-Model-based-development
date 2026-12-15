@@ -4,9 +4,12 @@ package supermarket.impl;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EGenericType;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import recipebook.RecipebookPackage;
@@ -15,6 +18,7 @@ import supermarket.Product;
 import supermarket.Supermarket;
 import supermarket.SupermarketFactory;
 import supermarket.SupermarketPackage;
+import supermarket.util.SupermarketValidator;
 
 /**
  * <!-- begin-user-doc -->
@@ -92,6 +96,16 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 		// Initialize created meta-data
 		theSupermarketPackage.initializePackageContents();
 
+		// Register package validator
+		EValidator.Registry.INSTANCE.put
+			(theSupermarketPackage,
+			 new EValidator.Descriptor() {
+				 @Override
+				 public EValidator getEValidator() {
+					 return SupermarketValidator.INSTANCE;
+				 }
+			 });
+
 		// Mark meta-data to indicate it can't be changed
 		theSupermarketPackage.freeze();
 
@@ -128,6 +142,36 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 	@Override
 	public EAttribute getSupermarket_Aisles() {
 		return (EAttribute)supermarketEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getSupermarket__UniqueProducts__DiagnosticChain_Map() {
+		return supermarketEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getSupermarket__ProductsInKnownAisles__DiagnosticChain_Map() {
+		return supermarketEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getSupermarket__UniqueAisles__DiagnosticChain_Map() {
+		return supermarketEClass.getEOperations().get(2);
 	}
 
 	/**
@@ -206,6 +250,46 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 	 * @generated
 	 */
 	@Override
+	public EOperation getProduct__ValidUnit__DiagnosticChain_Map() {
+		return productEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getProduct__NonNegativePrice__DiagnosticChain_Map() {
+		return productEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getProduct__NameNotEmpty__DiagnosticChain_Map() {
+		return productEClass.getEOperations().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getProduct__PositivePackageQuantity__DiagnosticChain_Map() {
+		return productEClass.getEOperations().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public SupermarketFactory getSupermarketFactory() {
 		return (SupermarketFactory)getEFactoryInstance();
 	}
@@ -232,6 +316,9 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 		supermarketEClass = createEClass(SUPERMARKET);
 		createEReference(supermarketEClass, SUPERMARKET__PRODUCTS);
 		createEAttribute(supermarketEClass, SUPERMARKET__AISLES);
+		createEOperation(supermarketEClass, SUPERMARKET___UNIQUE_PRODUCTS__DIAGNOSTICCHAIN_MAP);
+		createEOperation(supermarketEClass, SUPERMARKET___PRODUCTS_IN_KNOWN_AISLES__DIAGNOSTICCHAIN_MAP);
+		createEOperation(supermarketEClass, SUPERMARKET___UNIQUE_AISLES__DIAGNOSTICCHAIN_MAP);
 
 		productEClass = createEClass(PRODUCT);
 		createEAttribute(productEClass, PRODUCT__NAME);
@@ -240,6 +327,10 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 		createEAttribute(productEClass, PRODUCT__UNIT);
 		createEAttribute(productEClass, PRODUCT__AVAILABLE);
 		createEReference(productEClass, PRODUCT__INGREDIENT);
+		createEOperation(productEClass, PRODUCT___VALID_UNIT__DIAGNOSTICCHAIN_MAP);
+		createEOperation(productEClass, PRODUCT___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP);
+		createEOperation(productEClass, PRODUCT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP);
+		createEOperation(productEClass, PRODUCT___POSITIVE_PACKAGE_QUANTITY__DIAGNOSTICCHAIN_MAP);
 	}
 
 	/**
@@ -279,6 +370,33 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 		initEReference(getSupermarket_Products(), this.getProduct(), null, "products", null, 0, -1, Supermarket.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getSupermarket_Aisles(), ecorePackage.getEString(), "aisles", null, 0, -1, Supermarket.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		EOperation op = initEOperation(getSupermarket__UniqueProducts__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "UniqueProducts", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		EGenericType g1 = createEGenericType(ecorePackage.getEMap());
+		EGenericType g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getSupermarket__ProductsInKnownAisles__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "ProductsInKnownAisles", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getSupermarket__UniqueAisles__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "UniqueAisles", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		initEClass(productEClass, Product.class, "Product", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getProduct_Name(), ecorePackage.getEString(), "name", null, 0, 1, Product.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getProduct_Price(), ecorePackage.getEDouble(), "price", null, 0, 1, Product.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -287,8 +405,129 @@ public class SupermarketPackageImpl extends EPackageImpl implements SupermarketP
 		initEAttribute(getProduct_Available(), ecorePackage.getEBoolean(), "available", "true", 0, 1, Product.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getProduct_Ingredient(), theRecipebookPackage.getIngredient(), null, "ingredient", null, 0, 1, Product.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		op = initEOperation(getProduct__ValidUnit__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "ValidUnit", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getProduct__NonNegativePrice__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "NonNegativePrice", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getProduct__NameNotEmpty__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "NameNotEmpty", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getProduct__PositivePackageQuantity__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "PositivePackageQuantity", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation
+		  (this,
+		   source,
+		   new String[] {
+		   });
+		addAnnotation
+		  (supermarketEClass,
+		   source,
+		   new String[] {
+			   "constraints", "UniqueAisles"
+		   });
+		addAnnotation
+		  (productEClass,
+		   source,
+		   new String[] {
+			   "constraints", "PositivePackageQuantity"
+		   });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation
+		  (getSupermarket__UniqueProducts__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.products->isUnique(p | p.name.concat(\'/\').concat(p.packageQuantity.toString()))"
+		   });
+		addAnnotation
+		  (getSupermarket__ProductsInKnownAisles__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.products->forAll(p | p.ingredient <> null implies self.aisles->includes(p.ingredient.category))"
+		   });
+		addAnnotation
+		  (getSupermarket__UniqueAisles__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.aisles->isUnique(a | a)"
+		   });
+		addAnnotation
+		  (getProduct__ValidUnit__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.unit = \'gr\' or self.unit = \'ml\' or self.unit = \'pcs\'"
+		   });
+		addAnnotation
+		  (getProduct__NonNegativePrice__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.price >= 0"
+		   });
+		addAnnotation
+		  (getProduct__NameNotEmpty__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.name <> null and self.name.size() > 0"
+		   });
+		addAnnotation
+		  (getProduct__PositivePackageQuantity__DiagnosticChain_Map(),
+		   source,
+		   new String[] {
+			   "body", "self.packageQuantity > 0"
+		   });
 	}
 
 } //SupermarketPackageImpl

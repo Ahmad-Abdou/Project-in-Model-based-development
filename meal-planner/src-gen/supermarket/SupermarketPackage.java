@@ -4,6 +4,7 @@ package supermarket;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -21,6 +22,7 @@ import org.eclipse.emf.ecore.EReference;
  * <!-- end-user-doc -->
  * @see supermarket.SupermarketFactory
  * @model kind="package"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore"
  * @generated
  */
 public interface SupermarketPackage extends EPackage {
@@ -94,13 +96,40 @@ public interface SupermarketPackage extends EPackage {
 	int SUPERMARKET_FEATURE_COUNT = 2;
 
 	/**
+	 * The operation id for the '<em>Unique Products</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUPERMARKET___UNIQUE_PRODUCTS__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Products In Known Aisles</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUPERMARKET___PRODUCTS_IN_KNOWN_AISLES__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Unique Aisles</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUPERMARKET___UNIQUE_AISLES__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
 	 * The number of operations of the '<em>Supermarket</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUPERMARKET_OPERATION_COUNT = 0;
+	int SUPERMARKET_OPERATION_COUNT = 3;
 
 	/**
 	 * The meta object id for the '{@link supermarket.impl.ProductImpl <em>Product</em>}' class.
@@ -176,13 +205,49 @@ public interface SupermarketPackage extends EPackage {
 	int PRODUCT_FEATURE_COUNT = 6;
 
 	/**
+	 * The operation id for the '<em>Valid Unit</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRODUCT___VALID_UNIT__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Non Negative Price</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRODUCT___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Name Not Empty</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRODUCT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
+	 * The operation id for the '<em>Positive Package Quantity</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRODUCT___POSITIVE_PACKAGE_QUANTITY__DIAGNOSTICCHAIN_MAP = 3;
+
+	/**
 	 * The number of operations of the '<em>Product</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PRODUCT_OPERATION_COUNT = 0;
+	int PRODUCT_OPERATION_COUNT = 4;
 
 
 	/**
@@ -216,6 +281,36 @@ public interface SupermarketPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getSupermarket_Aisles();
+
+	/**
+	 * Returns the meta object for the '{@link supermarket.Supermarket#UniqueProducts(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Products</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Unique Products</em>' operation.
+	 * @see supermarket.Supermarket#UniqueProducts(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getSupermarket__UniqueProducts__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link supermarket.Supermarket#ProductsInKnownAisles(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Products In Known Aisles</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Products In Known Aisles</em>' operation.
+	 * @see supermarket.Supermarket#ProductsInKnownAisles(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getSupermarket__ProductsInKnownAisles__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link supermarket.Supermarket#UniqueAisles(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Aisles</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Unique Aisles</em>' operation.
+	 * @see supermarket.Supermarket#UniqueAisles(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getSupermarket__UniqueAisles__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for class '{@link supermarket.Product <em>Product</em>}'.
@@ -294,6 +389,46 @@ public interface SupermarketPackage extends EPackage {
 	EReference getProduct_Ingredient();
 
 	/**
+	 * Returns the meta object for the '{@link supermarket.Product#ValidUnit(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Unit</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Unit</em>' operation.
+	 * @see supermarket.Product#ValidUnit(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getProduct__ValidUnit__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link supermarket.Product#NonNegativePrice(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Non Negative Price</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Non Negative Price</em>' operation.
+	 * @see supermarket.Product#NonNegativePrice(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getProduct__NonNegativePrice__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link supermarket.Product#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Name Not Empty</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Name Not Empty</em>' operation.
+	 * @see supermarket.Product#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getProduct__NameNotEmpty__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link supermarket.Product#PositivePackageQuantity(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Package Quantity</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Package Quantity</em>' operation.
+	 * @see supermarket.Product#PositivePackageQuantity(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getProduct__PositivePackageQuantity__DiagnosticChain_Map();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -341,6 +476,30 @@ public interface SupermarketPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute SUPERMARKET__AISLES = eINSTANCE.getSupermarket_Aisles();
+
+		/**
+		 * The meta object literal for the '<em><b>Unique Products</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation SUPERMARKET___UNIQUE_PRODUCTS__DIAGNOSTICCHAIN_MAP = eINSTANCE.getSupermarket__UniqueProducts__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Products In Known Aisles</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation SUPERMARKET___PRODUCTS_IN_KNOWN_AISLES__DIAGNOSTICCHAIN_MAP = eINSTANCE.getSupermarket__ProductsInKnownAisles__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Unique Aisles</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation SUPERMARKET___UNIQUE_AISLES__DIAGNOSTICCHAIN_MAP = eINSTANCE.getSupermarket__UniqueAisles__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '{@link supermarket.impl.ProductImpl <em>Product</em>}' class.
@@ -399,6 +558,38 @@ public interface SupermarketPackage extends EPackage {
 		 * @generated
 		 */
 		EReference PRODUCT__INGREDIENT = eINSTANCE.getProduct_Ingredient();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Unit</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation PRODUCT___VALID_UNIT__DIAGNOSTICCHAIN_MAP = eINSTANCE.getProduct__ValidUnit__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Non Negative Price</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation PRODUCT___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP = eINSTANCE.getProduct__NonNegativePrice__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Name Not Empty</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation PRODUCT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = eINSTANCE.getProduct__NameNotEmpty__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Positive Package Quantity</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation PRODUCT___POSITIVE_PACKAGE_QUANTITY__DIAGNOSTICCHAIN_MAP = eINSTANCE.getProduct__PositivePackageQuantity__DiagnosticChain_Map();
 
 	}
 

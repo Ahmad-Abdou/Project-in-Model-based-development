@@ -2,6 +2,8 @@
  */
 package shoppingList;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -20,7 +22,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see shoppingList.ShoppingListPackage#getShoppingList()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='UniqueAisleNames'"
  * @generated
  */
 public interface ShoppingList extends EObject {
@@ -57,5 +59,21 @@ public interface ShoppingList extends EObject {
 	 * @generated
 	 */
 	EList<Aisle> getAisles();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.week &gt;= 1'"
+	 * @generated
+	 */
+	boolean PositiveWeek(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.aisles-&gt;isUnique(name)'"
+	 * @generated
+	 */
+	boolean UniqueAisleNames(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // ShoppingList

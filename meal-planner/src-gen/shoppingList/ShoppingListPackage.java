@@ -4,6 +4,7 @@ package shoppingList;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -21,6 +22,7 @@ import org.eclipse.emf.ecore.EReference;
  * <!-- end-user-doc -->
  * @see shoppingList.ShoppingListFactory
  * @model kind="package"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore"
  * @generated
  */
 public interface ShoppingListPackage extends EPackage {
@@ -94,13 +96,31 @@ public interface ShoppingListPackage extends EPackage {
 	int SHOPPING_LIST_FEATURE_COUNT = 2;
 
 	/**
+	 * The operation id for the '<em>Positive Week</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHOPPING_LIST___POSITIVE_WEEK__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Unique Aisle Names</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHOPPING_LIST___UNIQUE_AISLE_NAMES__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
 	 * The number of operations of the '<em>Shopping List</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SHOPPING_LIST_OPERATION_COUNT = 0;
+	int SHOPPING_LIST_OPERATION_COUNT = 2;
 
 	/**
 	 * The meta object id for the '{@link shoppingList.impl.AisleImpl <em>Aisle</em>}' class.
@@ -140,13 +160,31 @@ public interface ShoppingListPackage extends EPackage {
 	int AISLE_FEATURE_COUNT = 2;
 
 	/**
+	 * The operation id for the '<em>Unique Item Names</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AISLE___UNIQUE_ITEM_NAMES__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Name Not Empty</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AISLE___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
 	 * The number of operations of the '<em>Aisle</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int AISLE_OPERATION_COUNT = 0;
+	int AISLE_OPERATION_COUNT = 2;
 
 	/**
 	 * The meta object id for the '{@link shoppingList.impl.ItemImpl <em>Item</em>}' class.
@@ -213,13 +251,49 @@ public interface ShoppingListPackage extends EPackage {
 	int ITEM_FEATURE_COUNT = 5;
 
 	/**
+	 * The operation id for the '<em>Positive Quantity</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ITEM___POSITIVE_QUANTITY__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Buy Quantity Covers Need</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ITEM___BUY_QUANTITY_COVERS_NEED__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Non Negative Price</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ITEM___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
+	 * The operation id for the '<em>Name Not Empty</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ITEM___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = 3;
+
+	/**
 	 * The number of operations of the '<em>Item</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ITEM_OPERATION_COUNT = 0;
+	int ITEM_OPERATION_COUNT = 4;
 
 	/**
 	 * Returns the meta object for class '{@link shoppingList.ShoppingList <em>Shopping List</em>}'.
@@ -254,6 +328,26 @@ public interface ShoppingListPackage extends EPackage {
 	EReference getShoppingList_Aisles();
 
 	/**
+	 * Returns the meta object for the '{@link shoppingList.ShoppingList#PositiveWeek(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Week</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Week</em>' operation.
+	 * @see shoppingList.ShoppingList#PositiveWeek(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getShoppingList__PositiveWeek__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link shoppingList.ShoppingList#UniqueAisleNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Aisle Names</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Unique Aisle Names</em>' operation.
+	 * @see shoppingList.ShoppingList#UniqueAisleNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getShoppingList__UniqueAisleNames__DiagnosticChain_Map();
+
+	/**
 	 * Returns the meta object for class '{@link shoppingList.Aisle <em>Aisle</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -284,6 +378,26 @@ public interface ShoppingListPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getAisle_Items();
+
+	/**
+	 * Returns the meta object for the '{@link shoppingList.Aisle#UniqueItemNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Item Names</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Unique Item Names</em>' operation.
+	 * @see shoppingList.Aisle#UniqueItemNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getAisle__UniqueItemNames__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link shoppingList.Aisle#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Name Not Empty</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Name Not Empty</em>' operation.
+	 * @see shoppingList.Aisle#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getAisle__NameNotEmpty__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for class '{@link shoppingList.Item <em>Item</em>}'.
@@ -351,6 +465,46 @@ public interface ShoppingListPackage extends EPackage {
 	EAttribute getItem_BuyQuantity();
 
 	/**
+	 * Returns the meta object for the '{@link shoppingList.Item#PositiveQuantity(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Quantity</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Quantity</em>' operation.
+	 * @see shoppingList.Item#PositiveQuantity(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getItem__PositiveQuantity__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link shoppingList.Item#BuyQuantityCoversNeed(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Buy Quantity Covers Need</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Buy Quantity Covers Need</em>' operation.
+	 * @see shoppingList.Item#BuyQuantityCoversNeed(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getItem__BuyQuantityCoversNeed__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link shoppingList.Item#NonNegativePrice(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Non Negative Price</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Non Negative Price</em>' operation.
+	 * @see shoppingList.Item#NonNegativePrice(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getItem__NonNegativePrice__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link shoppingList.Item#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Name Not Empty</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Name Not Empty</em>' operation.
+	 * @see shoppingList.Item#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getItem__NameNotEmpty__DiagnosticChain_Map();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -400,6 +554,24 @@ public interface ShoppingListPackage extends EPackage {
 		EReference SHOPPING_LIST__AISLES = eINSTANCE.getShoppingList_Aisles();
 
 		/**
+		 * The meta object literal for the '<em><b>Positive Week</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation SHOPPING_LIST___POSITIVE_WEEK__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getShoppingList__PositiveWeek__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Unique Aisle Names</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation SHOPPING_LIST___UNIQUE_AISLE_NAMES__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getShoppingList__UniqueAisleNames__DiagnosticChain_Map();
+
+		/**
 		 * The meta object literal for the '{@link shoppingList.impl.AisleImpl <em>Aisle</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -424,6 +596,24 @@ public interface ShoppingListPackage extends EPackage {
 		 * @generated
 		 */
 		EReference AISLE__ITEMS = eINSTANCE.getAisle_Items();
+
+		/**
+		 * The meta object literal for the '<em><b>Unique Item Names</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation AISLE___UNIQUE_ITEM_NAMES__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getAisle__UniqueItemNames__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Name Not Empty</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation AISLE___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getAisle__NameNotEmpty__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '{@link shoppingList.impl.ItemImpl <em>Item</em>}' class.
@@ -474,6 +664,41 @@ public interface ShoppingListPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute ITEM__BUY_QUANTITY = eINSTANCE.getItem_BuyQuantity();
+
+		/**
+		 * The meta object literal for the '<em><b>Positive Quantity</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation ITEM___POSITIVE_QUANTITY__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getItem__PositiveQuantity__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Buy Quantity Covers Need</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation ITEM___BUY_QUANTITY_COVERS_NEED__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getItem__BuyQuantityCoversNeed__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Non Negative Price</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation ITEM___NON_NEGATIVE_PRICE__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getItem__NonNegativePrice__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Name Not Empty</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation ITEM___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = eINSTANCE.getItem__NameNotEmpty__DiagnosticChain_Map();
 
 	}
 

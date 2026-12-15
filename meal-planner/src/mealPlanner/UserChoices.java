@@ -144,7 +144,9 @@ public final class UserChoices {
                     submit(form);
                 } catch (IllegalArgumentException exception) {
                     editingPlan = true;
-                    message = "Enter valid numbers for the filters. People must be at least 1.";
+                    message = exception.getMessage() == null || exception.getMessage().isBlank()
+                            ? "Enter valid numbers for the filters. People must be at least 1."
+                            : exception.getMessage();
                 } catch (WeeklyPlan.LockedMealException exception) {
                     message = exception.getMessage();
                 } catch (IOException | IllegalStateException exception) {
@@ -358,8 +360,8 @@ public final class UserChoices {
         next.setWeeklyBudget(limit(form, "budget"));
         next.setMaxKcal(limit(form, "kcal"));
         next.setMaxCookingTime((int) limit(form, "minutes"));
-        if (next.getNumberOfPeople() < 1
-                || next.getMaxCookingTime() != limit(form, "minutes")) {
+        if (/*next.getNumberOfPeople() < 1
+                ||*/ next.getMaxCookingTime() != limit(form, "minutes")) {
             throw new IllegalArgumentException();
         }
         var excluded = form.getOrDefault("exclude", List.of());

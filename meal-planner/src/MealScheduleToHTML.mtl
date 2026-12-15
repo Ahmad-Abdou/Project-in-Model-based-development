@@ -180,7 +180,7 @@
     </div>
       <h2>Other filters</h2>
       <div class="fields">
-        <label>People <input type="number" name="people" min="1" required value="[people/]"></label>
+        <label>People <input type="number" name="people" required value="[people/]"></label>
         <label>Weekly budget (kr) <input type="number" name="budget" min="0" step="any" value="[budget/]"></label>
         <label>Max calories <input type="number" name="kcal" min="0" step="any" value="[kcal/]"></label>
         <label>Max cooking time (min) <input type="number" name="minutes" min="0" value="[minutes/]"></label>

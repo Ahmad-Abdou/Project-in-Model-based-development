@@ -2,6 +2,8 @@
  */
 package candidateRecipes;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -21,7 +23,7 @@ import recipebook.Recipe;
  * </ul>
  *
  * @see candidateRecipes.CandidateRecipesPackage#getCandidateRecipes()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='NoDuplicateRecipes'"
  * @generated
  */
 public interface CandidateRecipes extends EObject {
@@ -36,5 +38,13 @@ public interface CandidateRecipes extends EObject {
 	 * @generated
 	 */
 	EList<Recipe> getRecipes();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.recipes-&gt;isUnique(r | r)'"
+	 * @generated
+	 */
+	boolean NoDuplicateRecipes(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // CandidateRecipes
