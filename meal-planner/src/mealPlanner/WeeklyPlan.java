@@ -107,6 +107,8 @@ final class WeeklyPlan {
         EcorePlugin.getPlatformResourceMap().put("meal-planner", base);
         org.eclipse.ocl.pivot.model.OCLstdlib.install();
         org.eclipse.ocl.pivot.internal.delegate.OCLDelegateDomain.initialize(null);
+        org.eclipse.ocl.pivot.model.OCLstdlib.install();
+        org.eclipse.ocl.pivot.internal.delegate.OCLDelegateDomain.initialize(null);
         resources.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
         var packages = new org.eclipse.emf.ecore.EPackage[] {
             RecipebookPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, CandidateRecipesPackage.eINSTANCE,
@@ -385,6 +387,12 @@ final class WeeklyPlan {
 
     private static void writeModel(Resource resource, org.eclipse.emf.ecore.EObject root, String metamodel)
             throws IOException {
+    	var diagnostic = org.eclipse.emf.ecore.util.Diagnostician.INSTANCE.validate(root);
+        if (diagnostic.getSeverity() >= org.eclipse.emf.common.util.Diagnostic.ERROR) {
+            throw new IllegalArgumentException(diagnostic.getChildren().stream()
+                    .map(org.eclipse.emf.common.util.Diagnostic::getMessage)
+                    .collect(java.util.stream.Collectors.joining("; ")));
+        }
         // keep the local metamodel link for eclipse editors and qvto launches
         var bytes = new ByteArrayOutputStream();
         resource.save(bytes, SAVE_OPTIONS);

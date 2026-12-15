@@ -2,6 +2,8 @@
  */
 package mealSchedule;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.ecore.EObject;
 
 import recipebook.Recipe;
@@ -22,7 +24,7 @@ import recipebook.Recipe;
  * </ul>
  *
  * @see mealSchedule.MealSchedulePackage#getMeal()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='ValidMealType'"
  * @generated
  */
 public interface Meal extends EObject {
@@ -113,5 +115,29 @@ public interface Meal extends EObject {
 	 * @generated
 	 */
 	void setRecipe(Recipe value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.day = \'Monday\' or self.day = \'Tuesday\' or self.day = \'Wednesday\' or self.day = \'Thursday\' or self.day = \'Friday\' or self.day = \'Saturday\' or self.day = \'Sunday\''"
+	 * @generated
+	 */
+	boolean ValidDay(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.servings &gt; 0'"
+	 * @generated
+	 */
+	boolean PositiveServings(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.mealType = \'Breakfast\' or self.mealType = \'Lunch\' or self.mealType = \'Dinner\''"
+	 * @generated
+	 */
+	boolean ValidMealType(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Meal

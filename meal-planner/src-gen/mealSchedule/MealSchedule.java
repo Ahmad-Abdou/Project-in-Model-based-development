@@ -2,6 +2,8 @@
  */
 package mealSchedule;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -20,7 +22,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see mealSchedule.MealSchedulePackage#getMealSchedule()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='NoDuplicateSlots'"
  * @generated
  */
 public interface MealSchedule extends EObject {
@@ -57,5 +59,21 @@ public interface MealSchedule extends EObject {
 	 * @generated
 	 */
 	EList<Meal> getMeals();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.week &gt;= 1'"
+	 * @generated
+	 */
+	boolean PositiveWeek(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.meals-&gt;isUnique(m | m.day.concat(\'/\').concat(m.mealType))'"
+	 * @generated
+	 */
+	boolean NoDuplicateSlots(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // MealSchedule

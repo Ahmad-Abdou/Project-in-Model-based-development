@@ -4,6 +4,7 @@ package mealSchedule;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -21,6 +22,7 @@ import org.eclipse.emf.ecore.EReference;
  * <!-- end-user-doc -->
  * @see mealSchedule.MealScheduleFactory
  * @model kind="package"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore"
  * @generated
  */
 public interface MealSchedulePackage extends EPackage {
@@ -94,13 +96,31 @@ public interface MealSchedulePackage extends EPackage {
 	int MEAL_SCHEDULE_FEATURE_COUNT = 2;
 
 	/**
+	 * The operation id for the '<em>Positive Week</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEAL_SCHEDULE___POSITIVE_WEEK__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>No Duplicate Slots</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEAL_SCHEDULE___NO_DUPLICATE_SLOTS__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
 	 * The number of operations of the '<em>Meal Schedule</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MEAL_SCHEDULE_OPERATION_COUNT = 0;
+	int MEAL_SCHEDULE_OPERATION_COUNT = 2;
 
 	/**
 	 * The meta object id for the '{@link mealSchedule.impl.MealImpl <em>Meal</em>}' class.
@@ -158,13 +178,40 @@ public interface MealSchedulePackage extends EPackage {
 	int MEAL_FEATURE_COUNT = 4;
 
 	/**
+	 * The operation id for the '<em>Valid Day</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEAL___VALID_DAY__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Positive Servings</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEAL___POSITIVE_SERVINGS__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Valid Meal Type</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEAL___VALID_MEAL_TYPE__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
 	 * The number of operations of the '<em>Meal</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MEAL_OPERATION_COUNT = 0;
+	int MEAL_OPERATION_COUNT = 3;
 
 	/**
 	 * Returns the meta object for class '{@link mealSchedule.MealSchedule <em>Meal Schedule</em>}'.
@@ -197,6 +244,26 @@ public interface MealSchedulePackage extends EPackage {
 	 * @generated
 	 */
 	EReference getMealSchedule_Meals();
+
+	/**
+	 * Returns the meta object for the '{@link mealSchedule.MealSchedule#PositiveWeek(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Week</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Week</em>' operation.
+	 * @see mealSchedule.MealSchedule#PositiveWeek(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getMealSchedule__PositiveWeek__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link mealSchedule.MealSchedule#NoDuplicateSlots(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>No Duplicate Slots</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>No Duplicate Slots</em>' operation.
+	 * @see mealSchedule.MealSchedule#NoDuplicateSlots(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getMealSchedule__NoDuplicateSlots__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for class '{@link mealSchedule.Meal <em>Meal</em>}'.
@@ -253,6 +320,36 @@ public interface MealSchedulePackage extends EPackage {
 	EReference getMeal_Recipe();
 
 	/**
+	 * Returns the meta object for the '{@link mealSchedule.Meal#ValidDay(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Day</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Day</em>' operation.
+	 * @see mealSchedule.Meal#ValidDay(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getMeal__ValidDay__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link mealSchedule.Meal#PositiveServings(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Servings</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Servings</em>' operation.
+	 * @see mealSchedule.Meal#PositiveServings(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getMeal__PositiveServings__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link mealSchedule.Meal#ValidMealType(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Meal Type</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Meal Type</em>' operation.
+	 * @see mealSchedule.Meal#ValidMealType(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getMeal__ValidMealType__DiagnosticChain_Map();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -302,6 +399,24 @@ public interface MealSchedulePackage extends EPackage {
 		EReference MEAL_SCHEDULE__MEALS = eINSTANCE.getMealSchedule_Meals();
 
 		/**
+		 * The meta object literal for the '<em><b>Positive Week</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation MEAL_SCHEDULE___POSITIVE_WEEK__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getMealSchedule__PositiveWeek__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>No Duplicate Slots</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation MEAL_SCHEDULE___NO_DUPLICATE_SLOTS__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getMealSchedule__NoDuplicateSlots__DiagnosticChain_Map();
+
+		/**
 		 * The meta object literal for the '{@link mealSchedule.impl.MealImpl <em>Meal</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -342,6 +457,32 @@ public interface MealSchedulePackage extends EPackage {
 		 * @generated
 		 */
 		EReference MEAL__RECIPE = eINSTANCE.getMeal_Recipe();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Day</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation MEAL___VALID_DAY__DIAGNOSTICCHAIN_MAP = eINSTANCE.getMeal__ValidDay__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Positive Servings</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation MEAL___POSITIVE_SERVINGS__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getMeal__PositiveServings__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Meal Type</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation MEAL___VALID_MEAL_TYPE__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getMeal__ValidMealType__DiagnosticChain_Map();
 
 	}
 

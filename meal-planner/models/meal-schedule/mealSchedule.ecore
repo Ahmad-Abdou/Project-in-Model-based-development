@@ -1,18 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="mealSchedule" nsURI="http://www.example.org/mealSchedule" nsPrefix="mealSchedule">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
   <eClassifiers xsi:type="ecore:EClass" name="MealSchedule">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="PositiveWeek NoDuplicateSlots"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="PositiveWeek" value="self.week >= 1"/>
+      <details key="NoDuplicateSlots" value="self.meals->isUnique(m | m.day.concat('/').concat(m.mealType))"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="week" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="meals" upperBound="-1"
         eType="#//Meal" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Meal">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="ValidDay ValidMealType PositiveServings"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="ValidDay" value="self.day = 'Monday' or self.day = 'Tuesday' or self.day = 'Wednesday' or self.day = 'Thursday' or self.day = 'Friday' or self.day = 'Saturday' or self.day = 'Sunday'"/>
+      <details key="ValidMealType" value="self.mealType = 'Breakfast' or self.mealType = 'Lunch' or self.mealType = 'Dinner'"/>
+      <details key="PositiveServings" value="self.servings > 0"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="day" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="mealType" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="servings" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="recipe"
-        eType="ecore:EClass ../recipe-book/recipebook.ecore#//Recipe"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="recipe" eType="ecore:EClass ../recipe-book/recipebook.ecore#//Recipe"/>
   </eClassifiers>
 </ecore:EPackage>

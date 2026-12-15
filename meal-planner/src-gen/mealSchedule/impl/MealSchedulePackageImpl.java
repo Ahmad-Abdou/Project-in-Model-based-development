@@ -7,11 +7,15 @@ import mealSchedule.MealSchedule;
 import mealSchedule.MealScheduleFactory;
 import mealSchedule.MealSchedulePackage;
 
+import mealSchedule.util.MealScheduleValidator;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EGenericType;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import recipebook.RecipebookPackage;
@@ -96,6 +100,14 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 		// Initialize created meta-data
 		theMealSchedulePackage.initializePackageContents();
 
+		// Register package validator
+		EValidator.Registry.INSTANCE.put(theMealSchedulePackage, new EValidator.Descriptor() {
+			@Override
+			public EValidator getEValidator() {
+				return MealScheduleValidator.INSTANCE;
+			}
+		});
+
 		// Mark meta-data to indicate it can't be changed
 		theMealSchedulePackage.freeze();
 
@@ -132,6 +144,26 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 	@Override
 	public EReference getMealSchedule_Meals() {
 		return (EReference) mealScheduleEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getMealSchedule__PositiveWeek__DiagnosticChain_Map() {
+		return mealScheduleEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getMealSchedule__NoDuplicateSlots__DiagnosticChain_Map() {
+		return mealScheduleEClass.getEOperations().get(1);
 	}
 
 	/**
@@ -190,6 +222,36 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 	 * @generated
 	 */
 	@Override
+	public EOperation getMeal__ValidDay__DiagnosticChain_Map() {
+		return mealEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getMeal__PositiveServings__DiagnosticChain_Map() {
+		return mealEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getMeal__ValidMealType__DiagnosticChain_Map() {
+		return mealEClass.getEOperations().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public MealScheduleFactory getMealScheduleFactory() {
 		return (MealScheduleFactory) getEFactoryInstance();
 	}
@@ -217,12 +279,17 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 		mealScheduleEClass = createEClass(MEAL_SCHEDULE);
 		createEAttribute(mealScheduleEClass, MEAL_SCHEDULE__WEEK);
 		createEReference(mealScheduleEClass, MEAL_SCHEDULE__MEALS);
+		createEOperation(mealScheduleEClass, MEAL_SCHEDULE___POSITIVE_WEEK__DIAGNOSTICCHAIN_MAP);
+		createEOperation(mealScheduleEClass, MEAL_SCHEDULE___NO_DUPLICATE_SLOTS__DIAGNOSTICCHAIN_MAP);
 
 		mealEClass = createEClass(MEAL);
 		createEAttribute(mealEClass, MEAL__DAY);
 		createEAttribute(mealEClass, MEAL__MEAL_TYPE);
 		createEAttribute(mealEClass, MEAL__SERVINGS);
 		createEReference(mealEClass, MEAL__RECIPE);
+		createEOperation(mealEClass, MEAL___VALID_DAY__DIAGNOSTICCHAIN_MAP);
+		createEOperation(mealEClass, MEAL___POSITIVE_SERVINGS__DIAGNOSTICCHAIN_MAP);
+		createEOperation(mealEClass, MEAL___VALID_MEAL_TYPE__DIAGNOSTICCHAIN_MAP);
 	}
 
 	/**
@@ -268,6 +335,26 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		EOperation op = initEOperation(getMealSchedule__PositiveWeek__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"PositiveWeek", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		EGenericType g1 = createEGenericType(ecorePackage.getEMap());
+		EGenericType g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getMealSchedule__NoDuplicateSlots__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"NoDuplicateSlots", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		initEClass(mealEClass, Meal.class, "Meal", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getMeal_Day(), ecorePackage.getEString(), "day", null, 1, 1, Meal.class, !IS_TRANSIENT,
 				!IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -279,8 +366,77 @@ public class MealSchedulePackageImpl extends EPackageImpl implements MealSchedul
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE,
 				IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		op = initEOperation(getMeal__ValidDay__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "ValidDay", 0, 1,
+				IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getMeal__PositiveServings__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"PositiveServings", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getMeal__ValidMealType__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "ValidMealType",
+				0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation(this, source, new String[] {});
+		addAnnotation(mealScheduleEClass, source, new String[] { "constraints", "NoDuplicateSlots" });
+		addAnnotation(mealEClass, source, new String[] { "constraints", "ValidMealType" });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation(getMealSchedule__PositiveWeek__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.week >= 1" });
+		addAnnotation(getMealSchedule__NoDuplicateSlots__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.meals->isUnique(m | m.day.concat(\'/\').concat(m.mealType))" });
+		addAnnotation(getMeal__ValidDay__DiagnosticChain_Map(), source, new String[] { "body",
+				"self.day = \'Monday\' or self.day = \'Tuesday\' or self.day = \'Wednesday\' or self.day = \'Thursday\' or self.day = \'Friday\' or self.day = \'Saturday\' or self.day = \'Sunday\'" });
+		addAnnotation(getMeal__PositiveServings__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.servings > 0" });
+		addAnnotation(getMeal__ValidMealType__DiagnosticChain_Map(), source, new String[] { "body",
+				"self.mealType = \'Breakfast\' or self.mealType = \'Lunch\' or self.mealType = \'Dinner\'" });
 	}
 
 } //MealSchedulePackageImpl
