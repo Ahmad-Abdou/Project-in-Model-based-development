@@ -320,25 +320,25 @@ public class UserPrefrencesPackageImpl extends EPackageImpl implements UserPrefr
 		// Initialize classes, features, and operations; add parameters
 		initEClass(userPrefrencesEClass, UserPrefrences.class, "UserPrefrences", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getUserPrefrences_NumberOfPeople(), ecorePackage.getEInt(), "numberOfPeople", null, 0, 1,
+		initEAttribute(getUserPrefrences_NumberOfPeople(), ecorePackage.getEInt(), "numberOfPeople", null, 1, 1,
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
-		initEAttribute(getUserPrefrences_WeeklyBudget(), ecorePackage.getEDouble(), "weeklyBudget", null, 0, 1,
+		initEAttribute(getUserPrefrences_WeeklyBudget(), ecorePackage.getEDouble(), "weeklyBudget", null, 1, 1,
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
-		initEAttribute(getUserPrefrences_MaxCookingTime(), ecorePackage.getEInt(), "maxCookingTime", null, 0, 1,
+		initEAttribute(getUserPrefrences_MaxCookingTime(), ecorePackage.getEInt(), "maxCookingTime", null, 1, 1,
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
 		initEAttribute(getUserPrefrences_MaxKcal(), ecorePackage.getEDoubleObject(), "maxKcal", null, 0, 1,
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
-		initEAttribute(getUserPrefrences_DaysPerWeek(), ecorePackage.getEInt(), "daysPerWeek", null, 0, 1,
+		initEAttribute(getUserPrefrences_DaysPerWeek(), ecorePackage.getEInt(), "daysPerWeek", null, 1, 1,
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
 		initEReference(getUserPrefrences_ExcludeIngredients(), theRecipebookPackage.getIngredient(), null,
 				"excludeIngredients", null, 0, -1, UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE,
 				!IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getUserPrefrences_VegetarianOnly(), ecorePackage.getEBoolean(), "vegetarianOnly", null, 0, 1,
+		initEAttribute(getUserPrefrences_VegetarianOnly(), ecorePackage.getEBoolean(), "vegetarianOnly", null, 1, 1,
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
 

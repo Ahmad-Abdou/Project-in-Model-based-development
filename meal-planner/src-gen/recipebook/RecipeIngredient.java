@@ -2,6 +2,8 @@
  */
 package recipebook;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -19,7 +21,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getRecipeIngredient()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='PositiveQuantity'"
  * @generated
  */
 public interface RecipeIngredient extends EObject {
@@ -88,5 +90,13 @@ public interface RecipeIngredient extends EObject {
 	 * @generated
 	 */
 	void setIngredient(Ingredient value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.quantity &gt; 0'"
+	 * @generated
+	 */
+	boolean PositiveQuantity(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // RecipeIngredient

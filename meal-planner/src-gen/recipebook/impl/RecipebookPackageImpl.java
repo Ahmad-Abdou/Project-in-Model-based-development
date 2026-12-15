@@ -5,9 +5,12 @@ package recipebook.impl;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
+import org.eclipse.emf.ecore.EGenericType;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import recipebook.Ingredient;
@@ -17,6 +20,7 @@ import recipebook.RecipeIngredient;
 import recipebook.RecipebookFactory;
 import recipebook.RecipebookPackage;
 import recipebook.Suitability;
+import recipebook.util.RecipebookValidator;
 
 /**
  * <!-- begin-user-doc -->
@@ -115,6 +119,14 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 
 		// Initialize created meta-data
 		theRecipebookPackage.initializePackageContents();
+
+		// Register package validator
+		EValidator.Registry.INSTANCE.put(theRecipebookPackage, new EValidator.Descriptor() {
+			@Override
+			public EValidator getEValidator() {
+				return RecipebookValidator.INSTANCE;
+			}
+		});
 
 		// Mark meta-data to indicate it can't be changed
 		theRecipebookPackage.freeze();
@@ -270,6 +282,66 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 	 * @generated
 	 */
 	@Override
+	public EOperation getRecipe__PositiveCookingTime__DiagnosticChain_Map() {
+		return recipeEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipe__HasIngredients__DiagnosticChain_Map() {
+		return recipeEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipe__NoDuplicateIngredients__DiagnosticChain_Map() {
+		return recipeEClass.getEOperations().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipe__PositiveServings__DiagnosticChain_Map() {
+		return recipeEClass.getEOperations().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipe__NameNotEmpty__DiagnosticChain_Map() {
+		return recipeEClass.getEOperations().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipe__NonNegativeNutrition__DiagnosticChain_Map() {
+		return recipeEClass.getEOperations().get(5);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getIngredient() {
 		return ingredientEClass;
 	}
@@ -292,6 +364,16 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 	@Override
 	public EAttribute getIngredient_Category() {
 		return (EAttribute) ingredientEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getIngredient__NameNotEmpty__DiagnosticChain_Map() {
+		return ingredientEClass.getEOperations().get(0);
 	}
 
 	/**
@@ -340,6 +422,16 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 	 * @generated
 	 */
 	@Override
+	public EOperation getRecipeIngredient__PositiveQuantity__DiagnosticChain_Map() {
+		return recipeIngredientEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EClass getRecipeBook() {
 		return recipeBookEClass;
 	}
@@ -362,6 +454,36 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 	@Override
 	public EReference getRecipeBook_Ingredients() {
 		return (EReference) recipeBookEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipeBook__UniqueRecipeNames__DiagnosticChain_Map() {
+		return recipeBookEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipeBook__RecipesUseBookIngredients__DiagnosticChain_Map() {
+		return recipeBookEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getRecipeBook__UniqueIngredientNames__DiagnosticChain_Map() {
+		return recipeBookEClass.getEOperations().get(2);
 	}
 
 	/**
@@ -418,19 +540,30 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 		createEAttribute(recipeEClass, RECIPE__LUNCH_SUITABILITY);
 		createEAttribute(recipeEClass, RECIPE__DINNER_SUITABILITY);
 		createEAttribute(recipeEClass, RECIPE__VEGETARIAN);
+		createEOperation(recipeEClass, RECIPE___POSITIVE_COOKING_TIME__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeEClass, RECIPE___HAS_INGREDIENTS__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeEClass, RECIPE___NO_DUPLICATE_INGREDIENTS__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeEClass, RECIPE___POSITIVE_SERVINGS__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeEClass, RECIPE___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeEClass, RECIPE___NON_NEGATIVE_NUTRITION__DIAGNOSTICCHAIN_MAP);
 
 		ingredientEClass = createEClass(INGREDIENT);
 		createEAttribute(ingredientEClass, INGREDIENT__NAME);
 		createEAttribute(ingredientEClass, INGREDIENT__CATEGORY);
+		createEOperation(ingredientEClass, INGREDIENT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP);
 
 		recipeIngredientEClass = createEClass(RECIPE_INGREDIENT);
 		createEAttribute(recipeIngredientEClass, RECIPE_INGREDIENT__QUANTITY);
 		createEAttribute(recipeIngredientEClass, RECIPE_INGREDIENT__UNIT);
 		createEReference(recipeIngredientEClass, RECIPE_INGREDIENT__INGREDIENT);
+		createEOperation(recipeIngredientEClass, RECIPE_INGREDIENT___POSITIVE_QUANTITY__DIAGNOSTICCHAIN_MAP);
 
 		recipeBookEClass = createEClass(RECIPE_BOOK);
 		createEReference(recipeBookEClass, RECIPE_BOOK__RECIPES);
 		createEReference(recipeBookEClass, RECIPE_BOOK__INGREDIENTS);
+		createEOperation(recipeBookEClass, RECIPE_BOOK___UNIQUE_RECIPE_NAMES__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeBookEClass, RECIPE_BOOK___RECIPES_USE_BOOK_INGREDIENTS__DIAGNOSTICCHAIN_MAP);
+		createEOperation(recipeBookEClass, RECIPE_BOOK___UNIQUE_INGREDIENT_NAMES__DIAGNOSTICCHAIN_MAP);
 
 		// Create enums
 		suitabilityEEnum = createEEnum(SUITABILITY);
@@ -499,12 +632,82 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 		initEAttribute(getRecipe_Vegetarian(), ecorePackage.getEBoolean(), "vegetarian", null, 0, 1, Recipe.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		EOperation op = initEOperation(getRecipe__PositiveCookingTime__DiagnosticChain_Map(),
+				ecorePackage.getEBoolean(), "PositiveCookingTime", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		EGenericType g1 = createEGenericType(ecorePackage.getEMap());
+		EGenericType g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipe__HasIngredients__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"HasIngredients", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipe__NoDuplicateIngredients__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"NoDuplicateIngredients", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipe__PositiveServings__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"PositiveServings", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipe__NameNotEmpty__DiagnosticChain_Map(), ecorePackage.getEBoolean(), "NameNotEmpty",
+				0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipe__NonNegativeNutrition__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"NonNegativeNutrition", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		initEClass(ingredientEClass, Ingredient.class, "Ingredient", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getIngredient_Name(), ecorePackage.getEString(), "name", null, 1, 1, Ingredient.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getIngredient_Category(), ecorePackage.getEString(), "category", null, 1, 1, Ingredient.class,
 				!IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		op = initEOperation(getIngredient__NameNotEmpty__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"NameNotEmpty", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
 
 		initEClass(recipeIngredientEClass, RecipeIngredient.class, "RecipeIngredient", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
@@ -518,6 +721,16 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 				RecipeIngredient.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES,
 				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		op = initEOperation(getRecipeIngredient__PositiveQuantity__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"PositiveQuantity", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		initEClass(recipeBookEClass, RecipeBook.class, "RecipeBook", !IS_ABSTRACT, !IS_INTERFACE,
 				IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getRecipeBook_Recipes(), this.getRecipe(), null, "recipes", null, 0, -1, RecipeBook.class,
@@ -527,6 +740,36 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 				RecipeBook.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES,
 				!IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		op = initEOperation(getRecipeBook__UniqueRecipeNames__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"UniqueRecipeNames", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipeBook__RecipesUseBookIngredients__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"RecipesUseBookIngredients", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getRecipeBook__UniqueIngredientNames__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"UniqueIngredientNames", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		// Initialize enums and add enum literals
 		initEEnum(suitabilityEEnum, Suitability.class, "Suitability");
 		addEEnumLiteral(suitabilityEEnum, Suitability.APPROPRIATE);
@@ -535,6 +778,59 @@ public class RecipebookPackageImpl extends EPackageImpl implements RecipebookPac
 
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation(this, source, new String[] {});
+		addAnnotation(recipeEClass, source, new String[] { "constraints", "NonNegativeNutrition" });
+		addAnnotation(ingredientEClass, source, new String[] { "constraints", "NameNotEmpty" });
+		addAnnotation(recipeIngredientEClass, source, new String[] { "constraints", "PositiveQuantity" });
+		addAnnotation(recipeBookEClass, source, new String[] { "constraints", "UniqueIngredientNames" });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation(getRecipe__PositiveCookingTime__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.timeToCook > 0" });
+		addAnnotation(getRecipe__HasIngredients__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.ingredients->notEmpty()" });
+		addAnnotation(getRecipe__NoDuplicateIngredients__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.ingredients->isUnique(ingredient)" });
+		addAnnotation(getRecipe__PositiveServings__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.servings > 0" });
+		addAnnotation(getRecipe__NameNotEmpty__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.name.size() > 0" });
+		addAnnotation(getRecipe__NonNegativeNutrition__DiagnosticChain_Map(), source, new String[] { "body",
+				"(self.carbs = null or self.carbs >= 0) and (self.protein = null or self.protein >= 0) and (self.fats = null or self.fats >= 0) and (self.kcal = null or self.kcal >= 0)" });
+		addAnnotation(getIngredient__NameNotEmpty__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.name.size() > 0" });
+		addAnnotation(getRecipeIngredient__PositiveQuantity__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.quantity > 0" });
+		addAnnotation(getRecipeBook__UniqueRecipeNames__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.recipes->isUnique(name)" });
+		addAnnotation(getRecipeBook__RecipesUseBookIngredients__DiagnosticChain_Map(), source, new String[] { "body",
+				"self.recipes->forAll(r | r.ingredients->forAll(ri | self.ingredients->includes(ri.ingredient)))" });
+		addAnnotation(getRecipeBook__UniqueIngredientNames__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.ingredients->isUnique(name)" });
 	}
 
 } //RecipebookPackageImpl

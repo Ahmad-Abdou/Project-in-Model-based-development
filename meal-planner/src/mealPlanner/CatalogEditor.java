@@ -3,6 +3,7 @@ package mealPlanner;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import org.eclipse.emf.ecore.change.util.ChangeRecorder;
 import recipebook.Recipe;
 import recipebook.RecipebookFactory;
 import recipebook.Suitability;
@@ -23,8 +24,20 @@ final class CatalogEditor {
         return "/supermarket".equals(path);
     }
 
-    // apply the form action and save the edited catalog
+    // apply the form action and save it, or undo the edit if it breaks an OCL rule
     void submit(Map<String, List<String>> form) throws IOException {
+        var recorder = new ChangeRecorder(List.of(plan.store(), plan.recipeBook()));
+        try {
+            apply(form);
+        } catch (IOException | RuntimeException exception) {
+            recorder.endRecording().apply();
+            throw exception;
+        } finally {
+            recorder.dispose();
+        }
+    }
+
+    private void apply(Map<String, List<String>> form) throws IOException {
         if (supermarket()) {
             if ("aisle".equals(value(form, "action"))) {
                 String name = required(form, "name");
@@ -55,20 +68,20 @@ final class CatalogEditor {
             product.setPrice(price);
             product.setAvailable(available);
             String selection = value(form, "ingredient");
-            if ("new".equals(selection)) {
+            boolean newIngredient = "new".equals(selection);
+            if (newIngredient) {
                 var ingredient = newIngredient(required(form, "ingredientName"), required(form, "category"));
                 plan.recipeBook().getIngredients().add(ingredient);
-                try {
-                    plan.saveCatalog(false);
-                } catch (IOException exception) {
-                    plan.recipeBook().getIngredients().remove(ingredient);
-                    throw exception;
-                }
                 product.setIngredient(ingredient);
             } else {
                 product.setIngredient(at(plan.ingredients(), selection));
             }
             plan.store().getProducts().add(product);
+            if (newIngredient) {
+                // check the store first so a rejected product leaves no ingredient in the recipe book file
+                OclCheck.check(plan.store());
+                plan.saveCatalog(false);
+            }
         } else {
             var product = at(plan.store().getProducts(), index);
             product.setPrice(price);

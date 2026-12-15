@@ -2,6 +2,8 @@
  */
 package recipebook;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -20,7 +22,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getRecipeBook()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='UniqueIngredientNames'"
  * @generated
  */
 public interface RecipeBook extends EObject {
@@ -47,5 +49,29 @@ public interface RecipeBook extends EObject {
 	 * @generated
 	 */
 	EList<Ingredient> getIngredients();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.recipes-&gt;isUnique(name)'"
+	 * @generated
+	 */
+	boolean UniqueRecipeNames(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.recipes-&gt;forAll(r | r.ingredients-&gt;forAll(ri | self.ingredients-&gt;includes(ri.ingredient)))'"
+	 * @generated
+	 */
+	boolean RecipesUseBookIngredients(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.ingredients-&gt;isUnique(name)'"
+	 * @generated
+	 */
+	boolean UniqueIngredientNames(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // RecipeBook

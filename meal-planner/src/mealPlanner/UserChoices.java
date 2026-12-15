@@ -176,12 +176,12 @@ public final class UserChoices {
     // recheck the current plan after a catalog edit
     private boolean updateCatalog(CatalogEditor editor, Map<String, List<String>> form) {
         try {
-            double previousTotal = plan.refresh(settings).pricedTotal();
+            double previousTotal = plan.assessment(settings).pricedTotal();
             long previousRevision = modelRevision[0];
             editor.submit(form);
             catalogMessage = "Saved.";
             if (modelRevision[0] != previousRevision) {
-                var assessment = plan.refresh(settings);
+                var assessment = plan.assessment(settings);
                 var notice = new StringBuilder(editor.supermarket() ? "Supermarket updated." : "Recipe book updated.");
                 if (Math.abs(assessment.pricedTotal() - previousTotal) > .000001) {
                     notice.append(String.format(java.util.Locale.ROOT, " Total price now became %.2f kr (before it was %.2f kr).",
@@ -190,6 +190,11 @@ public final class UserChoices {
                 catalogNotice = notice.toString();
                 catalogRevision++;
                 catalogMessage = "Saved. " + catalogNotice + planNotice(assessment);
+                try {
+                    plan.refresh(settings);
+                } catch (OclCheck.Violation violation) {
+                    catalogMessage += " The shopping list was not updated. " + violation.getMessage();
+                }
             }
             return true;
         } catch (IllegalArgumentException exception) {
@@ -228,6 +233,11 @@ public final class UserChoices {
                     ? money(assessment.pricedTotal() - assessment.budget()) : "";
             html = GenerateHtml.renderToGenerated("ShoppingListToHTML", "renderShoppingList", "shopping-list.html",
                     Map.of("list", assessment.shopping(), "budgetLabel", budgetLabel, "overBudgetBy", overBudgetBy));
+        } catch (OclCheck.Violation violation) {
+            message = "The shopping list could not be created. " + violation.getMessage();
+            exchange.getResponseHeaders().set("Location", "/");
+            exchange.sendResponseHeaders(303, -1);
+            return;
         } catch (IOException | RuntimeException exception) {
             exception.printStackTrace();
             exchange.sendResponseHeaders(500, -1);

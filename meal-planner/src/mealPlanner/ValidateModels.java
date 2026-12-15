@@ -5,6 +5,7 @@ import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.plugin.EcorePlugin;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
@@ -61,6 +62,11 @@ public class ValidateModels {
                     URI.createFileURI(project.resolve(file).toString()), true);
             EcoreUtil.resolveAll(resources);
             for (EObject root : resource.getContents()) {
+                // without a generated validator the OCL rules never run, so OK would be misleading
+                if (!EValidator.Registry.INSTANCE.containsKey(root.eClass().getEPackage())) {
+                    System.out.println("== " + file + ": OCL NOT CHECKED, regenerate the model code from the genmodel");
+                    continue;
+                }
                 Diagnostic diagnostic = Diagnostician.INSTANCE.validate(root);
                 System.out.println("== " + file + ": "
                         + (diagnostic.getSeverity() == Diagnostic.OK ? "OK" : "PROBLEMS"));

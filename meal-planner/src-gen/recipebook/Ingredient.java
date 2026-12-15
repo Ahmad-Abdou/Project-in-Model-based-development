@@ -2,6 +2,8 @@
  */
 package recipebook;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -18,7 +20,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getIngredient()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='NameNotEmpty'"
  * @generated
  */
 public interface Ingredient extends EObject {
@@ -65,5 +67,13 @@ public interface Ingredient extends EObject {
 	 * @generated
 	 */
 	void setCategory(String value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.name.size() &gt; 0'"
+	 * @generated
+	 */
+	boolean NameNotEmpty(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Ingredient

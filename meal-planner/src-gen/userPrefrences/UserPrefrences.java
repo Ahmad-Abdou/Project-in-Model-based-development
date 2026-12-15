@@ -40,7 +40,7 @@ public interface UserPrefrences extends EObject {
 	 * @return the value of the '<em>Number Of People</em>' attribute.
 	 * @see #setNumberOfPeople(int)
 	 * @see userPrefrences.UserPrefrencesPackage#getUserPrefrences_NumberOfPeople()
-	 * @model
+	 * @model required="true"
 	 * @generated
 	 */
 	int getNumberOfPeople();
@@ -62,7 +62,7 @@ public interface UserPrefrences extends EObject {
 	 * @return the value of the '<em>Weekly Budget</em>' attribute.
 	 * @see #setWeeklyBudget(double)
 	 * @see userPrefrences.UserPrefrencesPackage#getUserPrefrences_WeeklyBudget()
-	 * @model
+	 * @model required="true"
 	 * @generated
 	 */
 	double getWeeklyBudget();
@@ -84,7 +84,7 @@ public interface UserPrefrences extends EObject {
 	 * @return the value of the '<em>Max Cooking Time</em>' attribute.
 	 * @see #setMaxCookingTime(int)
 	 * @see userPrefrences.UserPrefrencesPackage#getUserPrefrences_MaxCookingTime()
-	 * @model
+	 * @model required="true"
 	 * @generated
 	 */
 	int getMaxCookingTime();
@@ -128,7 +128,7 @@ public interface UserPrefrences extends EObject {
 	 * @return the value of the '<em>Days Per Week</em>' attribute.
 	 * @see #setDaysPerWeek(int)
 	 * @see userPrefrences.UserPrefrencesPackage#getUserPrefrences_DaysPerWeek()
-	 * @model
+	 * @model required="true"
 	 * @generated
 	 */
 	int getDaysPerWeek();
@@ -162,7 +162,7 @@ public interface UserPrefrences extends EObject {
 	 * @return the value of the '<em>Vegetarian Only</em>' attribute.
 	 * @see #setVegetarianOnly(boolean)
 	 * @see userPrefrences.UserPrefrencesPackage#getUserPrefrences_VegetarianOnly()
-	 * @model
+	 * @model required="true"
 	 * @generated
 	 */
 	boolean isVegetarianOnly();

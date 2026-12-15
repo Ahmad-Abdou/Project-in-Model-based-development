@@ -5,6 +5,7 @@ package recipebook;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -22,6 +23,7 @@ import org.eclipse.emf.ecore.EReference;
  * <!-- end-user-doc -->
  * @see recipebook.RecipebookFactory
  * @model kind="package"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore"
  * @generated
  */
 public interface RecipebookPackage extends EPackage {
@@ -194,13 +196,67 @@ public interface RecipebookPackage extends EPackage {
 	int RECIPE_FEATURE_COUNT = 13;
 
 	/**
+	 * The operation id for the '<em>Positive Cooking Time</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE___POSITIVE_COOKING_TIME__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Has Ingredients</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE___HAS_INGREDIENTS__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>No Duplicate Ingredients</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE___NO_DUPLICATE_INGREDIENTS__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
+	 * The operation id for the '<em>Positive Servings</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE___POSITIVE_SERVINGS__DIAGNOSTICCHAIN_MAP = 3;
+
+	/**
+	 * The operation id for the '<em>Name Not Empty</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = 4;
+
+	/**
+	 * The operation id for the '<em>Non Negative Nutrition</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE___NON_NEGATIVE_NUTRITION__DIAGNOSTICCHAIN_MAP = 5;
+
+	/**
 	 * The number of operations of the '<em>Recipe</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int RECIPE_OPERATION_COUNT = 0;
+	int RECIPE_OPERATION_COUNT = 6;
 
 	/**
 	 * The meta object id for the '{@link recipebook.impl.IngredientImpl <em>Ingredient</em>}' class.
@@ -240,13 +296,22 @@ public interface RecipebookPackage extends EPackage {
 	int INGREDIENT_FEATURE_COUNT = 2;
 
 	/**
+	 * The operation id for the '<em>Name Not Empty</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INGREDIENT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
 	 * The number of operations of the '<em>Ingredient</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int INGREDIENT_OPERATION_COUNT = 0;
+	int INGREDIENT_OPERATION_COUNT = 1;
 
 	/**
 	 * The meta object id for the '{@link recipebook.impl.RecipeIngredientImpl <em>Recipe Ingredient</em>}' class.
@@ -295,13 +360,22 @@ public interface RecipebookPackage extends EPackage {
 	int RECIPE_INGREDIENT_FEATURE_COUNT = 3;
 
 	/**
+	 * The operation id for the '<em>Positive Quantity</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE_INGREDIENT___POSITIVE_QUANTITY__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
 	 * The number of operations of the '<em>Recipe Ingredient</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int RECIPE_INGREDIENT_OPERATION_COUNT = 0;
+	int RECIPE_INGREDIENT_OPERATION_COUNT = 1;
 
 	/**
 	 * The meta object id for the '{@link recipebook.impl.RecipeBookImpl <em>Recipe Book</em>}' class.
@@ -341,13 +415,40 @@ public interface RecipebookPackage extends EPackage {
 	int RECIPE_BOOK_FEATURE_COUNT = 2;
 
 	/**
+	 * The operation id for the '<em>Unique Recipe Names</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE_BOOK___UNIQUE_RECIPE_NAMES__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Recipes Use Book Ingredients</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE_BOOK___RECIPES_USE_BOOK_INGREDIENTS__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Unique Ingredient Names</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RECIPE_BOOK___UNIQUE_INGREDIENT_NAMES__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
 	 * The number of operations of the '<em>Recipe Book</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int RECIPE_BOOK_OPERATION_COUNT = 0;
+	int RECIPE_BOOK_OPERATION_COUNT = 3;
 
 	/**
 	 * The meta object id for the '{@link recipebook.Suitability <em>Suitability</em>}' enum.
@@ -513,6 +614,66 @@ public interface RecipebookPackage extends EPackage {
 	EAttribute getRecipe_Vegetarian();
 
 	/**
+	 * Returns the meta object for the '{@link recipebook.Recipe#PositiveCookingTime(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Cooking Time</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Cooking Time</em>' operation.
+	 * @see recipebook.Recipe#PositiveCookingTime(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipe__PositiveCookingTime__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.Recipe#HasIngredients(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Has Ingredients</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Has Ingredients</em>' operation.
+	 * @see recipebook.Recipe#HasIngredients(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipe__HasIngredients__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.Recipe#NoDuplicateIngredients(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>No Duplicate Ingredients</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>No Duplicate Ingredients</em>' operation.
+	 * @see recipebook.Recipe#NoDuplicateIngredients(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipe__NoDuplicateIngredients__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.Recipe#PositiveServings(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Servings</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Servings</em>' operation.
+	 * @see recipebook.Recipe#PositiveServings(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipe__PositiveServings__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.Recipe#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Name Not Empty</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Name Not Empty</em>' operation.
+	 * @see recipebook.Recipe#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipe__NameNotEmpty__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.Recipe#NonNegativeNutrition(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Non Negative Nutrition</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Non Negative Nutrition</em>' operation.
+	 * @see recipebook.Recipe#NonNegativeNutrition(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipe__NonNegativeNutrition__DiagnosticChain_Map();
+
+	/**
 	 * Returns the meta object for class '{@link recipebook.Ingredient <em>Ingredient</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -543,6 +704,16 @@ public interface RecipebookPackage extends EPackage {
 	 * @generated
 	 */
 	EAttribute getIngredient_Category();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.Ingredient#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Name Not Empty</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Name Not Empty</em>' operation.
+	 * @see recipebook.Ingredient#NameNotEmpty(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getIngredient__NameNotEmpty__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for class '{@link recipebook.RecipeIngredient <em>Recipe Ingredient</em>}'.
@@ -588,6 +759,16 @@ public interface RecipebookPackage extends EPackage {
 	EReference getRecipeIngredient_Ingredient();
 
 	/**
+	 * Returns the meta object for the '{@link recipebook.RecipeIngredient#PositiveQuantity(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Quantity</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Quantity</em>' operation.
+	 * @see recipebook.RecipeIngredient#PositiveQuantity(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipeIngredient__PositiveQuantity__DiagnosticChain_Map();
+
+	/**
 	 * Returns the meta object for class '{@link recipebook.RecipeBook <em>Recipe Book</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -618,6 +799,36 @@ public interface RecipebookPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getRecipeBook_Ingredients();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.RecipeBook#UniqueRecipeNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Recipe Names</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Unique Recipe Names</em>' operation.
+	 * @see recipebook.RecipeBook#UniqueRecipeNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipeBook__UniqueRecipeNames__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.RecipeBook#RecipesUseBookIngredients(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Recipes Use Book Ingredients</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Recipes Use Book Ingredients</em>' operation.
+	 * @see recipebook.RecipeBook#RecipesUseBookIngredients(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipeBook__RecipesUseBookIngredients__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link recipebook.RecipeBook#UniqueIngredientNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Unique Ingredient Names</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Unique Ingredient Names</em>' operation.
+	 * @see recipebook.RecipeBook#UniqueIngredientNames(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getRecipeBook__UniqueIngredientNames__DiagnosticChain_Map();
 
 	/**
 	 * Returns the meta object for enum '{@link recipebook.Suitability <em>Suitability</em>}'.
@@ -767,6 +978,60 @@ public interface RecipebookPackage extends EPackage {
 		EAttribute RECIPE__VEGETARIAN = eINSTANCE.getRecipe_Vegetarian();
 
 		/**
+		 * The meta object literal for the '<em><b>Positive Cooking Time</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE___POSITIVE_COOKING_TIME__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipe__PositiveCookingTime__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Has Ingredients</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE___HAS_INGREDIENTS__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipe__HasIngredients__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>No Duplicate Ingredients</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE___NO_DUPLICATE_INGREDIENTS__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipe__NoDuplicateIngredients__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Positive Servings</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE___POSITIVE_SERVINGS__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipe__PositiveServings__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Name Not Empty</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipe__NameNotEmpty__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Non Negative Nutrition</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE___NON_NEGATIVE_NUTRITION__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipe__NonNegativeNutrition__DiagnosticChain_Map();
+
+		/**
 		 * The meta object literal for the '{@link recipebook.impl.IngredientImpl <em>Ingredient</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -791,6 +1056,15 @@ public interface RecipebookPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute INGREDIENT__CATEGORY = eINSTANCE.getIngredient_Category();
+
+		/**
+		 * The meta object literal for the '<em><b>Name Not Empty</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation INGREDIENT___NAME_NOT_EMPTY__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getIngredient__NameNotEmpty__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '{@link recipebook.impl.RecipeIngredientImpl <em>Recipe Ingredient</em>}' class.
@@ -827,6 +1101,15 @@ public interface RecipebookPackage extends EPackage {
 		EReference RECIPE_INGREDIENT__INGREDIENT = eINSTANCE.getRecipeIngredient_Ingredient();
 
 		/**
+		 * The meta object literal for the '<em><b>Positive Quantity</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE_INGREDIENT___POSITIVE_QUANTITY__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipeIngredient__PositiveQuantity__DiagnosticChain_Map();
+
+		/**
 		 * The meta object literal for the '{@link recipebook.impl.RecipeBookImpl <em>Recipe Book</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -851,6 +1134,33 @@ public interface RecipebookPackage extends EPackage {
 		 * @generated
 		 */
 		EReference RECIPE_BOOK__INGREDIENTS = eINSTANCE.getRecipeBook_Ingredients();
+
+		/**
+		 * The meta object literal for the '<em><b>Unique Recipe Names</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE_BOOK___UNIQUE_RECIPE_NAMES__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipeBook__UniqueRecipeNames__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Recipes Use Book Ingredients</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE_BOOK___RECIPES_USE_BOOK_INGREDIENTS__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipeBook__RecipesUseBookIngredients__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Unique Ingredient Names</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation RECIPE_BOOK___UNIQUE_INGREDIENT_NAMES__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getRecipeBook__UniqueIngredientNames__DiagnosticChain_Map();
 
 		/**
 		 * The meta object literal for the '{@link recipebook.Suitability <em>Suitability</em>}' enum.

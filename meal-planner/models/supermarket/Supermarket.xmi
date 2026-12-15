@@ -29,7 +29,7 @@
   <products name="Sugar" packageQuantity="500.0" price="20.0" unit="gr">
     <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.9"/>
   </products>
-  <products name="Sugar" packageQuantity="1000.0" price="30.0" unit="gr">
+  <products name="Sugar" packageQuantity="1000.0" price="20.0" unit="gr">
     <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.9"/>
   </products>
   <products name="Chocolate" packageQuantity="200.0" price="30.0" unit="gr">

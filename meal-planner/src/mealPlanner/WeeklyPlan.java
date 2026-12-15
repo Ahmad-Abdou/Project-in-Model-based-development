@@ -174,12 +174,6 @@ final class WeeklyPlan {
         // ...your existing code stays below
     // save the applied filters so the browser can restore them on restart
     void savePreferences(UserPrefrences settings) throws IOException {
-    	var diagnostic = org.eclipse.emf.ecore.util.Diagnostician.INSTANCE.validate(settings);
-        if (diagnostic.getSeverity() >= org.eclipse.emf.common.util.Diagnostic.ERROR) {
-            throw new IllegalArgumentException(diagnostic.getChildren().stream()
-                    .map(org.eclipse.emf.common.util.Diagnostic::getMessage)
-                    .collect(java.util.stream.Collectors.joining("; ")));
-        }
         var previous = currentPreferences();
         var copy = EcoreUtil.copy(settings);
         preferences.getContents().set(0, copy);
@@ -306,6 +300,9 @@ final class WeeklyPlan {
                 }
                 var assessment = assess(proposal, settings);
                 if (!proposal.getMeals().isEmpty() && assessment.complete() && !assessment.overBudget()) {
+                    // check both models first so that neither file is replaced if one is invalid
+                    OclCheck.check(proposal);
+                    OclCheck.check(assessment.shopping());
                     save(scheduleResource, proposal);
                     save(shoppingResource, assessment.shopping());
                     return new ReplanResult(true, false, List.of());
@@ -380,19 +377,22 @@ final class WeeklyPlan {
     }
 
     private static void save(Resource resource, org.eclipse.emf.ecore.EObject root) throws IOException {
+        var previous = List.copyOf(resource.getContents());
         resource.getContents().clear();
         resource.getContents().add(root);
-        writeModel(resource, root, root instanceof MealSchedule ? "mealSchedule.ecore" : "shoppingList.ecore");
+        try {
+            writeModel(resource, root, root instanceof MealSchedule ? "mealSchedule.ecore" : "shoppingList.ecore");
+        } catch (IOException | RuntimeException exception) {
+            resource.getContents().clear();
+            resource.getContents().addAll(previous);
+            throw exception;
+        }
     }
 
     private static void writeModel(Resource resource, org.eclipse.emf.ecore.EObject root, String metamodel)
             throws IOException {
-    	var diagnostic = org.eclipse.emf.ecore.util.Diagnostician.INSTANCE.validate(root);
-        if (diagnostic.getSeverity() >= org.eclipse.emf.common.util.Diagnostic.ERROR) {
-            throw new IllegalArgumentException(diagnostic.getChildren().stream()
-                    .map(org.eclipse.emf.common.util.Diagnostic::getMessage)
-                    .collect(java.util.stream.Collectors.joining("; ")));
-        }
+        // every model file is written here, so a broken OCL rule always stops the save
+        OclCheck.check(root);
         // keep the local metamodel link for eclipse editors and qvto launches
         var bytes = new ByteArrayOutputStream();
         resource.save(bytes, SAVE_OPTIONS);

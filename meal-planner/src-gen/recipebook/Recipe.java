@@ -2,6 +2,8 @@
  */
 package recipebook;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -31,7 +33,7 @@ import org.eclipse.emf.ecore.EObject;
  * </ul>
  *
  * @see recipebook.RecipebookPackage#getRecipe()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='NonNegativeNutrition'"
  * @generated
  */
 public interface Recipe extends EObject {
@@ -322,5 +324,53 @@ public interface Recipe extends EObject {
 	 * @generated
 	 */
 	void setVegetarian(boolean value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.timeToCook &gt; 0'"
+	 * @generated
+	 */
+	boolean PositiveCookingTime(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.ingredients-&gt;notEmpty()'"
+	 * @generated
+	 */
+	boolean HasIngredients(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.ingredients-&gt;isUnique(ingredient)'"
+	 * @generated
+	 */
+	boolean NoDuplicateIngredients(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.servings &gt; 0'"
+	 * @generated
+	 */
+	boolean PositiveServings(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.name.size() &gt; 0'"
+	 * @generated
+	 */
+	boolean NameNotEmpty(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='(self.carbs = null or self.carbs &gt;= 0) and (self.protein = null or self.protein &gt;= 0) and (self.fats = null or self.fats &gt;= 0) and (self.kcal = null or self.kcal &gt;= 0)'"
+	 * @generated
+	 */
+	boolean NonNegativeNutrition(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // Recipe
