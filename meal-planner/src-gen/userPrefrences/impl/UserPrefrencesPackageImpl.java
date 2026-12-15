@@ -4,9 +4,12 @@ package userPrefrences.impl;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EGenericType;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.eclipse.emf.ecore.EValidator;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import recipebook.RecipebookPackage;
@@ -14,6 +17,7 @@ import recipebook.RecipebookPackage;
 import userPrefrences.UserPrefrences;
 import userPrefrences.UserPrefrencesFactory;
 import userPrefrences.UserPrefrencesPackage;
+import userPrefrences.util.UserPrefrencesValidator;
 
 /**
  * <!-- begin-user-doc -->
@@ -87,6 +91,14 @@ public class UserPrefrencesPackageImpl extends EPackageImpl implements UserPrefr
 
 		// Initialize created meta-data
 		theUserPrefrencesPackage.initializePackageContents();
+
+		// Register package validator
+		EValidator.Registry.INSTANCE.put(theUserPrefrencesPackage, new EValidator.Descriptor() {
+			@Override
+			public EValidator getEValidator() {
+				return UserPrefrencesValidator.INSTANCE;
+			}
+		});
 
 		// Mark meta-data to indicate it can't be changed
 		theUserPrefrencesPackage.freeze();
@@ -182,6 +194,56 @@ public class UserPrefrencesPackageImpl extends EPackageImpl implements UserPrefr
 	 * @generated
 	 */
 	@Override
+	public EOperation getUserPrefrences__ValidCookingTime__DiagnosticChain_Map() {
+		return userPrefrencesEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getUserPrefrences__PositiveNumberOfPeople__DiagnosticChain_Map() {
+		return userPrefrencesEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getUserPrefrences__ValidCalories__DiagnosticChain_Map() {
+		return userPrefrencesEClass.getEOperations().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getUserPrefrences__ValidWeeklyBudget__DiagnosticChain_Map() {
+		return userPrefrencesEClass.getEOperations().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EOperation getUserPrefrences__ValidDaysPerWeek__DiagnosticChain_Map() {
+		return userPrefrencesEClass.getEOperations().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public UserPrefrencesFactory getUserPrefrencesFactory() {
 		return (UserPrefrencesFactory) getEFactoryInstance();
 	}
@@ -214,6 +276,11 @@ public class UserPrefrencesPackageImpl extends EPackageImpl implements UserPrefr
 		createEAttribute(userPrefrencesEClass, USER_PREFRENCES__DAYS_PER_WEEK);
 		createEReference(userPrefrencesEClass, USER_PREFRENCES__EXCLUDE_INGREDIENTS);
 		createEAttribute(userPrefrencesEClass, USER_PREFRENCES__VEGETARIAN_ONLY);
+		createEOperation(userPrefrencesEClass, USER_PREFRENCES___VALID_COOKING_TIME__DIAGNOSTICCHAIN_MAP);
+		createEOperation(userPrefrencesEClass, USER_PREFRENCES___POSITIVE_NUMBER_OF_PEOPLE__DIAGNOSTICCHAIN_MAP);
+		createEOperation(userPrefrencesEClass, USER_PREFRENCES___VALID_CALORIES__DIAGNOSTICCHAIN_MAP);
+		createEOperation(userPrefrencesEClass, USER_PREFRENCES___VALID_WEEKLY_BUDGET__DIAGNOSTICCHAIN_MAP);
+		createEOperation(userPrefrencesEClass, USER_PREFRENCES___VALID_DAYS_PER_WEEK__DIAGNOSTICCHAIN_MAP);
 	}
 
 	/**
@@ -275,8 +342,96 @@ public class UserPrefrencesPackageImpl extends EPackageImpl implements UserPrefr
 				UserPrefrences.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE,
 				!IS_DERIVED, IS_ORDERED);
 
+		EOperation op = initEOperation(getUserPrefrences__ValidCookingTime__DiagnosticChain_Map(),
+				ecorePackage.getEBoolean(), "ValidCookingTime", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		EGenericType g1 = createEGenericType(ecorePackage.getEMap());
+		EGenericType g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getUserPrefrences__PositiveNumberOfPeople__DiagnosticChain_Map(),
+				ecorePackage.getEBoolean(), "PositiveNumberOfPeople", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getUserPrefrences__ValidCalories__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"ValidCalories", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getUserPrefrences__ValidWeeklyBudget__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"ValidWeeklyBudget", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getUserPrefrences__ValidDaysPerWeek__DiagnosticChain_Map(), ecorePackage.getEBoolean(),
+				"ValidDaysPerWeek", 0, 1, IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, ecorePackage.getEDiagnosticChain(), "diagnostics", 0, 1, IS_UNIQUE, IS_ORDERED);
+		g1 = createEGenericType(ecorePackage.getEMap());
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		g2 = createEGenericType(ecorePackage.getEJavaObject());
+		g1.getETypeArguments().add(g2);
+		addEParameter(op, g1, "context", 0, 1, IS_UNIQUE, IS_ORDERED);
+
 		// Create resource
 		createResource(eNS_URI);
+
+		// Create annotations
+		// http://www.eclipse.org/emf/2002/Ecore
+		createEcoreAnnotations();
+		// http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot
+		createPivotAnnotations();
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createEcoreAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore";
+		addAnnotation(this, source, new String[] {});
+		addAnnotation(userPrefrencesEClass, source, new String[] { "constraints", "ValidDaysPerWeek" });
+	}
+
+	/**
+	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot</b>.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void createPivotAnnotations() {
+		String source = "http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot";
+		addAnnotation(getUserPrefrences__ValidCookingTime__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.maxCookingTime >= 0" });
+		addAnnotation(getUserPrefrences__PositiveNumberOfPeople__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.numberOfPeople > 0" });
+		addAnnotation(getUserPrefrences__ValidCalories__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.maxKcal = null or self.maxKcal >= 0" });
+		addAnnotation(getUserPrefrences__ValidWeeklyBudget__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.weeklyBudget >= 0" });
+		addAnnotation(getUserPrefrences__ValidDaysPerWeek__DiagnosticChain_Map(), source,
+				new String[] { "body", "self.daysPerWeek >= 1 and self.daysPerWeek <= 7" });
 	}
 
 } //UserPrefrencesPackageImpl

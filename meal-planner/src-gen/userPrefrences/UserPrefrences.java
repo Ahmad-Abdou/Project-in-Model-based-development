@@ -2,6 +2,8 @@
  */
 package userPrefrences;
 
+import java.util.Map;
+import org.eclipse.emf.common.util.DiagnosticChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
@@ -27,7 +29,7 @@ import recipebook.Ingredient;
  * </ul>
  *
  * @see userPrefrences.UserPrefrencesPackage#getUserPrefrences()
- * @model
+ * @model annotation="http://www.eclipse.org/emf/2002/Ecore constraints='ValidDaysPerWeek'"
  * @generated
  */
 public interface UserPrefrences extends EObject {
@@ -174,5 +176,45 @@ public interface UserPrefrences extends EObject {
 	 * @generated
 	 */
 	void setVegetarianOnly(boolean value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.maxCookingTime &gt;= 0'"
+	 * @generated
+	 */
+	boolean ValidCookingTime(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.numberOfPeople &gt; 0'"
+	 * @generated
+	 */
+	boolean PositiveNumberOfPeople(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.maxKcal = null or self.maxKcal &gt;= 0'"
+	 * @generated
+	 */
+	boolean ValidCalories(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.weeklyBudget &gt;= 0'"
+	 * @generated
+	 */
+	boolean ValidWeeklyBudget(DiagnosticChain diagnostics, Map<Object, Object> context);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @model annotation="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot body='self.daysPerWeek &gt;= 1 and self.daysPerWeek &lt;= 7'"
+	 * @generated
+	 */
+	boolean ValidDaysPerWeek(DiagnosticChain diagnostics, Map<Object, Object> context);
 
 } // UserPrefrences

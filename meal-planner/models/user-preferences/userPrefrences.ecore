@@ -2,7 +2,22 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="userPrefrences" nsURI="http://www.example.org/userPrefrences"
     nsPrefix="userPrefrences">
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
   <eClassifiers xsi:type="ecore:EClass" name="UserPrefrences">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="PositiveNumberOfPeople ValidWeeklyBudget ValidCookingTime ValidCalories ValidDaysPerWeek"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="PositiveNumberOfPeople" value="self.numberOfPeople > 0"/>
+      <details key="ValidWeeklyBudget" value="self.weeklyBudget >= 0"/>
+      <details key="ValidCookingTime" value="self.maxCookingTime >= 0"/>
+      <details key="ValidCalories" value="self.maxKcal = null or self.maxKcal >= 0"/>
+      <details key="ValidDaysPerWeek" value="self.daysPerWeek >= 1 and self.daysPerWeek &lt;= 7"/>
+    </eAnnotations>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="numberOfPeople" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="weeklyBudget" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxCookingTime" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>

@@ -4,6 +4,7 @@ package userPrefrences;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
@@ -21,6 +22,7 @@ import org.eclipse.emf.ecore.EReference;
  * <!-- end-user-doc -->
  * @see userPrefrences.UserPrefrencesFactory
  * @model kind="package"
+ *        annotation="http://www.eclipse.org/emf/2002/Ecore"
  * @generated
  */
 public interface UserPrefrencesPackage extends EPackage {
@@ -139,13 +141,58 @@ public interface UserPrefrencesPackage extends EPackage {
 	int USER_PREFRENCES_FEATURE_COUNT = 7;
 
 	/**
+	 * The operation id for the '<em>Valid Cooking Time</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int USER_PREFRENCES___VALID_COOKING_TIME__DIAGNOSTICCHAIN_MAP = 0;
+
+	/**
+	 * The operation id for the '<em>Positive Number Of People</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int USER_PREFRENCES___POSITIVE_NUMBER_OF_PEOPLE__DIAGNOSTICCHAIN_MAP = 1;
+
+	/**
+	 * The operation id for the '<em>Valid Calories</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int USER_PREFRENCES___VALID_CALORIES__DIAGNOSTICCHAIN_MAP = 2;
+
+	/**
+	 * The operation id for the '<em>Valid Weekly Budget</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int USER_PREFRENCES___VALID_WEEKLY_BUDGET__DIAGNOSTICCHAIN_MAP = 3;
+
+	/**
+	 * The operation id for the '<em>Valid Days Per Week</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int USER_PREFRENCES___VALID_DAYS_PER_WEEK__DIAGNOSTICCHAIN_MAP = 4;
+
+	/**
 	 * The number of operations of the '<em>User Prefrences</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int USER_PREFRENCES_OPERATION_COUNT = 0;
+	int USER_PREFRENCES_OPERATION_COUNT = 5;
 
 	/**
 	 * Returns the meta object for class '{@link userPrefrences.UserPrefrences <em>User Prefrences</em>}'.
@@ -235,6 +282,56 @@ public interface UserPrefrencesPackage extends EPackage {
 	EAttribute getUserPrefrences_VegetarianOnly();
 
 	/**
+	 * Returns the meta object for the '{@link userPrefrences.UserPrefrences#ValidCookingTime(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Cooking Time</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Cooking Time</em>' operation.
+	 * @see userPrefrences.UserPrefrences#ValidCookingTime(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getUserPrefrences__ValidCookingTime__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link userPrefrences.UserPrefrences#PositiveNumberOfPeople(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Positive Number Of People</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Positive Number Of People</em>' operation.
+	 * @see userPrefrences.UserPrefrences#PositiveNumberOfPeople(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getUserPrefrences__PositiveNumberOfPeople__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link userPrefrences.UserPrefrences#ValidCalories(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Calories</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Calories</em>' operation.
+	 * @see userPrefrences.UserPrefrences#ValidCalories(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getUserPrefrences__ValidCalories__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link userPrefrences.UserPrefrences#ValidWeeklyBudget(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Weekly Budget</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Weekly Budget</em>' operation.
+	 * @see userPrefrences.UserPrefrences#ValidWeeklyBudget(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getUserPrefrences__ValidWeeklyBudget__DiagnosticChain_Map();
+
+	/**
+	 * Returns the meta object for the '{@link userPrefrences.UserPrefrences#ValidDaysPerWeek(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map) <em>Valid Days Per Week</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Valid Days Per Week</em>' operation.
+	 * @see userPrefrences.UserPrefrences#ValidDaysPerWeek(org.eclipse.emf.common.util.DiagnosticChain, java.util.Map)
+	 * @generated
+	 */
+	EOperation getUserPrefrences__ValidDaysPerWeek__DiagnosticChain_Map();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -322,6 +419,51 @@ public interface UserPrefrencesPackage extends EPackage {
 		 * @generated
 		 */
 		EAttribute USER_PREFRENCES__VEGETARIAN_ONLY = eINSTANCE.getUserPrefrences_VegetarianOnly();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Cooking Time</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation USER_PREFRENCES___VALID_COOKING_TIME__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getUserPrefrences__ValidCookingTime__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Positive Number Of People</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation USER_PREFRENCES___POSITIVE_NUMBER_OF_PEOPLE__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getUserPrefrences__PositiveNumberOfPeople__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Calories</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation USER_PREFRENCES___VALID_CALORIES__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getUserPrefrences__ValidCalories__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Weekly Budget</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation USER_PREFRENCES___VALID_WEEKLY_BUDGET__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getUserPrefrences__ValidWeeklyBudget__DiagnosticChain_Map();
+
+		/**
+		 * The meta object literal for the '<em><b>Valid Days Per Week</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation USER_PREFRENCES___VALID_DAYS_PER_WEEK__DIAGNOSTICCHAIN_MAP = eINSTANCE
+				.getUserPrefrences__ValidDaysPerWeek__DiagnosticChain_Map();
 
 	}
 

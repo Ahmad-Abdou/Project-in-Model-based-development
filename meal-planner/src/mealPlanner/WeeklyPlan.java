@@ -105,6 +105,8 @@ final class WeeklyPlan {
         this.changed = changed;
         URI base = URI.createFileURI(project.toString()).appendSegment("");
         EcorePlugin.getPlatformResourceMap().put("meal-planner", base);
+        org.eclipse.ocl.pivot.model.OCLstdlib.install();
+        org.eclipse.ocl.pivot.internal.delegate.OCLDelegateDomain.initialize(null);
         resources.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
         var packages = new org.eclipse.emf.ecore.EPackage[] {
             RecipebookPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, CandidateRecipesPackage.eINSTANCE,
@@ -166,8 +168,16 @@ final class WeeklyPlan {
                 storeChanged ? "supermarket.ecore" : "recipebook.ecore");
     }
 
+  
+        // ...your existing code stays below
     // save the applied filters so the browser can restore them on restart
     void savePreferences(UserPrefrences settings) throws IOException {
+    	var diagnostic = org.eclipse.emf.ecore.util.Diagnostician.INSTANCE.validate(settings);
+        if (diagnostic.getSeverity() >= org.eclipse.emf.common.util.Diagnostic.ERROR) {
+            throw new IllegalArgumentException(diagnostic.getChildren().stream()
+                    .map(org.eclipse.emf.common.util.Diagnostic::getMessage)
+                    .collect(java.util.stream.Collectors.joining("; ")));
+        }
         var previous = currentPreferences();
         var copy = EcoreUtil.copy(settings);
         preferences.getContents().set(0, copy);
