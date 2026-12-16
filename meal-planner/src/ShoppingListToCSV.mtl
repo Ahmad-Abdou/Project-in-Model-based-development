@@ -1,0 +1,13 @@
+[comment encoding = UTF-8 /] 
+[module ShoppingListToCSV('http://www.example.org/shoppingList')/]
+[comment @main/]
+[template public generateShoppingListCSV(list : shoppingList::ShoppingList)]
+[file ('shopping-list.csv', overwrite, 'UTF-8')]
+  Aisle,Item,Quantity,Unit,Buy,Price
+  [for (a : shoppingList::Aisle | list.aisles)]
+    [for (i : shoppingList::Item | a.items)]
+      [a.name/],[i.name/],[i.quantity/],[i.unit/],[i.buyQuantity/],[i.price/]
+    [/for]
+  [/for]
+[/file]
+[/template]
