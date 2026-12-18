@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping List (Week 1)</title>
+  <link rel="stylesheet" href="platform.css">
+  <style>
+    a, caption { color: var(--accent-text); }
+    table { border-collapse: collapse; width: 100%; margin: 0 0 2rem; }
+    caption { text-align: left; padding-bottom: .5rem; }
+    th, td { padding: .6rem .45rem; text-align: left; }
+    th { font-size: .85rem; }
+    .amount { text-align: right; font-variant-numeric: tabular-nums; }
+    .total { display: flex; justify-content: space-between; gap: 1rem;
+      padding: .8rem .45rem; font-size: 1.15rem; }
+    .budget-status { margin: 0 0 1.5rem; }
+    .budget-warning { color: #94373f; }
+    tr:has(.shopping-item:checked) td { text-decoration: line-through; }
+    @media print { table { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header class="page-header"><h1>Shopping list</h1><p><span>Week 1</span> <a href="weekly-menu.html">Weekly menu</a></p></header>
+  <main>
+    <p class="budget-status">Weekly budget 300.00 kr.</p>
+    <table>
+      <caption>Dry Goods</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Needed</th><th scope="col" class="amount">Buy</th><th scope="col" class="amount">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Oats</span></label></td>
+          <td class="amount">160.0 gr</td>
+          <td class="amount">1000.0 gr</td>
+          <td class="amount">9.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Rice</span></label></td>
+          <td class="amount">758.3333333333333 gr</td>
+          <td class="amount">1000.0 gr</td>
+          <td class="amount">10.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Pasta</span></label></td>
+          <td class="amount">375.0 gr</td>
+          <td class="amount">500.0 gr</td>
+          <td class="amount">15.0 kr</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>Dairy</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Needed</th><th scope="col" class="amount">Buy</th><th scope="col" class="amount">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Milk</span></label></td>
+          <td class="amount">500.0 ml</td>
+          <td class="amount">1000.0 ml</td>
+          <td class="amount">8.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Eggs</span></label></td>
+          <td class="amount">4.0 pcs</td>
+          <td class="amount">12.0 pcs</td>
+          <td class="amount">12.0 kr</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>Snacks</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Needed</th><th scope="col" class="amount">Buy</th><th scope="col" class="amount">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Chocolate</span></label></td>
+          <td class="amount">450.0 gr</td>
+          <td class="amount">600.0 gr</td>
+          <td class="amount">90.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Condensed Milk</span></label></td>
+          <td class="amount">1200.0 gr</td>
+          <td class="amount">1200.0 gr</td>
+          <td class="amount">75.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>pb</span></label></td>
+          <td class="amount">2.0 gr</td>
+          <td class="amount">500.0 gr</td>
+          <td class="amount">30.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Jam</span></label></td>
+          <td class="amount">2.0 gr</td>
+          <td class="amount">250.0 gr</td>
+          <td class="amount">20.0 kr</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>Vegetables</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Needed</th><th scope="col" class="amount">Buy</th><th scope="col" class="amount">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Onion</span></label></td>
+          <td class="amount">175.0 gr</td>
+          <td class="amount">500.0 gr</td>
+          <td class="amount">2.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Pepper</span></label></td>
+          <td class="amount">233.33333333333334 gr</td>
+          <td class="amount">500.0 gr</td>
+          <td class="amount">7.0 kr</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Tomato</span></label></td>
+          <td class="amount">300.0 gr</td>
+          <td class="amount">300.0 gr</td>
+          <td class="amount">3.0 kr</td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>Pantry</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Needed</th><th scope="col" class="amount">Buy</th><th scope="col" class="amount">Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" class="shopping-item"> <span>Oil</span></label></td>
+          <td class="amount">70.83333333333334 ml</td>
+          <td class="amount">500.0 ml</td>
+          <td class="amount">12.0 kr</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="total"><strong>Spent</strong>
+      <output class="amount" aria-live="polite"><strong id="spent">0 kr</strong> out of
+        <strong id="shopping-total">293.0 kr</strong></output></p>
+  </main>
+  <script>
+    const items = Array.from(document.querySelectorAll('.shopping-item'));
+    const spent = document.getElementById('spent');
+    const total = document.getElementById('shopping-total');
+    const currency = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 2 });
+    total.textContent = currency.format(parseFloat(total.textContent)) + ' kr';
+    function updateSpent() {
+      let cents = 0;
+      for (const item of items) {
+        if (!item.checked) continue;
+        const price = parseFloat(item.closest('tr').lastElementChild.textContent);
+        if (Number.isFinite(price)) cents += Math.round(price * 100);
+      }
+      spent.textContent = currency.format(cents / 100) + ' kr';
+    }
+    for (const item of items) item.addEventListener('change', updateSpent);
+    window.addEventListener('pageshow', updateSpent);
+    updateSpent();
+  </script>
+</body>
+</html>

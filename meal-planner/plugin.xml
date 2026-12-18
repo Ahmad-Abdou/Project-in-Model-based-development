@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated recipebook -->
+      <package
+            uri="http://www.example.org/recipebook"
+            class="recipebook.RecipebookPackage"
+            genModel="models/recipe-book/recipebook.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated supermarket -->
+      <package
+            uri="http://www.example.org/supermarket"
+            class="supermarket.SupermarketPackage"
+            genModel="models/supermarket/supermarket.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated userPrefrences -->
+      <package
+            uri="http://www.example.org/userPrefrences"
+            class="userPrefrences.UserPrefrencesPackage"
+            genModel="models/user-preferences/userPrefrences.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated candidateRecipes -->
+      <package
+            uri="http://www.example.org/candidateRecipes"
+            class="candidateRecipes.CandidateRecipesPackage"
+            genModel="models/candidate-recipes/candidateRecipes.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated mealSchedule -->
+      <package
+            uri="http://www.example.org/mealSchedule"
+            class="mealSchedule.MealSchedulePackage"
+            genModel="models/meal-schedule/mealSchedule.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated shoppingList -->
+      <package
+            uri="http://www.example.org/shoppingList"
+            class="shoppingList.ShoppingListPackage"
+            genModel="models/shopping-list/shoppingList.genmodel"/>
+   </extension>
+
+</plugin>

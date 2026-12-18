@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --surface: #f5f8f3;
+  --control: #edf2eb;
+  --ink: #000;
+  --muted: #242924;
+  --accent: #7abd62;
+  --accent-text: #37682b;
+  --accent-soft: #e9f4e5;
+  --accent-ink: #000;
+  --heading: system-ui, sans-serif;
+  font: 16px/1.55 system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body { margin: auto; max-width: 58rem; padding: 2rem 1.25rem }
+body.supermarket {
+  --accent: #d3787c;
+  --accent-heading: #a23e46;
+  --accent-text: #94373f;
+  --accent-soft: #fae9e9;
+  --surface: #fcf5f5;
+  --control: #f7ebeb;
+}
+body.recipe-book {
+  --accent: #e2bc53;
+  --accent-heading: #886300;
+  --accent-text: #765500;
+  --accent-soft: #fbf0ca;
+  --surface: #fcf8ed;
+  --control: #f7eed7;
+}
+header.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-bottom: 1.75rem;
+}
+.page-header p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 0 }
+h1, h2, h3, h4, caption { font-family: var(--heading); line-height: 1.15 }
+h1 { font-size: clamp(2.35rem, 6vw, 3.75rem); color: var(--accent-heading, var(--accent)); margin: .4rem 0 .65rem }
+h2, caption { font-size: 1.55rem; font-weight: 700 }
+h3, h4 { font-size: 1.35rem }
+a { color: var(--accent-text); text-underline-offset: .15em }
+input, select, textarea, button { font: inherit }
+input, select, textarea { accent-color: var(--accent) }
+input:not([type=checkbox], [type=hidden]), select, textarea {
+  border: 0;
+  border-radius: .4rem;
+  background: var(--control);
+  color: var(--ink);
+  padding: .45rem .65rem;
+  max-width: 100%;
+}
+button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: .4rem;
+  padding: .45rem .75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.12) }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px }
+small { color: var(--muted) }
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: white;
+    --surface: white;
+    --control: #eee;
+    --ink: #111;
+    --muted: #333;
+    --accent: #216045;
+    --accent-soft: #e8f1e9;
+  }
+  body { padding: 0 }
+}
