@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><yearPlan:YearPlan xmlns:yearPlan="http://www.example.org/yearPlan" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmi:version="2.0" xsi:schemaLocation="http://www.example.org/yearPlan yearPlan.ecore" year="2026">
+  <weeks number="1">
+    <preferences href="../user-preferences/UserPrefrences.xmi#/"/>
+    <schedule href="../meal-schedule/GeneratedMealSchedule.xmi#/"/>
+    <shopping href="../shopping-list/GeneratedShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="2">
+    <preferences href="../weeks/2026/week-02/UserPrefrences.xmi#/"/>
+    <schedule href="../weeks/2026/week-02/MealSchedule.xmi#/"/>
+    <shopping href="../weeks/2026/week-02/ShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="3">
+    <preferences href="../weeks/2026/week-03/UserPrefrences.xmi#/"/>
+    <schedule href="../weeks/2026/week-03/MealSchedule.xmi#/"/>
+    <shopping href="../weeks/2026/week-03/ShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="4"/>
+  <weeks number="5"/>
+  <weeks number="6"/>
+  <weeks number="7">
+    <preferences href="../weeks/2026/week-07/UserPrefrences.xmi#/"/>
+    <schedule href="../weeks/2026/week-07/MealSchedule.xmi#/"/>
+    <shopping href="../weeks/2026/week-07/ShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="8"/>
+  <weeks number="9"/>
+  <weeks number="10"/>
+  <weeks number="11">
+    <preferences href="../weeks/2026/week-11/UserPrefrences.xmi#/"/>
+    <schedule href="../weeks/2026/week-11/MealSchedule.xmi#/"/>
+    <shopping href="../weeks/2026/week-11/ShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="12"/>
+  <weeks number="13"/>
+  <weeks number="14">
+    <preferences href="../weeks/2026/week-14/UserPrefrences.xmi#/"/>
+    <schedule href="../weeks/2026/week-14/MealSchedule.xmi#/"/>
+    <shopping href="../weeks/2026/week-14/ShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="15"/>
+  <weeks number="16"/>
+  <weeks number="17"/>
+  <weeks number="18"/>
+  <weeks number="19"/>
+  <weeks number="20"/>
+  <weeks number="21"/>
+  <weeks number="22"/>
+  <weeks number="23"/>
+  <weeks number="24"/>
+  <weeks number="25"/>
+  <weeks number="26"/>
+  <weeks number="27"/>
+  <weeks number="28"/>
+  <weeks number="29"/>
+  <weeks number="30"/>
+  <weeks number="31"/>
+  <weeks number="32"/>
+  <weeks number="33"/>
+  <weeks number="34"/>
+  <weeks number="35"/>
+  <weeks number="36"/>
+  <weeks number="37"/>
+  <weeks number="38"/>
+  <weeks number="39"/>
+  <weeks number="40"/>
+  <weeks number="41"/>
+  <weeks number="42"/>
+  <weeks number="43"/>
+  <weeks number="44"/>
+  <weeks number="45"/>
+  <weeks number="46"/>
+  <weeks number="47"/>
+  <weeks number="48"/>
+  <weeks number="49"/>
+  <weeks number="50"/>
+  <weeks number="51"/>
+  <weeks number="52">
+    <preferences href="../weeks/2026/week-52/UserPrefrences.xmi#/"/>
+    <schedule href="../weeks/2026/week-52/MealSchedule.xmi#/"/>
+    <shopping href="../weeks/2026/week-52/ShoppingList.xmi#/"/>
+  </weeks>
+  <weeks number="53"/>
+</yearPlan:YearPlan>

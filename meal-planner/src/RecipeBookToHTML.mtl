@@ -43,6 +43,8 @@
   .recipe-card.is-editing { background: var(--accent-soft); }
   .recipe-card h3 { margin: 0 0 .4rem; overflow-wrap: anywhere }
   .recipe-card p { color: var(--accent-text); font-size: .9rem; margin: 0 }
+  .recipe-card .delete-recipe { display: inline-flex; margin: 0 0 0 1rem }
+  .delete-recipe button { background: transparent; color: #94373f; padding: 0; font-weight: 400; text-decoration: underline }
   #ingredient-rows > div { margin-block: .5rem }
   </style>
   <body class="recipe-book"><header class="page-header"><h1>Recipe book</h1></header><p role="status">[message/]</p>

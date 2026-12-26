@@ -158,7 +158,7 @@ final class CatalogEditor {
     // pass the current editor contents to acceleo
     String page(String message, Recipe editing) throws IOException {
         var parameters = Map.<String, Object>of("message", html(message),
-                "content", supermarket() ? products() : recipes(editing));
+                "content", supermarket() ? products() : recipes(editing, message));
         if (supermarket()) {
             return GenerateHtml.render("SupermarketToHTML", "renderLiveSupermarket", "supermarket.html", parameters);
         }
@@ -233,22 +233,30 @@ final class CatalogEditor {
 
     Recipe recipeToEdit(String query) {
         if (supermarket() || query == null || !query.matches("edit=[0-9]{1,9}")) return null;
-        int index = Integer.parseInt(query.substring(5));
+        return recipeAt(query.substring(5));
+    }
+
+    Recipe recipeAt(String position) {
+        if (!position.matches("[0-9]{1,9}")) return null;
+        int index = Integer.parseInt(position);
         var recipes = plan.recipeBook().getRecipes();
         return index < recipes.size() ? recipes.get(index) : null;
     }
 
-    private String recipes(Recipe editing) {
+    // the form shows a saved recipe, an unsaved AI draft or nothing
+    private String recipes(Recipe editing, String message) {
+        boolean saved = editing != null && plan.recipeBook().getRecipes().contains(editing);
         var list = new StringBuilder("<h2>Recipes</h2><div class=\"recipes\">");
         var recipes = plan.recipeBook().getRecipes();
         for (int i = 0; i < recipes.size(); i++) {
             var recipe = recipes.get(i);
             list.append("""
-                    <article class="recipe-card%s"><h3>%s</h3><p>%d min, %d %s%s</p>%s</article>
+                    <article class="recipe-card%s"><h3>%s</h3><p>%d min, %d %s%s</p>%s%s</article>
                     """.formatted(recipe == editing ? " is-editing" : "", html(recipe.getName()), recipe.getTimeToCook(), recipe.getServings(),
                             recipe.getServings() == 1 ? "serving" : "servings",
                             recipe.isVegetarian() ? ", Vegetarian" : "",
-                            recipe == editing ? "<strong>Editing</strong>" : "<a href=\"?edit=" + i + "#recipe-form\">Edit</a>"));
+                            recipe == editing ? "<strong>Editing</strong>" : "<a href=\"?edit=" + i + "#recipe-form\">Edit</a>",
+                            recipe == editing ? "" : deleteForm(i, recipe.getName())));
         }
         var rows = new StringBuilder();
         if (editing != null) {
@@ -258,12 +266,20 @@ final class CatalogEditor {
             }
         }
         return list + """
-                </div><section id="recipe-form"><h2>Recipe Wizard</h2><form method="post" action="/recipe-book">%s
+                </div><script>
+                for (const form of document.querySelectorAll('.delete-recipe')) {
+                  form.addEventListener('submit', event => {
+                    if (!confirm('Delete ' + form.dataset.name + '? Planned meals that use it will be left without a recipe. This cannot be undone.')) {
+                      event.preventDefault();
+                    }
+                  });
+                }
+                </script><section id="recipe-form"><h2>Recipe Wizard</h2>%s<form method="post" action="/recipe-book">%s
                 <input type="hidden" name="recipeIndex" value="%s">
                 <label>Name <input name="name" required value="%s"></label>
                 <label>Servings <input name="servings" type="number" min="1" value="%s" required></label>
                 <label>Cooking time (min) <input name="minutes" type="number" min="0" required value="%s"></label>
-                <label>Calories <input name="kcal" type="number" min="0" step="any" value="%s"></label>
+                <label>Calories per serving <input name="kcal" type="number" min="0" step="any" value="%s"></label>
                 <label><input name="vegetarian" type="checkbox"%s> Vegetarian</label>
                 <div class="row wide">%s%s%s</div>
                 <label class="wide">Instructions <textarea name="instructions" required>%s</textarea></label>
@@ -289,7 +305,7 @@ final class CatalogEditor {
                 <label>Name <input name="name" required></label>
                 <label>Category <select name="category" required><option value="">Choose a supermarket aisle</option>%s</select></label>
                 <button name="action" value="ingredient">Add ingredient</button></form></section>
-                """.formatted(tokenField, editing == null ? "" : recipes.indexOf(editing),
+                """.formatted(saved ? "" : generatorForm(message), tokenField, saved ? recipes.indexOf(editing) : "",
                         editing == null ? "" : html(editing.getName()), editing == null ? "" : editing.getServings(),
                         editing == null ? "" : editing.getTimeToCook(),
                         editing == null || editing.getKcal() == null ? "" : editing.getKcal(),
@@ -298,9 +314,59 @@ final class CatalogEditor {
                         suitabilitySelect("Lunch", editing == null ? Suitability.SO_SO : editing.getLunchSuitability()),
                         suitabilitySelect("Dinner", editing == null ? Suitability.SO_SO : editing.getDinnerSuitability()),
                         editing == null ? "" : html(editing.getInstructions()), rows,
-                        editing == null ? "Add recipe" : "Save changes",
-                        editing == null ? "" : "<a href=\"/recipe-book#recipe-form\">Cancel edit</a>",
+                        saved ? "Save changes" : "Add recipe",
+                        saved ? "<a href=\"/recipe-book#recipe-form\">Cancel edit</a>" : editing == null ? ""
+                                : "<button name=\"action\" value=\"discard\" formnovalidate>Discard draft</button>",
                         ingredientRow(-1, "", "gr"), tokenField, aisleOptions());
+    }
+
+    // the name guards against deleting another recipe from an outdated page
+    private String deleteForm(int index, String name) {
+        return """
+                <form method="post" action="/recipe-book" class="delete-recipe" data-name="%s">%s
+                <input type="hidden" name="recipe" value="%d"><input type="hidden" name="recipeName" value="%s">
+                <button name="action" value="delete" aria-label="Delete %s">Delete</button></form>
+                """.formatted(html(name), tokenField, index, html(name), html(name));
+    }
+
+    private String generatorForm(String message) {
+        return """
+                <form method="post" action="/recipe-book" id="generator">%s
+                <label class="wide">What would you like? (optional)
+                <input name="wish" maxlength="300" size="40" placeholder="Quick vegetarian dinner"></label>
+                <button name="action" value="generate">AI recipe generator</button>
+                <span id="generator-status" role="status"></span></form>
+                <p id="generator-result"><strong>%s</strong></p>
+                <script>
+                // stay on the page while waiting, so the progress can be shown
+                document.querySelector('#generator').addEventListener('submit', async event => {
+                  event.preventDefault();
+                  const form = event.target;
+                  const status = document.querySelector('#generator-status');
+                  const data = new URLSearchParams(new FormData(form, event.submitter));
+                  event.submitter.disabled = true;
+                  status.textContent = 'Starting...';
+                  document.querySelector('#generator-result').hidden = true;
+                  const timer = setInterval(async () => {
+                    try {
+                      const text = await (await fetch('/ai-progress', {cache: 'no-store'})).text();
+                      if (text) status.textContent = text;
+                    } catch {}
+                  }, 1000);
+                  try {
+                    const response = await fetch('/recipe-book', {method: 'POST', body: data});
+                    if (!response.ok) throw new Error();
+                    history.replaceState(null, '', '/recipe-book#recipe-form');
+                    location.reload();
+                  } catch {
+                    status.textContent = 'The app did not answer. Reload the page and check that it is still running.';
+                    event.submitter.disabled = false;
+                  } finally {
+                    clearInterval(timer);
+                  }
+                });
+                </script>
+                """.formatted(tokenField, html(message));
     }
 
     private String aisleOptions() {

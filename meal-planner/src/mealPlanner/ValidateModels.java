@@ -1,6 +1,9 @@
 package mealPlanner;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
@@ -19,6 +22,7 @@ import recipebook.RecipebookPackage;
 import shoppingList.ShoppingListPackage;
 import supermarket.SupermarketPackage;
 import userPrefrences.UserPrefrencesPackage;
+import yearPlan.YearPlanPackage;
 
 // Run as: right-click -> Run As -> Java Application (working directory = the meal-planner project).
 // Validates the model files with the OCL invariants, loading them the same way WeeklyPlan does.
@@ -37,26 +41,36 @@ public class ValidateModels {
 
         EPackage[] packages = {
             RecipebookPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, CandidateRecipesPackage.eINSTANCE,
-            MealSchedulePackage.eINSTANCE, SupermarketPackage.eINSTANCE, ShoppingListPackage.eINSTANCE
+            MealSchedulePackage.eINSTANCE, SupermarketPackage.eINSTANCE, ShoppingListPackage.eINSTANCE,
+            YearPlanPackage.eINSTANCE
         };
         String[] modelFiles = {
             "recipe-book/recipebook.ecore", "user-preferences/userPrefrences.ecore",
             "candidate-recipes/candidateRecipes.ecore", "meal-schedule/mealSchedule.ecore",
-            "supermarket/supermarket.ecore", "shopping-list/shoppingList.ecore"
+            "supermarket/supermarket.ecore", "shopping-list/shoppingList.ecore",
+            "year-plan/yearPlan.ecore"
         };
         for (int i = 0; i < packages.length; i++) {
             resources.getPackageRegistry().put(packages[i].getNsURI(), packages[i]);
             resources.getPackageRegistry().put("platform:/resource/meal-planner/models/" + modelFiles[i], packages[i]);
         }
 
-        String[] files = {
+        var files = new ArrayList<>(List.of(
             "models/recipe-book/RecipeBook.xmi",
             "models/user-preferences/UserPrefrences.xmi",
             "models/meal-schedule/GeneratedMealSchedule.xmi",
             "models/supermarket/Supermarket.xmi",
             "models/candidate-recipes/CandidateRecipes.xmi",
-            "models/shopping-list/GeneratedShoppingList.xmi"
-        };
+            "models/shopping-list/GeneratedShoppingList.xmi"));
+        // add the year plans and the files of every saved week
+        for (String folder : List.of("models/year-plan", "models/weeks")) {
+            if (Files.isDirectory(project.resolve(folder))) {
+                try (var paths = Files.walk(project.resolve(folder))) {
+                    paths.filter(path -> path.toString().endsWith(".xmi")).sorted()
+                            .forEach(path -> files.add(project.relativize(path).toString()));
+                }
+            }
+        }
         for (String file : files) {
             Resource resource = resources.getResource(
                     URI.createFileURI(project.resolve(file).toString()), true);
