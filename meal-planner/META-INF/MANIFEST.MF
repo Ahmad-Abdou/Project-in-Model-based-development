@@ -25,7 +25,10 @@ Export-Package: recipebook,
  mealSchedule.util,
  shoppingList,
  shoppingList.impl,
- shoppingList.util
+ shoppingList.util,
+ yearPlan,
+ yearPlan.impl,
+ yearPlan.util
 Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;bundle-version="2.41.0",

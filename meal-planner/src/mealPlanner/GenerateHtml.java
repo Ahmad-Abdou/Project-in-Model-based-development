@@ -9,6 +9,8 @@ import mealSchedule.MealSchedulePackage;
 import recipebook.RecipebookPackage;
 import shoppingList.ShoppingListPackage;
 import supermarket.SupermarketPackage;
+import userPrefrences.UserPrefrencesPackage;
+import yearPlan.YearPlanPackage;
 import org.eclipse.acceleo.Module;
 import org.eclipse.acceleo.Template;
 import org.eclipse.acceleo.aql.AcceleoUtil;
@@ -70,7 +72,7 @@ public final class GenerateHtml {
         resources.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
         var packages = new org.eclipse.emf.ecore.EPackage[] {
             RecipebookPackage.eINSTANCE, MealSchedulePackage.eINSTANCE, ShoppingListPackage.eINSTANCE,
-            SupermarketPackage.eINSTANCE
+            SupermarketPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, YearPlanPackage.eINSTANCE
         };
         for (var modelPackage : packages) {
             resources.getPackageRegistry().put(modelPackage.getNsURI(), modelPackage);

@@ -24,6 +24,7 @@ import candidateRecipes.CandidateRecipes;
 import candidateRecipes.CandidateRecipesPackage;
 import mealSchedule.Meal;
 import mealSchedule.MealSchedule;
+import mealSchedule.MealScheduleFactory;
 import mealSchedule.MealSchedulePackage;
 import recipebook.Ingredient;
 import recipebook.Recipe;
@@ -35,7 +36,9 @@ import shoppingList.ShoppingListPackage;
 import supermarket.Supermarket;
 import supermarket.SupermarketPackage;
 import userPrefrences.UserPrefrences;
+import userPrefrences.UserPrefrencesFactory;
 import userPrefrences.UserPrefrencesPackage;
+import yearPlan.YearPlanPackage;
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.common.util.URI;
@@ -52,9 +55,28 @@ import org.eclipse.m2m.qvt.oml.TransformationExecutor;
 
 final class WeeklyPlan {
 	private static final String STORE = "models/supermarket/Supermarket.xmi";
-	private static final String SCHEDULE = "models/meal-schedule/GeneratedMealSchedule.xmi";
-	private static final String SHOPPING = "models/shopping-list/GeneratedShoppingList.xmi";
+    // metamodel files inside the models folder, by namespace
+    private static final Map<String, String> METAMODELS = Map.of(
+            RecipebookPackage.eNS_URI, "recipe-book/recipebook.ecore",
+            UserPrefrencesPackage.eNS_URI, "user-preferences/userPrefrences.ecore",
+            CandidateRecipesPackage.eNS_URI, "candidate-recipes/candidateRecipes.ecore",
+            MealSchedulePackage.eNS_URI, "meal-schedule/mealSchedule.ecore",
+            SupermarketPackage.eNS_URI, "supermarket/supermarket.ecore",
+            ShoppingListPackage.eNS_URI, "shopping-list/shoppingList.ecore",
+            YearPlanPackage.eNS_URI, "year-plan/yearPlan.ecore");
     private static final Map<String, Object> SAVE_OPTIONS = Map.of(XMLResource.OPTION_ENCODING, "UTF-8");
+
+    // the three model files that belong to one week
+    record WeekFiles(String preferences, String schedule, String shopping) {
+        // the files used before the calendar was added
+        static final WeekFiles ORIGINAL = new WeekFiles("models/user-preferences/UserPrefrences.xmi",
+                "models/meal-schedule/GeneratedMealSchedule.xmi", "models/shopping-list/GeneratedShoppingList.xmi");
+
+        static WeekFiles of(int year, int week) {
+            String folder = String.format(java.util.Locale.ROOT, "models/weeks/%d/week-%02d/", year, week);
+            return new WeekFiles(folder + "UserPrefrences.xmi", folder + "MealSchedule.xmi", folder + "ShoppingList.xmi");
+        }
+    }
 
     record MealSlot(String day, String mealType) {
         static MealSlot of(Meal meal) {
@@ -78,14 +100,16 @@ final class WeeklyPlan {
     }
 
     private final Path project;
-    private final ResourceSetImpl resources = new ResourceSetImpl();
+    // every week shares the recipe book, the store and the resource set
+    private final ResourceSetImpl resources;
     private final Resource storeResource;
     private final Resource scheduleResource;
     private final Resource shoppingResource;
     private final Resource book;
     private final Resource preferences;
     private final Runnable changed;
-    private Supermarket store;
+    // loading a transformation is slow, so the pricing one is kept for all weeks
+    private final TransformationExecutor[] pricing;
     // watch nested changes in the store and recipe book
     private EContentAdapter modelListener() {
         return new EContentAdapter() {
@@ -103,6 +127,8 @@ final class WeeklyPlan {
     WeeklyPlan(Path project, Runnable changed) throws IOException {
         this.project = project;
         this.changed = changed;
+        resources = new ResourceSetImpl();
+        pricing = new TransformationExecutor[1];
         URI base = URI.createFileURI(project.toString()).appendSegment("");
         EcorePlugin.getPlatformResourceMap().put("meal-planner", base);
         org.eclipse.ocl.pivot.model.OCLstdlib.install();
@@ -112,33 +138,84 @@ final class WeeklyPlan {
         resources.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
         var packages = new org.eclipse.emf.ecore.EPackage[] {
             RecipebookPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, CandidateRecipesPackage.eINSTANCE,
-            MealSchedulePackage.eINSTANCE, SupermarketPackage.eINSTANCE, ShoppingListPackage.eINSTANCE
+            MealSchedulePackage.eINSTANCE, SupermarketPackage.eINSTANCE, ShoppingListPackage.eINSTANCE,
+            YearPlanPackage.eINSTANCE
         };
-        String[] modelFiles = {
-            "recipe-book/recipebook.ecore",
-            "user-preferences/userPrefrences.ecore",
-            "candidate-recipes/candidateRecipes.ecore",
-            "meal-schedule/mealSchedule.ecore",
-            "supermarket/supermarket.ecore",
-            "shopping-list/shoppingList.ecore"
-        };
-        for (int i = 0; i < packages.length; i++) {
-            resources.getPackageRegistry().put(packages[i].getNsURI(), packages[i]);
-            resources.getPackageRegistry().put("platform:/resource/meal-planner/models/" + modelFiles[i], packages[i]);
+        for (var modelPackage : packages) {
+            resources.getPackageRegistry().put(modelPackage.getNsURI(), modelPackage);
+            resources.getPackageRegistry().put("platform:/resource/meal-planner/models/"
+                    + METAMODELS.get(modelPackage.getNsURI()), modelPackage);
         }
 
         book = resources.getResource(uri("models/recipe-book/RecipeBook.xmi"), true);
-        preferences = resources.getResource(uri("models/user-preferences/UserPrefrences.xmi"), true);
+        preferences = resources.getResource(uri(WeekFiles.ORIGINAL.preferences()), true);
         storeResource = resources.getResource(uri(STORE), true);
-        scheduleResource = resources.getResource(uri(SCHEDULE), true);
-        shoppingResource = resources.createResource(uri(SHOPPING));
-        store = (Supermarket) storeResource.getContents().getFirst();
+        scheduleResource = resources.getResource(uri(WeekFiles.ORIGINAL.schedule()), true);
+        shoppingResource = resources.createResource(uri(WeekFiles.ORIGINAL.shopping()));
         storeResource.eAdapters().add(modelListener());
         book.eAdapters().add(modelListener());
     }
 
+    // another week with its own preferences, schedule and shopping list
+    WeeklyPlan(WeeklyPlan shared, WeekFiles files, int week) {
+        project = shared.project;
+        changed = shared.changed;
+        resources = shared.resources;
+        pricing = shared.pricing;
+        storeResource = shared.storeResource;
+        book = shared.book;
+        // nothing is written until the week is saved
+        preferences = loadOrCreate(files.preferences(), WeeklyPlan::defaultPreferences);
+        scheduleResource = loadOrCreate(files.schedule(), () -> {
+            var empty = MealScheduleFactory.eINSTANCE.createMealSchedule();
+            empty.setWeek(week);
+            return empty;
+        });
+        var shopping = resources.getResource(uri(files.shopping()), false);
+        shoppingResource = shopping != null ? shopping : resources.createResource(uri(files.shopping()));
+    }
+
+    Resource loadOrCreate(String file, java.util.function.Supplier<org.eclipse.emf.ecore.EObject> empty) {
+        if (Files.exists(project.resolve(file))) {
+            return resources.getResource(uri(file), true);
+        }
+        var resource = resources.createResource(uri(file));
+        resource.getContents().add(empty.get());
+        return resource;
+    }
+
+    static UserPrefrences defaultPreferences() {
+        var defaults = UserPrefrencesFactory.eINSTANCE.createUserPrefrences();
+        defaults.setNumberOfPeople(1);
+        defaults.setDaysPerWeek(5);
+        return defaults;
+    }
+
+    // the saved parts of this week, or null when a file does not exist yet
+    UserPrefrences savedPreferences() {
+        return isSaved(preferences) ? currentPreferences() : null;
+    }
+
+    MealSchedule savedSchedule() {
+        return isSaved(scheduleResource) ? schedule() : null;
+    }
+
+    ShoppingList savedShopping() throws IOException {
+        if (!isSaved(shoppingResource)) {
+            return null;
+        }
+        if (shoppingResource.getContents().isEmpty()) {
+            shoppingResource.load(Map.of());
+        }
+        return (ShoppingList) shoppingResource.getContents().getFirst();
+    }
+
+    static boolean isSaved(Resource resource) {
+        return Files.exists(Path.of(resource.getURI().toFileString()));
+    }
+
     Supermarket store() {
-        return store;
+        return (Supermarket) storeResource.getContents().getFirst();
     }
 
     Path storePath() {
@@ -153,7 +230,6 @@ final class WeeklyPlan {
             if (staged.getContents().size() != 1 || !(staged.getContents().getFirst() instanceof Supermarket replacement)) {
                 throw new IOException("Supermarket.xmi must contain a Supermarket.");
             }
-            store = replacement;
             storeResource.getContents().set(0, replacement);
         } finally {
             resources.getResources().remove(staged);
@@ -166,8 +242,7 @@ final class WeeklyPlan {
 
     void saveCatalog(boolean storeChanged) throws IOException {
         Resource resource = storeChanged ? storeResource : book;
-        writeModel(resource, resource.getContents().getFirst(),
-                storeChanged ? "supermarket.ecore" : "recipebook.ecore");
+        writeModel(resource, resource.getContents().getFirst());
     }
 
   
@@ -178,7 +253,7 @@ final class WeeklyPlan {
         var copy = EcoreUtil.copy(settings);
         preferences.getContents().set(0, copy);
         try {
-            writeModel(preferences, copy, "userPrefrences.ecore");
+            writeModel(preferences, copy);
         } catch (IOException | RuntimeException exception) {
             preferences.getContents().set(0, previous);
             throw exception;
@@ -195,7 +270,10 @@ final class WeeklyPlan {
 
     Assessment refresh(UserPrefrences settings) throws IOException {
         Assessment assessment = assessment(settings);
-        save(shoppingResource, assessment.shopping());
+        // opening the shopping list of an empty week does not create files
+        if (isSaved(scheduleResource)) {
+            save(shoppingResource, assessment.shopping());
+        }
         return assessment;
     }
 
@@ -322,7 +400,7 @@ final class WeeklyPlan {
         var missing = new TreeSet<String>();
         for (var entry : recipe.getIngredients()) {
             var ingredient = entry.getIngredient();
-            boolean found = ingredient != null && !ingredient.eIsProxy() && store.getProducts().stream().anyMatch(product ->
+            boolean found = ingredient != null && !ingredient.eIsProxy() && store().getProducts().stream().anyMatch(product ->
                     product.isAvailable() && product.getIngredient() == ingredient
                     && java.util.Objects.equals(product.getUnit(), entry.getUnit())
                     && product.getPackageQuantity() > 0 && product.getPrice() >= 0);
@@ -335,8 +413,13 @@ final class WeeklyPlan {
 
     // price the shopping list and check whether each meal is available
     private Assessment assess(MealSchedule schedule, UserPrefrences settings) {
-        var output = execute("MealScheduleToShoppingList", new ExecutionContextImpl(),
-                new BasicModelExtent(java.util.Collections.singletonList(schedule)), new BasicModelExtent(java.util.Collections.singletonList(store)));
+        if (pricing[0] == null) {
+            pricing[0] = executor("MealScheduleToShoppingList");
+        }
+        var output = new BasicModelExtent();
+        check(pricing[0].execute(new ExecutionContextImpl(),
+                new BasicModelExtent(java.util.Collections.singletonList(schedule)),
+                new BasicModelExtent(java.util.Collections.singletonList(store())), output));
         var shopping = (ShoppingList) output.getContents().getFirst();
         List<Double> prices = shopping.getAisles().stream().flatMap(aisle -> aisle.getItems().stream())
                 .map(Item::getPrice).toList();
@@ -376,12 +459,12 @@ final class WeeklyPlan {
         return URI.createFileURI(project.resolve(path).normalize().toString());
     }
 
-    private static void save(Resource resource, org.eclipse.emf.ecore.EObject root) throws IOException {
+    private void save(Resource resource, org.eclipse.emf.ecore.EObject root) throws IOException {
         var previous = List.copyOf(resource.getContents());
         resource.getContents().clear();
         resource.getContents().add(root);
         try {
-            writeModel(resource, root, root instanceof MealSchedule ? "mealSchedule.ecore" : "shoppingList.ecore");
+            writeModel(resource, root);
         } catch (IOException | RuntimeException exception) {
             resource.getContents().clear();
             resource.getContents().addAll(previous);
@@ -389,14 +472,16 @@ final class WeeklyPlan {
         }
     }
 
-    private static void writeModel(Resource resource, org.eclipse.emf.ecore.EObject root, String metamodel)
-            throws IOException {
+    void writeModel(Resource resource, org.eclipse.emf.ecore.EObject root) throws IOException {
         // every model file is written here, so a broken OCL rule always stops the save
         OclCheck.check(root);
         // keep the local metamodel link for eclipse editors and qvto launches
         var bytes = new ByteArrayOutputStream();
         resource.save(bytes, SAVE_OPTIONS);
         Path output = Path.of(resource.getURI().toFileString());
+        Files.createDirectories(output.getParent());
+        String metamodel = output.getParent().relativize(project.resolve("models")
+                .resolve(METAMODELS.get(root.eClass().getEPackage().getNsURI()))).toString().replace('\\', '/');
         Path temporary = Files.createTempFile(output.getParent(), ".plan-", ".tmp");
         try {
             var parser = DocumentBuilderFactory.newNSInstance();
