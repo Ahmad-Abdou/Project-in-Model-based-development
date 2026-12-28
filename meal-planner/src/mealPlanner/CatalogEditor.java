@@ -39,7 +39,7 @@ final class CatalogEditor {
 
     private void apply(Map<String, List<String>> form) throws IOException {
         if (supermarket()) {
-            if ("aisle".equals(value(form, "action"))) {
+        	if ("import".equals(value(form, "action"))) { plan.importCsv(required(form, "csv")); } else if ("aisle".equals(value(form, "action"))) {
                 String name = required(form, "name");
                 if (plan.store().getAisles().stream().anyMatch(name::equalsIgnoreCase)) {
                     throw new IllegalArgumentException("That aisle already exists.");
@@ -222,13 +222,23 @@ final class CatalogEditor {
                 ingredientChoice.addEventListener('change', toggleNewIngredient);
                 toggleNewIngredient();
                 </script>
+                   
+<section><h2>Export CSV</h2><form method="get" action="/supermarket.csv"><button>Export CSV</button></form></section>
+
+<section><h2>Import CSV</h2><form method="post">%s
+                
+<input type="file" accept=".csv" onchange="this.files[0].text().then(t => this.form.elements.csv.value = t)">
+                
+<textarea name="csv" rows="6" class="wide" required placeholder="Name,Ingredient,PackQuantity,Unit,Price,Available"></textarea>
+                
+<button name="action" value="import">Import CSV</button></form></section>
                 <section><h2>Aisles</h2><p>%s</p><form method="post">%s
                 <label>Name <input name="name" required></label>
                 <button name="action" value="aisle">Add aisle</button></form></section>
                 <section>%s</section>
                 """.formatted(tokenField,
                         ingredientOptions().replace("</select>", "<option value=\"new\">Create new ingredient</option></select>"),
-                        aisleOptions(), aisleNames, tokenField, rows);
+                        aisleOptions(), tokenField, aisleNames, tokenField, rows);
     }
 
     Recipe recipeToEdit(String query) {

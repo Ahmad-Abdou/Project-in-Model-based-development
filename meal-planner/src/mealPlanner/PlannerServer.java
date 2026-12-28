@@ -121,6 +121,11 @@ final class PlannerServer {
             case "GET" -> {
                 if ("/platform.css".equals(path)) {
                     send(exchange, "text/css", "no-cache", Files.readAllBytes(Path.of("generated", "platform.css")));
+                } else if ("/supermarket.csv".equals(path)) {
+                    // Export button: run M2T SupermarketToCSV and send the file as a download
+                    String csvText = GenerateHtml.exportCsv(Path.of("models", "supermarket", "Supermarket.xmi").toAbsolutePath());
+                    exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"supermarket.csv\"");
+                    send(exchange, "text/csv", "no-store", csvText.getBytes(StandardCharsets.UTF_8));
                 } else if ("/model-revision".equals(path)) {
                     sendHtml(exchange, Long.toString(catalogRevision));
                 } else if (calendarPage || weekPage || catalog) {

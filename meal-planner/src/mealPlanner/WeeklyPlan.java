@@ -63,7 +63,8 @@ final class WeeklyPlan {
             MealSchedulePackage.eNS_URI, "meal-schedule/mealSchedule.ecore",
             SupermarketPackage.eNS_URI, "supermarket/supermarket.ecore",
             ShoppingListPackage.eNS_URI, "shopping-list/shoppingList.ecore",
-            YearPlanPackage.eNS_URI, "year-plan/yearPlan.ecore");
+            YearPlanPackage.eNS_URI, "year-plan/yearPlan.ecore",
+            csv.CsvPackage.eNS_URI, "csv.ecore");
     private static final Map<String, Object> SAVE_OPTIONS = Map.of(XMLResource.OPTION_ENCODING, "UTF-8");
 
     // the three model files that belong to one week
@@ -139,7 +140,7 @@ final class WeeklyPlan {
         var packages = new org.eclipse.emf.ecore.EPackage[] {
             RecipebookPackage.eINSTANCE, UserPrefrencesPackage.eINSTANCE, CandidateRecipesPackage.eINSTANCE,
             MealSchedulePackage.eINSTANCE, SupermarketPackage.eINSTANCE, ShoppingListPackage.eINSTANCE,
-            YearPlanPackage.eINSTANCE
+            YearPlanPackage.eINSTANCE, csv.CsvPackage.eINSTANCE
         };
         for (var modelPackage : packages) {
             resources.getPackageRegistry().put(modelPackage.getNsURI(), modelPackage);
@@ -238,6 +239,33 @@ final class WeeklyPlan {
 
     RecipeBook recipeBook() {
         return (RecipeBook) book.getContents().getFirst();
+    }
+    
+
+    // CSV import: T2M (text -> Csv model), then M2M (QVTo CsvToSupermarket), then merge into the store
+    void importCsv(String text) {
+        csv.CsvFile csvModel = CsvToModel.parse(text.lines().toList());
+        OclCheck.check(csvModel); //OCL of csv.ecore : HasRows , SixCells
+        var output = execute("CsvToSupermarket", new ExecutionContextImpl(),
+                new BasicModelExtent(java.util.Collections.singletonList(csvModel)), new BasicModelExtent(book.getContents()));
+        var imported = (Supermarket) output.getContents().getFirst();
+        for (var product : List.copyOf(imported.getProducts())) {
+            var same = store().getProducts().stream()
+                    .filter(p -> p.getName().equalsIgnoreCase(product.getName())
+                            && p.getPackageQuantity() == product.getPackageQuantity())
+                    .findFirst();
+            if (same.isPresent()) {
+                same.get().setPrice(product.getPrice());
+                same.get().setAvailable(product.isAvailable());
+            } else {
+                store().getProducts().add(product);
+            }
+        }
+        for (String aisle : imported.getAisles()) {
+            if (!store().getAisles().contains(aisle)) {
+                store().getAisles().add(aisle);
+            }
+        }
     }
 
     void saveCatalog(boolean storeChanged) throws IOException {

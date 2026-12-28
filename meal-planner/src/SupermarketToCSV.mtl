@@ -1,0 +1,13 @@
+[comment encoding = UTF-8 /]
+[module SupermarketToCSV('http://www.example.org/supermarket', 'http://www.example.org/recipebook')/]
+
+[comment M2T: Supermarket model (.xmi) -> supermarket.csv /]
+[comment @main/]
+[template public supermarketToCSV(model : supermarket::Supermarket)]
+  [file ('supermarket.csv', overwrite, 'UTF-8')]
+    Name,Ingredient,PackQuantity,Unit,Price,Available
+    [for (p | model.products)]
+      [p.name/],[if (p.ingredient <> null)][p.ingredient.name/][/if],[p.packageQuantity/],[p.unit/],[p.price/],[p.available/]
+    [/for]
+  [/file]
+[/template]

@@ -55,6 +55,14 @@ public final class GenerateHtml {
         }
     }
 
+ // M2T for the website Export button: Supermarket.xmi -> supermarket.csv
+    static String exportCsv(Path supermarketXmi) throws IOException {
+        Path folder = Files.createDirectories(Path.of("generated").toAbsolutePath());
+        generate("SupermarketToCSV", supermarketXmi, null, Map.of(), folder);
+        return Files.readString(folder.resolve("supermarket.csv"));
+    }
+
+    
     static String renderToGenerated(String module, String template, String filename, Map<String, Object> parameters)
             throws IOException {
         Path folder = Files.createDirectories(Path.of("generated").toAbsolutePath());
