@@ -44,6 +44,9 @@
   <products name="pb" packageQuantity="500.0" price="30.0" unit="gr">
     <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.13"/>
   </products>
+  <products name="Pesto" packageQuantity="200.0" price="35.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.14"/>
+  </products>
   <aisles>Dry Goods</aisles>
   <aisles>Vegetables</aisles>
   <aisles>Pantry</aisles>

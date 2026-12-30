@@ -1,0 +1,27 @@
+modeltype Csv uses "http://www.example.org/csv";
+modeltype Store uses "http://www.example.org/supermarket";
+modeltype Book uses "http://www.example.org/recipebook";
+
+-- M2M: Csv model + RecipeBook model -> Supermarket model
+transformation CsvToSupermarket(in csv : Csv, in book : Book, out store : Store);
+
+main() {
+    csv.rootObjects()[Csv::CsvFile]->map toSupermarket();
+}
+
+mapping Csv::CsvFile::toSupermarket() : Store::Supermarket {
+    -- first row is the header (Name,Ingredient,...), so skip it
+    products := self.rows->excluding(self.rows->first())->map toProduct();
+    -- every ingredient category becomes an aisle (OCL rule ProductsInKnownAisles)
+    aisles := result.products->select(p | p.ingredient <> null).ingredient.category->asOrderedSet()->asSequence();
+}
+
+mapping Csv::Row::toProduct() : Store::Product {
+    name            := self.cells->at(1).value;
+    -- link to the Ingredient in the RecipeBook with the same name
+    ingredient      := book.objectsOfType(Book::Ingredient)->any(i | i.name.toLower() = self.cells->at(2).value.toLower());
+    packageQuantity := self.cells->at(3).value.toReal();
+    unit            := self.cells->at(4).value;
+    price           := self.cells->at(5).value.toReal();
+    available       := self.cells->at(6).value.toLower() = 'true';
+}

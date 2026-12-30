@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/meal-planner/src-gen" creationIcons="false" editDirectory="/YearPlan.edit/src-gen"
+    editorDirectory="/YearPlan.editor/src-gen" modelPluginID="meal.planner" modelName="YearPlan"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" codeFormatting="true"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="25.0" copyrightFields="false"
+    usedGenPackages="../meal-schedule/mealSchedule.genmodel#//mealSchedule ../recipe-book/recipebook.genmodel#//recipebook ../shopping-list/shoppingList.genmodel#//shoppingList ../user-preferences/userPrefrences.genmodel#//userPrefrences"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>yearPlan.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="YearPlan" disposableProviderFactory="true" ecorePackage="yearPlan.ecore#/">
+    <genClasses ecoreClass="yearPlan.ecore#//YearPlan">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute yearPlan.ecore#//YearPlan/year"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference yearPlan.ecore#//YearPlan/weeks"/>
+    </genClasses>
+    <genClasses ecoreClass="yearPlan.ecore#//WeekPlan">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute yearPlan.ecore#//WeekPlan/number"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference yearPlan.ecore#//WeekPlan/preferences"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference yearPlan.ecore#//WeekPlan/schedule"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference yearPlan.ecore#//WeekPlan/shopping"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

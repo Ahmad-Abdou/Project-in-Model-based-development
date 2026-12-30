@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="yearPlan" nsURI="http://www.example.org/yearPlan" nsPrefix="yearPlan">
+  <eAnnotations source="http://www.eclipse.org/OCL/Import">
+    <details key="ecore" value="http://www.eclipse.org/emf/2002/Ecore"/>
+    <details key="mealSchedule" value="../meal-schedule/mealSchedule.ecore#/"/>
+    <details key="shoppingList" value="../shopping-list/shoppingList.ecore#/"/>
+    <details key="userPrefrences" value="../user-preferences/userPrefrences.ecore#/"/>
+  </eAnnotations>
+  <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+    <details key="invocationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="settingDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+    <details key="validationDelegates" value="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="YearPlan">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="PositiveYear UniqueWeekNumbers"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="PositiveYear" value="self.year >= 1"/>
+      <details key="UniqueWeekNumbers" value="self.weeks->isUnique(number)"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="year" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="weeks" upperBound="-1"
+        eType="#//WeekPlan" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="WeekPlan">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="ValidWeekNumber ScheduleMatchesWeek ShoppingMatchesWeek"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL/Pivot">
+      <details key="ValidWeekNumber" value="self.number >= 1 and self.number &lt;= 53"/>
+      <details key="ScheduleMatchesWeek" value="self.schedule = null or self.schedule.week = self.number"/>
+      <details key="ShoppingMatchesWeek" value="self.shopping = null or self.shopping.week = self.number"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="number" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="preferences" eType="ecore:EClass ../user-preferences/userPrefrences.ecore#//UserPrefrences"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="schedule" eType="ecore:EClass ../meal-schedule/mealSchedule.ecore#//MealSchedule"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="shopping" eType="ecore:EClass ../shopping-list/shoppingList.ecore#//ShoppingList"/>
+  </eClassifiers>
+</ecore:EPackage>

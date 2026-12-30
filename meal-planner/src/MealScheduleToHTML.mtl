@@ -108,7 +108,7 @@
 [/template]
 
 [comment render the schedule with the current form state supplied by java/]
-[template public renderLiveWeeklyMenu(schedule : mealSchedule::MealSchedule, catalogNotice : String, planNotice : String, editorOpen : String, tokenField : String, mealGrid : String, people : String, budget : String, kcal : String, minutes : String, vegetarianChecked : String, excludedCount : String, exclusions : String, message : String, fallbackForm : String, meals : String, catalogRevision : String)]
+[template public renderLiveWeeklyMenu(schedule : mealSchedule::MealSchedule, year : String, dates : String, catalogNotice : String, planNotice : String, editorOpen : String, tokenField : String, mealGrid : String, people : String, budget : String, kcal : String, minutes : String, vegetarianChecked : String, excludedCount : String, exclusions : String, message : String, fallbackForm : String, meals : String, catalogRevision : String)]
 [file ('weekly-menu.html', overwrite, 'UTF-8')]
   <!doctype html>
   <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,7 +153,8 @@
   .unavailable { background: var(--accent-soft); color: var(--muted) }
   </style>
   <body><main>
-  <header class="page-header"><h1>Meal Plan for Week [schedule.week/]</h1><a href="/shopping-list.html">Shopping list</a></header>
+  <header class="page-header"><h1>Meal Plan for Week [schedule.week/]</h1><p><a href="/year-[year/]">Calendar</a> <a href="/[year/]-week-[schedule.week/]-shopping-list.html">Shopping list</a></p></header>
+  <p>[dates/]</p>
   <p id="catalog-notice" role="status">[catalogNotice/]</p>
   [if (planNotice <> '')]
     <p id="plan-notice" role="status">[planNotice/]</p>
@@ -182,7 +183,7 @@
       <div class="fields">
         <label>People <input type="number" name="people" required value="[people/]"></label>
         <label>Weekly budget (kr) <input type="number" name="budget" min="0" step="any" value="[budget/]"></label>
-        <label>Max calories <input type="number" name="kcal" min="0" step="any" value="[kcal/]"></label>
+        <label>Max calories per serving <input type="number" name="kcal" min="0" step="any" value="[kcal/]"></label>
         <label>Max cooking time (min) <input type="number" name="minutes" min="0" value="[minutes/]"></label>
       </div>
       <p><label><input type="checkbox" name="vegetarianOnly"[vegetarianChecked/]> Vegetarian only</label></p>
@@ -213,7 +214,7 @@
         const notice = document.querySelector('#catalog-notice');
         if (!notice.querySelector('a')) {
           const link = document.createElement('a');
-          link.href = '/';
+          link.href = location.pathname;
           link.textContent = 'Refresh menu';
           notice.replaceChildren('Recipe book or supermarket changed. ', link);
         }

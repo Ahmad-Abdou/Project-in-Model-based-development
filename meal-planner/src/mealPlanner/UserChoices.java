@@ -1,39 +1,26 @@
 package mealPlanner;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
-import java.awt.Desktop;
 import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.URI;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import userPrefrences.UserPrefrences;
 import userPrefrences.UserPrefrencesFactory;
 
 public final class UserChoices {
-    // the exported weekly menu links to this local server
-    private static final int PORT = 18765;
     private static final List<String> DAYS = List.of("Monday", "Tuesday", "Wednesday", "Thursday",
             "Friday", "Saturday", "Sunday");
     private static final List<String> MEALS = List.of("Breakfast", "Lunch", "Dinner");
 
     private final WeeklyPlan plan;
-    // track model edits separately from updates sent to the browser
-    private final long[] modelRevision;
-    private long catalogRevision;
-    private String catalogMessage = "";
+    private final int year;
+    private final String dates;
+    private final String tokenField;
     private String catalogNotice = "";
 
-    private final String token = UUID.randomUUID().toString();
     private final LinkedHashSet<String> permittedFallbacks = new LinkedHashSet<>();
     private final LinkedHashSet<WeeklyPlan.MealSlot> lockedSlots = new LinkedHashSet<>();
     private final LinkedHashSet<WeeklyPlan.MealSlot> selectedSlots = new LinkedHashSet<>();
@@ -42,9 +29,11 @@ public final class UserChoices {
     private String message = "";
     private boolean editingPlan;
 
-    private UserChoices(WeeklyPlan plan, long[] modelRevision) {
+    UserChoices(WeeklyPlan plan, int year, String dates, String tokenField) {
         this.plan = plan;
-        this.modelRevision = modelRevision;
+        this.year = year;
+        this.dates = dates;
+        this.tokenField = tokenField;
         settings = plan.preferencesSnapshot();
         var savedMeals = plan.schedule().getMeals();
         editingPlan = savedMeals.isEmpty();
@@ -56,158 +45,73 @@ public final class UserChoices {
     }
 
     public static void main(String[] args) throws IOException {
-        long[] revision = {0};
-        var choices = new UserChoices(new WeeklyPlan(Path.of("").toAbsolutePath(), () -> revision[0]++), revision);
-        HttpServer server;
-        try {
-            server = HttpServer.create(new InetSocketAddress("127.0.0.1", PORT), 0);
-        } catch (java.net.BindException exception) {
-            throw new IOException("User Choices could not start on port " + PORT
-                    + ". Stop any existing User Choices launch and try again.", exception);
-        }
-        String host = "127.0.0.1:" + server.getAddress().getPort();
-        server.createContext("/", exchange -> choices.handle(exchange, host));
-        server.start();
-        URI url = URI.create("http://" + host + "/");
-        System.out.println("User Choices: " + url);
-        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-            try {
-                Desktop.getDesktop().browse(url);
-            } catch (IOException exception) {
-                System.out.println("Open the URL above in your browser.");
-            }
-        }
+        PlannerServer.start();
     }
 
-    private void handle(HttpExchange exchange, String host) throws IOException {
-        try (exchange) {
-            String path = exchange.getRequestURI().getPath();
-            if ("/platform.css".equals(path) && "GET".equals(exchange.getRequestMethod())
-                    && host.equals(exchange.getRequestHeaders().getFirst("Host"))) {
-                byte[] css = Files.readAllBytes(Path.of("generated", "platform.css"));
-                exchange.getResponseHeaders().set("Content-Type", "text/css; charset=UTF-8");
-                exchange.getResponseHeaders().set("Cache-Control", "no-cache");
-                exchange.sendResponseHeaders(200, css.length);
-                exchange.getResponseBody().write(css);
-                return;
-            }
-            boolean catalog = "/recipe-book".equals(path) || "/supermarket".equals(path);
-            if ("/model-revision".equals(path) && "GET".equals(exchange.getRequestMethod())
-                    && host.equals(exchange.getRequestHeaders().getFirst("Host"))) {
-                sendHtml(exchange, Long.toString(catalogRevision));
-                return;
-            }
-            var editor = new CatalogEditor(plan, tokenField(), path);
-            if (host.equals(exchange.getRequestHeaders().getFirst("Host"))
-                    && "/shopping-list.html".equals(exchange.getRequestURI().getPath())
-                    && "GET".equals(exchange.getRequestMethod())) {
-                showShoppingList(exchange);
-                return;
-            }
-            if (!host.equals(exchange.getRequestHeaders().getFirst("Host"))
-                    || (!"/".equals(path) && !catalog)) {
-                exchange.sendResponseHeaders(404, -1);
-                return;
-            }
-            if ("POST".equals(exchange.getRequestMethod())) {
-                byte[] body = exchange.getRequestBody().readNBytes(65537);
-                if (body.length > 65536) {
-                    exchange.sendResponseHeaders(413, -1);
-                    return;
-                }
-                Map<String, List<String>> form = new LinkedHashMap<>();
-                try {
-                    for (String field : new String(body, StandardCharsets.UTF_8).split("&")) {
-                        String[] pair = field.split("=", 2);
-                        if (pair.length == 2) {
-                            form.computeIfAbsent(decode(pair[0]), key -> new ArrayList<>()).add(decode(pair[1]));
-                        }
-                    }
-                } catch (IllegalArgumentException exception) {
-                    exchange.sendResponseHeaders(400, -1);
-                    return;
-                }
-                if (!token.equals(value(form, "token"))) {
-                    exchange.sendResponseHeaders(403, -1);
-                    return;
-                }
-                if (catalog) {
-                    boolean saved = updateCatalog(editor, form);
-                    String index = value(form, "recipeIndex");
-                    String destination = !editor.supermarket() && index.matches("[0-9]{1,9}")
-                            ? (saved ? path : path + "?edit=" + index) + "#recipe-form" : path;
-                    exchange.getResponseHeaders().set("Location", destination);
-                    exchange.sendResponseHeaders(303, -1);
-                    return;
-                }
-                try {
-                    submit(form);
-                } catch (IllegalArgumentException exception) {
-                    editingPlan = true;
-                    message = exception.getMessage() == null || exception.getMessage().isBlank()
-                            ? "Enter valid numbers for the filters. People must be at least 1."
-                            : exception.getMessage();
-                } catch (WeeklyPlan.LockedMealException exception) {
-                    message = exception.getMessage();
-                } catch (IOException | IllegalStateException exception) {
-                    exception.printStackTrace();
-                    message = "The planner could not update the week. See the Eclipse Console for details.";
-                }
-                exchange.getResponseHeaders().set("Location", "/");
-                exchange.sendResponseHeaders(303, -1);
-                return;
-            }
-            if (!"GET".equals(exchange.getRequestMethod())) {
-                exchange.sendResponseHeaders(405, -1);
-                return;
-            }
-            String html;
-            try {
-                html = catalog ? editor.page(catalogMessage, editor.recipeToEdit(exchange.getRequestURI().getQuery())) : page();
-            } catch (IOException | RuntimeException exception) {
-                exception.printStackTrace();
-                exchange.sendResponseHeaders(500, -1);
-                return;
-            }
-            sendHtml(exchange, html);
-        }
+    WeeklyPlan plan() {
+        return plan;
     }
 
-    // recheck the current plan after a catalog edit
-    private boolean updateCatalog(CatalogEditor editor, Map<String, List<String>> form) {
+    // apply a submitted form and keep the outcome as the message on the page
+    void update(Map<String, List<String>> form) {
         try {
-            double previousTotal = plan.assessment(settings).pricedTotal();
-            long previousRevision = modelRevision[0];
-            editor.submit(form);
-            catalogMessage = "Saved.";
-            if (modelRevision[0] != previousRevision) {
-                var assessment = plan.assessment(settings);
-                var notice = new StringBuilder(editor.supermarket() ? "Supermarket updated." : "Recipe book updated.");
-                if (Math.abs(assessment.pricedTotal() - previousTotal) > .000001) {
-                    notice.append(String.format(java.util.Locale.ROOT, " Total price now became %.2f kr (before it was %.2f kr).",
-                            assessment.pricedTotal(), previousTotal));
-                }
-                catalogNotice = notice.toString();
-                catalogRevision++;
-                catalogMessage = "Saved. " + catalogNotice + planNotice(assessment);
-                try {
-                    plan.refresh(settings);
-                } catch (OclCheck.Violation violation) {
-                    catalogMessage += " The shopping list was not updated. " + violation.getMessage();
-                }
-            }
-            return true;
+            submit(form);
         } catch (IllegalArgumentException exception) {
-            catalogMessage = exception instanceof NumberFormatException ? "Enter valid numbers." : exception.getMessage();
+            editingPlan = true;
+            message = exception.getMessage() == null || exception.getMessage().isBlank()
+                    ? "Enter valid numbers for the filters. People must be at least 1."
+                    : exception.getMessage();
+        } catch (WeeklyPlan.LockedMealException exception) {
+            message = exception.getMessage();
         } catch (IOException | IllegalStateException exception) {
             exception.printStackTrace();
-            catalogMessage = "Could not finish saving or refreshing the plan. See the Eclipse Console.";
+            message = "The planner could not update the week. See the Eclipse Console for details.";
         }
-        return false;
+    }
+
+    void warn(String text) {
+        message = text;
+    }
+
+    // what needs attention in this week, or an empty text
+    String problems() {
+        return planNotice(plan.assessment(settings)).strip();
+    }
+
+    void recipeDeleted(String name, int meals) throws IOException {
+        catalogNotice = "The recipe " + name + " was deleted. It was used in " + meals
+                + (meals == 1 ? " meal" : " meals") + ". Regenerate the plan to choose another.";
+        plan.refresh(settings);
+    }
+
+    double pricedTotal() {
+        return plan.assessment(settings).pricedTotal();
+    }
+
+    // recheck this week after a catalog edit and describe what changed
+    String recheck(String updated, double previousTotal) throws IOException {
+        var assessment = plan.assessment(settings);
+        String change = "";
+        if (Math.abs(assessment.pricedTotal() - previousTotal) > .000001) {
+            change = String.format(java.util.Locale.ROOT, " Total price now became %.2f kr (before it was %.2f kr).",
+                    assessment.pricedTotal(), previousTotal);
+        }
+        catalogNotice = updated + change;
+        String summary = change + planNotice(assessment);
+        try {
+            plan.refresh(settings);
+        } catch (OclCheck.Violation violation) {
+            summary += " The shopping list was not updated. " + violation.getMessage();
+        }
+        return summary;
     }
 
     private static String planNotice(WeeklyPlan.Assessment assessment) {
         var notice = new StringBuilder();
+        long empty = assessment.meals().stream().filter(meal -> meal.meal().getRecipe() == null).count();
+        if (empty > 0) {
+            notice.append(empty == 1 ? " One meal has no recipe." : " " + empty + " meals have no recipe.");
+        }
         long affected = assessment.meals().stream().filter(meal -> !meal.missing().isEmpty()).count();
         if (affected == 1) {
             notice.append(" One scheduled meal has unavailable ingredients.");
@@ -223,48 +127,31 @@ public final class UserChoices {
         return notice.toString();
     }
 
-    // refresh the model before generating the shopping list
-    private void showShoppingList(HttpExchange exchange) throws IOException {
-        String html;
+    // refresh the model before generating the shopping list, or return null if it breaks a rule
+    String shoppingListPage() throws IOException {
         try {
             var assessment = plan.refresh(settings);
             String budgetLabel = assessment.budget() > 0 ? money(assessment.budget()) : "";
             String overBudgetBy = assessment.overBudget()
                     ? money(assessment.pricedTotal() - assessment.budget()) : "";
-            html = GenerateHtml.renderToGenerated("ShoppingListToHTML", "renderShoppingList", "shopping-list.html",
-                    Map.of("list", assessment.shopping(), "budgetLabel", budgetLabel, "overBudgetBy", overBudgetBy));
+            return GenerateHtml.renderToGenerated("ShoppingListToHTML", "renderShoppingList", "shopping-list.html",
+                    Map.of("list", assessment.shopping(), "budgetLabel", budgetLabel, "overBudgetBy", overBudgetBy))
+                    .replace("href=\"weekly-menu.html\"", "href=\"" + YearCalendar.weekPath(year, plan.schedule().getWeek()) + "\"");
         } catch (OclCheck.Violation violation) {
             message = "The shopping list could not be created. " + violation.getMessage();
-            exchange.getResponseHeaders().set("Location", "/");
-            exchange.sendResponseHeaders(303, -1);
-            return;
-        } catch (IOException | RuntimeException exception) {
-            exception.printStackTrace();
-            exchange.sendResponseHeaders(500, -1);
-            return;
+            return null;
         }
-        sendHtml(exchange, html.replace("href=\"weekly-menu.html\"", "href=\"/\""));
     }
 
     private static String money(double value) {
         return String.format(java.util.Locale.ROOT, "%.2f kr", value);
     }
 
-    private static void sendHtml(HttpExchange exchange, String html) throws IOException {
-        byte[] body = html.getBytes(StandardCharsets.UTF_8);
-        exchange.getResponseHeaders().set("Content-Type", "text/html; charset=UTF-8");
-        exchange.getResponseHeaders().set("Cache-Control", "no-store");
-        exchange.sendResponseHeaders(200, body.length);
-        exchange.getResponseBody().write(body);
-    }
-
     private void submit(Map<String, List<String>> form) throws IOException {
         switch (value(form, "action")) {
             case "reset" -> {
                 editingPlan = true;
-                var defaults = UserPrefrencesFactory.eINSTANCE.createUserPrefrences();
-                defaults.setNumberOfPeople(1);
-                defaults.setDaysPerWeek(5);
+                var defaults = WeeklyPlan.defaultPreferences();
                 plan.savePreferences(defaults);
                 settings = defaults;
                 selectDefaultDays(5);
@@ -305,7 +192,8 @@ public final class UserChoices {
             message = "No suitable recipes are available for " + String.join(", ", pendingFallbacks)
                     + ". Try recipes rated 0 for those meal times?";
         } else {
-            message = "No complete plan was found within the weekly budget. The last saved plan is shown below.";
+            message = "No complete plan was found within the weekly budget."
+                    + (plan.schedule().getMeals().isEmpty() ? "" : " The last saved plan is shown below.");
         }
     }
 
@@ -393,16 +281,12 @@ public final class UserChoices {
         return number;
     }
 
-    private static String value(Map<String, List<String>> form, String key) {
+    static String value(Map<String, List<String>> form, String key) {
         return form.getOrDefault(key, List.of("")).getFirst();
     }
 
-    private static String decode(String value) {
-        return URLDecoder.decode(value, StandardCharsets.UTF_8);
-    }
-
     // build the state and meal details used by the live template
-    private String page() throws IOException {
+    String page(long catalogRevision) throws IOException {
         var assessment = plan.assessment(settings);
         var exclusions = new StringBuilder();
         var ingredients = plan.ingredients();
@@ -466,10 +350,12 @@ public final class UserChoices {
         return GenerateHtml.render("MealScheduleToHTML", "renderLiveWeeklyMenu", "weekly-menu.html",
                 Map.ofEntries(
                     Map.entry("schedule", plan.schedule()),
+                    Map.entry("year", Integer.toString(year)),
+                    Map.entry("dates", escape(dates)),
                     Map.entry("catalogNotice", escape(catalogNotice)),
                     Map.entry("planNotice", escape(planNotice(assessment).stripLeading())),
                     Map.entry("editorOpen", editingPlan ? " open" : ""),
-                    Map.entry("tokenField", tokenField()),
+                    Map.entry("tokenField", tokenField),
                     Map.entry("mealGrid", mealGrid()),
                     Map.entry("people", Integer.toString(Math.max(settings.getNumberOfPeople(), 1))),
                     Map.entry("budget", formatLimit(settings.getWeeklyBudget())),
@@ -480,7 +366,7 @@ public final class UserChoices {
                     Map.entry("exclusions", exclusions.toString()),
                     Map.entry("message", escape(message)),
                     Map.entry("fallbackForm", pendingFallbacks.isEmpty() ? "" :
-                            "<form method=\"post\">" + tokenField()
+                            "<form method=\"post\">" + tokenField
                             + "<button name=\"action\" value=\"allow\">Give it a try</button></form>"),
                     Map.entry("meals", meals.toString()),
                     Map.entry("catalogRevision", Long.toString(catalogRevision))));
@@ -488,10 +374,6 @@ public final class UserChoices {
 
     private static String formatLimit(Double value) {
         return value != null && value > 0 ? value.toString() : "";
-    }
-
-    private String tokenField() {
-        return "<input type=\"hidden\" name=\"token\" value=\"" + token + "\">";
     }
 
     private static String escape(String text) {

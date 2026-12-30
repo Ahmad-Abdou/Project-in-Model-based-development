@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="ASCII"?>
+<csv:CsvFile xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:csv="http://www.example.org/csv" xsi:schemaLocation="http://www.example.org/csv csv.ecore">
+  <rows>
+    <cells value="Name"/>
+    <cells value="Ingredient"/>
+    <cells value="PackQuantity"/>
+    <cells value="Unit"/>
+    <cells value="Price"/>
+    <cells value="Available"/>
+  </rows>
+  <rows>
+    <cells value="Pasta"/>
+    <cells value="Pasta"/>
+    <cells value="500.0"/>
+    <cells value="gr"/>
+    <cells value="15.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Tomatoe"/>
+    <cells value="Tomato"/>
+    <cells value="300.0"/>
+    <cells value="gr"/>
+    <cells value="3.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Rice"/>
+    <cells value="Rice"/>
+    <cells value="1000.0"/>
+    <cells value="gr"/>
+    <cells value="10.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Pepper"/>
+    <cells value="Pepper"/>
+    <cells value="500.0"/>
+    <cells value="gr"/>
+    <cells value="7.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Onion"/>
+    <cells value="Onion"/>
+    <cells value="500.0"/>
+    <cells value="gr"/>
+    <cells value="2.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Oil"/>
+    <cells value="Oil"/>
+    <cells value="500.0"/>
+    <cells value="ml"/>
+    <cells value="12.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Oats"/>
+    <cells value="Oats"/>
+    <cells value="1000.0"/>
+    <cells value="gr"/>
+    <cells value="9.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Milk"/>
+    <cells value="Milk"/>
+    <cells value="1000.0"/>
+    <cells value="ml"/>
+    <cells value="8.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Eggs"/>
+    <cells value="Eggs"/>
+    <cells value="12.0"/>
+    <cells value="pcs"/>
+    <cells value="12.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Sugar"/>
+    <cells value="Sugar"/>
+    <cells value="500.0"/>
+    <cells value="gr"/>
+    <cells value="20.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Sugar"/>
+    <cells value="Sugar"/>
+    <cells value="1000.0"/>
+    <cells value="gr"/>
+    <cells value="20.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Chocolate"/>
+    <cells value="Chocolate"/>
+    <cells value="200.0"/>
+    <cells value="gr"/>
+    <cells value="30.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Condensed Milk"/>
+    <cells value="Condensed Milk"/>
+    <cells value="400.0"/>
+    <cells value="gr"/>
+    <cells value="25.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="Jam"/>
+    <cells value="Jam"/>
+    <cells value="250.0"/>
+    <cells value="gr"/>
+    <cells value="20.0"/>
+    <cells value="true"/>
+  </rows>
+  <rows>
+    <cells value="pb"/>
+    <cells value="pb"/>
+    <cells value="500.0"/>
+    <cells value="gr"/>
+    <cells value="30.0"/>
+    <cells value="true"/>
+  </rows>
+</csv:CsvFile>

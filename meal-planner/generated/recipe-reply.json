@@ -1,0 +1,29 @@
+{
+  "name": "Pesto Tomato Pasta",
+  "servings": 2,
+  "ingredients": [
+    {
+      "name": "Pasta",
+      "quantity": 250.0,
+      "unit": "gr"
+    },
+    {
+      "name": "Pesto",
+      "quantity": 80.0,
+      "unit": "gr"
+    },
+    {
+      "name": "Tomato",
+      "quantity": 150.0,
+      "unit": "gr"
+    }
+  ],
+  "instructions": "Boil the pasta until al dente and drain. Dice the tomatoes and mix them with the warm pasta and pesto until well combined. Serve immediately.",
+  "timeToCook": 12,
+  "vegetarian": true,
+  "kcalCalculation": "250 gr Pasta: 350 kcal, 80 gr Pesto: 320 kcal, 150 gr Tomato: 30 kcal. Total: 700 kcal. Per serving (700 / 2): 350 kcal.",
+  "kcal": 350.0,
+  "breakfast": "INAPPROPRIATE",
+  "lunch": "APPROPRIATE",
+  "dinner": "APPROPRIATE"
+}

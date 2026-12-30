@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<supermarket:Supermarket xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:supermarket="http://www.example.org/supermarket" xsi:schemaLocation="http://www.example.org/supermarket supermarket.ecore">
+  <products name="Milk" price="8.0" packageQuantity="1000.0" unit="ml">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.7"/>
+  </products>
+  <products name="Eggs" price="12.0" packageQuantity="12.0" unit="pcs">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.8"/>
+  </products>
+  <products name="Onion" price="2.0" packageQuantity="500.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.4"/>
+  </products>
+  <products name="Oats" price="9.0" packageQuantity="1000.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.6"/>
+  </products>
+  <products name="Pasta" price="15.0" packageQuantity="500.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.0"/>
+  </products>
+  <products name="pb" price="30.0" packageQuantity="500.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.13"/>
+  </products>
+  <products name="Sugar" price="20.0" packageQuantity="500.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.9"/>
+  </products>
+  <products name="Sugar" price="20.0" packageQuantity="1000.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.9"/>
+  </products>
+  <products name="Rice" price="10.0" packageQuantity="1000.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.2"/>
+  </products>
+  <products name="Tomatoe" price="3.0" packageQuantity="300.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.1"/>
+  </products>
+  <products name="Pepper" price="7.0" packageQuantity="500.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.3"/>
+  </products>
+  <products name="Condensed Milk" price="25.0" packageQuantity="400.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.11"/>
+  </products>
+  <products name="Jam" price="20.0" packageQuantity="250.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.12"/>
+  </products>
+  <products name="Chocolate" price="30.0" packageQuantity="200.0" unit="gr">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.10"/>
+  </products>
+  <products name="Oil" price="12.0" packageQuantity="500.0" unit="ml">
+    <ingredient href="../recipe-book/RecipeBook.xmi#//@ingredients.5"/>
+  </products>
+  <aisles>Dairy</aisles>
+  <aisles>Vegetables</aisles>
+  <aisles>Dry Goods</aisles>
+  <aisles>Snacks</aisles>
+  <aisles>Pantry</aisles>
+</supermarket:Supermarket>

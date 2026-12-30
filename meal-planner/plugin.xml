@@ -54,4 +54,20 @@
             genModel="models/shopping-list/shoppingList.genmodel"/>
    </extension>
 
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated yearPlan -->
+      <package
+            uri="http://www.example.org/yearPlan"
+            class="yearPlan.YearPlanPackage"
+            genModel="models/year-plan/yearPlan.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated csv -->
+      <package
+            uri="http://www.example.org/csv"
+            class="csv.CsvPackage"
+            genModel="models/csv.genmodel"/>
+   </extension>
+
 </plugin>

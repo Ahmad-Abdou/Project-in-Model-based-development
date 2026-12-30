@@ -1,0 +1,41 @@
+[comment encoding = UTF-8 /]
+[module YearPlanToHTML('http://www.example.org/yearPlan')/]
+
+[comment render the calendar using the month rows from java/]
+[template public renderCalendar(plan : yearPlan::YearPlan, planned : String, previousYear : String, nextYear : String, thisWeek : String, months : String)]
+[file ('calendar.html', overwrite, 'UTF-8')]
+  <!doctype html>
+  <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Plan [plan.year/]</title>
+  <link rel="stylesheet" href="/platform.css">
+  <style>
+  .page-header p { display: grid; grid-template-columns: auto auto }
+  .this-week { grid-column: 1 / -1; justify-self: center }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; margin: 0 0 1.5rem }
+  .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem }
+  .month { background: var(--surface); padding: 1rem .75rem }
+  .month h2 { font-size: 1.2rem; margin: 0 .35rem .5rem }
+  .week { display: grid; grid-template-columns: 2.1rem repeat(7, 1fr); align-items: center; min-height: 2.1rem; padding: .15rem .2rem; border-radius: .4rem; color: var(--ink); text-align: center; text-decoration: none; font-size: .9rem; font-variant-numeric: tabular-nums }
+  .week > span { line-height: 1.6rem }
+  a.week:hover { background: var(--accent-soft) }
+  .head { min-height: 0; font-size: .75rem }
+  .number { width: 1.7rem; border: 2px solid transparent; border-radius: .4rem; color: var(--accent-text); font-size: .8rem; font-weight: 650; text-align: center; line-height: 1.3rem !important }
+  .planned .number { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) }
+  .problem .number { background: #fae9e9; border-color: #94373f; color: #94373f }
+  .problem .number::after { content: "!" }
+  .legend .number { display: inline-block; margin-right: .35rem }
+  .legend .unplanned .number { background: var(--surface); border-color: var(--surface) }
+  .outside, .other-year { color: #6b726b }
+  .other-year .number { color: inherit }
+  .today { justify-self: center; width: 1.6rem; border-radius: 50%; background: var(--accent-text); color: #fff; font-weight: 650 }
+  </style>
+  <body><main>
+  <header class="page-header"><h1>Meal Plan [plan.year/]</h1><p><a href="/year-[previousYear/]" aria-label="Previous year, [previousYear/]">&larr; [previousYear/]</a> <a href="/year-[nextYear/]" aria-label="Next year, [nextYear/]">[nextYear/] &rarr;</a> <a class="this-week" href="[thisWeek/]">This week</a></p></header>
+  <p>Choose a week to plan its meals. [planned/] of [plan.weeks->size()/] weeks planned.</p>
+  <p class="legend"><span class="planned"><span class="number" aria-hidden="true">1</span>Meals planned</span><span class="unplanned"><span class="number" aria-hidden="true">2</span>Not planned yet</span><span class="problem"><span class="number" aria-hidden="true">3</span>Needs attention</span></p>
+  <div class="months">
+    [months/]
+  </div>
+  </main></body></html>
+[/file]
+[/template]
