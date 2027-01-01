@@ -242,32 +242,6 @@ final class WeeklyPlan {
     }
     
 
-    // CSV import: T2M (text -> Csv model), then M2M (QVTo CsvToSupermarket), then merge into the store
-    void importCsv(String text) {
-        csv.CsvFile csvModel = CsvToModel.parse(text.lines().toList());
-        OclCheck.check(csvModel); //OCL of csv.ecore : HasRows , SixCells
-        var output = execute("CsvToSupermarket", new ExecutionContextImpl(),
-                new BasicModelExtent(java.util.Collections.singletonList(csvModel)), new BasicModelExtent(book.getContents()));
-        var imported = (Supermarket) output.getContents().getFirst();
-        for (var product : List.copyOf(imported.getProducts())) {
-            var same = store().getProducts().stream()
-                    .filter(p -> p.getName().equalsIgnoreCase(product.getName())
-                            && p.getPackageQuantity() == product.getPackageQuantity())
-                    .findFirst();
-            if (same.isPresent()) {
-                same.get().setPrice(product.getPrice());
-                same.get().setAvailable(product.isAvailable());
-            } else {
-                store().getProducts().add(product);
-            }
-        }
-        for (String aisle : imported.getAisles()) {
-            if (!store().getAisles().contains(aisle)) {
-                store().getAisles().add(aisle);
-            }
-        }
-    }
-
     void saveCatalog(boolean storeChanged) throws IOException {
         Resource resource = storeChanged ? storeResource : book;
         writeModel(resource, resource.getContents().getFirst());
@@ -499,7 +473,7 @@ final class WeeklyPlan {
         return new Assessment(shopping, total, budget, List.copyOf(meals), complete);
     }
 
-    private BasicModelExtent execute(String name, ExecutionContextImpl context, BasicModelExtent... inputs) {
+     BasicModelExtent execute(String name, ExecutionContextImpl context, BasicModelExtent... inputs) {
         var executor = executor(name);
         try {
             var output = new BasicModelExtent();
