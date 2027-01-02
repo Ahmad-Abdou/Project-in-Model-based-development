@@ -39,7 +39,7 @@ final class CatalogEditor {
 
     private void apply(Map<String, List<String>> form) throws IOException {
         if (supermarket()) {
-        	if ("import".equals(value(form, "action"))) { plan.importCsv(required(form, "csv")); } else if ("aisle".equals(value(form, "action"))) {
+        	if ("import".equals(value(form, "action"))) { CsvImportAndListener.run(plan, required(form, "csv")); } else if ("aisle".equals(value(form, "action"))) {
                 String name = required(form, "name");
                 if (plan.store().getAisles().stream().anyMatch(name::equalsIgnoreCase)) {
                     throw new IllegalArgumentException("That aisle already exists.");

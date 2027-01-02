@@ -317,6 +317,7 @@ final class PlannerServer {
                 }
                 catalogMessage = summary.toString();
             }
+            catalogMessage += CsvImportAndListener.takeReport();
             return true;
         } catch (IllegalArgumentException exception) {
             catalogMessage = exception instanceof NumberFormatException ? "Enter valid numbers." : exception.getMessage();
